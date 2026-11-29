@@ -40,8 +40,8 @@ export const blogPosts: BlogPost[] = [
       en: "Corporate Meeting & Seminar Catering in Berlin: The Complete Office Manager Guide",
     },
     description: {
-      de: "Leitfaden für Business-Meetings & mehrtägige Seminare in Berlin: Mengenplanung, Brainfood, Zeitpläne und Zero-Waste-Catering (Impact Sprint Lab '26). Jetzt konfigurieren!",
-      en: "Essential guide for business meetings & multi-day seminars in Berlin: quantity planning, brainfood, schedules, and zero-waste catering (Impact Sprint Lab '26).",
+      de: "Catering für Meetings & Seminare in Berlin: Mengenplanung, Brainfood, Zeitpläne & Zero-Waste-Catering für Office Manager. Jetzt B2B-Catering konfigurieren!",
+      en: "Meeting & seminar catering guide for Berlin office managers: portion sizes, brainfood, and zero-waste corporate food. Configure business catering online.",
     },
     tldr: {
       de: [
@@ -172,6 +172,16 @@ export const blogPosts: BlogPost[] = [
       `,
     },
     faq: [
+      {
+        question: {
+          de: "Wie kann man Catering für ein Meeting oder Seminar in Berlin online bestellen?",
+          en: "How can you order catering for a meeting or seminar in Berlin online?",
+        },
+        answer: {
+          de: "Über Speisely.de konfigurieren Office Manager Business-Catering direkt online: Wählen Sie Datum, Personenanzahl (ab 5 Personen) und Catering-Typ (Fingerfood, Warm-Buffet, Lunch-Bowls oder Ganztages-Versorgung für Seminare). Sie erhalten transparente Festpreise ab 14,90 € pro Person ohne versteckte Aufschläge und mit direkter Küchenabstimmung.",
+          en: "Through Speisely.de, office managers can configure corporate catering directly online: select event date, guest count (from 5 guests), and format (finger food, hot buffets, grain bowls, or full-day seminar packages). You receive transparent fixed prices starting at €14.90 per guest with direct kitchen communication.",
+        },
+      },
       {
         question: {
           de: "Wie viel Fingerfood kalkuliert man pro Person bei einem Business-Meeting?",

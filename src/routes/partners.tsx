@@ -20,21 +20,22 @@ import { Sparkles } from "lucide-react";
 export const Route = createFileRoute("/partners")({
   head: () => ({
     meta: [
-      { title: "Partner werden — Gastronomie & Events · Speisely" },
+      { title: "Catering Plattform & Software für Caterer | Speisely" },
 
       {
         name: "description",
 
         content:
-          "Speisely bringt Restaurants, Caterer und Event-Planer mit den richtigen Gästen zusammen — von spontanen Bestellungen bis zu großen Firmenevents.",
+          "Werde Speisely Partner: Eigene Catering-Website, Online-Bestellsystem & Neukunden für Restaurants und Caterer ohne hohe Vermittlungsprovisionen.",
       },
 
-      { property: "og:title", content: "Für Partner — Speisely" },
+      { property: "og:title", content: "Catering Plattform & Partner werden | Speisely" },
 
       {
         property: "og:description",
 
-        content: "Wachse mit Speisely: erreiche neue Gäste für Bestellungen, Catering und Events.",
+        content:
+          "Wachse mit Speisely: Eigene Catering-Website, Online-Bestellsystem und Neukunden für Restaurants, Caterer und Eventplaner.",
       },
 
       { property: "og:url", content: "https://speisely.de/partners" },

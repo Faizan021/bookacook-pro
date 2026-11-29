@@ -42,18 +42,23 @@ export const Route = createFileRoute("/catering/ort/$city")({
 
     const canonicalUrl = `https://speisely.de/catering/ort/${location.name.toLowerCase().replace(/\s+/g, "-")}`;
 
+    const candidateTitle = `Catering in ${location.name} – Angebote & Preise | Speisely`;
+    const defaultTitle =
+      candidateTitle.length <= 58 ? candidateTitle : `Catering in ${location.name} | Speisely`;
+    const defaultDesc = `Finde & vergleiche die besten Caterer in ${location.name}: Buffets, Fingerfood & Business-Catering ab 14,90 € pro Person direkt unverbindlich anfragen.`;
+
     return {
       meta: [
-        { title: seoData?.meta_title || `Catering in ${location.name} - Speisely` },
+        { title: seoData?.meta_title || defaultTitle },
         {
           name: "description",
-          content: seoData?.meta_description || `Finde die besten Caterer in ${location.name}.`,
+          content: seoData?.meta_description || defaultDesc,
         },
         { name: "robots", content: finalIndexStatus },
-        { property: "og:title", content: seoData?.meta_title || `Catering in ${location.name}` },
+        { property: "og:title", content: seoData?.meta_title || defaultTitle },
         {
           property: "og:description",
-          content: seoData?.meta_description || `Finde die besten Caterer in ${location.name}.`,
+          content: seoData?.meta_description || defaultDesc,
         },
       ],
       links: [{ rel: "canonical", href: canonicalUrl }],
