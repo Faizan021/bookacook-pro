@@ -4,7 +4,15 @@ import { trackEvent } from "@/utils/posthog";
 import { SiteShell } from "@/components/SiteShell";
 import { useI18n } from "@/i18n/I18nProvider";
 import { blogPosts } from "@/data/blog";
-import { ArrowLeft, CalendarDays, User, Share2, HelpCircle, ChevronDown } from "lucide-react";
+import {
+  ArrowLeft,
+  CalendarDays,
+  User,
+  Share2,
+  HelpCircle,
+  ChevronDown,
+  ShieldCheck,
+} from "lucide-react";
 import { toast } from "sonner";
 
 const LEGACY_BLOG_REDIRECTS: Record<string, string> = {
@@ -53,11 +61,21 @@ export const Route = createFileRoute("/blog/$slug")({
             description: description,
             image: ogImage,
             datePublished: loaderData.date,
+            dateModified: loaderData.dateModified || loaderData.date,
             author: {
               "@type": "Organization",
-              name: "Speisely",
-              url: "https://speisely.de",
+              name: loaderData.author || "Speisely B2B Redaktion",
+              url: "https://speisely.de/about",
             },
+            ...(loaderData.reviewedBy
+              ? {
+                  reviewedBy: {
+                    "@type": "Organization",
+                    name: loaderData.reviewedBy.name,
+                    url: loaderData.reviewedBy.url || "https://speisely.de/partners",
+                  },
+                }
+              : {}),
             publisher: {
               "@type": "Organization",
               name: "Speisely",
@@ -148,16 +166,50 @@ function BlogPostPage() {
                 {post.description[lang]}
               </p>
 
-              <div className="mt-8 flex items-center justify-between border-t border-forest/10 pt-6">
+              <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-forest/10 pt-6">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-full bg-[#eadfce] text-[#083822] grid place-items-center">
+                  <div className="h-10 w-10 rounded-full bg-[#eadfce] text-[#083822] grid place-items-center shrink-0">
                     <User className="h-5 w-5" />
                   </div>
                   <div>
                     <div className="text-sm font-semibold text-forest">{post.author}</div>
-                    <div className="text-xs text-forest/60">Speisely Content Team</div>
+                    <div className="text-xs text-forest/70 flex items-center gap-2 flex-wrap">
+                      <span>{tt("Speisely B2B Redaktion", "Speisely B2B Editorial")}</span>
+                      {post.dateModified && (
+                        <>
+                          <span className="text-forest/30">·</span>
+                          <span className="text-forest/75 font-medium">
+                            {tt("Aktualisiert", "Updated")}: {post.dateModified}
+                          </span>
+                        </>
+                      )}
+                    </div>
                   </div>
                 </div>
+
+                {post.reviewedBy && (
+                  <div className="flex items-center gap-2 rounded-xl bg-forest/[0.04] border border-forest/10 px-3.5 py-2 text-xs">
+                    <ShieldCheck className="h-4 w-4 text-[#b28a3c] shrink-0" />
+                    <div>
+                      <span className="text-forest/60 block text-[10px] uppercase font-bold tracking-wider">
+                        {tt("Fachlich geprüft", "Fact-checked by")}
+                      </span>
+                      {post.reviewedBy.url ? (
+                        <a
+                          href={post.reviewedBy.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-semibold text-forest hover:text-[#b28a3c] underline underline-offset-2 transition-colors"
+                        >
+                          {post.reviewedBy.name}
+                        </a>
+                      ) : (
+                        <span className="font-semibold text-forest">{post.reviewedBy.name}</span>
+                      )}
+                    </div>
+                  </div>
+                )}
+
                 <button
                   onClick={() => {
                     navigator.clipboard.writeText(window.location.href);
@@ -248,8 +300,14 @@ function BlogPostPage() {
                 <div className="space-y-4">
                   {post.faq.map((item: any, index: number) => {
                     const isOpen = openFaqIndex === index;
-                    const questionText = typeof item.question === "object" ? item.question[lang] || item.question.de : item.question;
-                    const answerText = typeof item.answer === "object" ? item.answer[lang] || item.answer.de : item.answer;
+                    const questionText =
+                      typeof item.question === "object"
+                        ? item.question[lang] || item.question.de
+                        : item.question;
+                    const answerText =
+                      typeof item.answer === "object"
+                        ? item.answer[lang] || item.answer.de
+                        : item.answer;
                     return (
                       <div
                         key={index}
@@ -272,7 +330,11 @@ function BlogPostPage() {
                           className={`px-6 overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-[500px] opacity-100 pb-5" : "max-h-0 opacity-0"}`}
                           aria-hidden={!isOpen}
                         >
-                          <p className="text-sm text-forest/80 leading-relaxed">{typeof item.answer === "object" ? item.answer[lang] || item.answer.de : item.answer}</p>
+                          <p className="text-sm text-forest/80 leading-relaxed">
+                            {typeof item.answer === "object"
+                              ? item.answer[lang] || item.answer.de
+                              : item.answer}
+                          </p>
                         </div>
                       </div>
                     );

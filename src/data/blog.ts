@@ -2,7 +2,16 @@ export type BlogPost = {
   id: string;
   slug: string;
   date: string;
+  dateModified?: string;
   author: string;
+  reviewedBy?: {
+    name: string;
+    url?: string;
+    role?: {
+      de: string;
+      en: string;
+    };
+  };
   image: string;
   category: "Catering" | "Instant Order" | "Event Planning" | "Company";
   title: {
@@ -32,7 +41,16 @@ export const blogPosts: BlogPost[] = [
     id: "catering-meetings-seminare-berlin-2026",
     slug: "catering-meetings-seminare-berlin",
     date: "2026-11-13",
-    author: "Speisely B2B Editorial and Impact Team",
+    dateModified: "2026-11-30",
+    author: "Speisely B2B Redaktion",
+    reviewedBy: {
+      name: "Partyservice Küpper",
+      url: "https://partyservicekuepper.de",
+      role: {
+        de: "Handwerklicher Meisterbetrieb & Event-Catering NRW",
+        en: "Master Craft Caterer & Corporate Event Partner NRW",
+      },
+    },
     image: "/images/office_catering_hero.webp",
     category: "Catering",
     title: {
@@ -1303,7 +1321,12 @@ export const blogPosts: BlogPost[] = [
     id: "9",
     slug: "catering-preise-vergleichen-deutschland",
     date: "2026-07-01",
-    author: "Speisely Redaktion",
+    dateModified: "2026-11-30",
+    author: "Speisely B2B Redaktion",
+    reviewedBy: {
+      name: "Partyservice Küpper",
+      url: "https://partyservicekuepper.de",
+    },
     image: "/catering-clean.webp",
     category: "Catering",
     title: {
