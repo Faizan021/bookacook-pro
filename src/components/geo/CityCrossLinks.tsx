@@ -14,6 +14,7 @@ const ACTIVE_HUBS = [
   { name: "Frankfurt", slug: "frankfurt" },
   { name: "Köln", slug: "koeln" },
   { name: "Düsseldorf", slug: "duesseldorf" },
+  { name: "Mönchengladbach", slug: "moenchengladbach" },
   { name: "Stuttgart", slug: "stuttgart" },
 ];
 

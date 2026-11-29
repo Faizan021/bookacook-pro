@@ -50,10 +50,17 @@ export function SiteFooter() {
     { label: "Halal Catering & Buffets", to: "/catering/halal" },
     { label: "Fingerfood & Flying Buffet", to: "/catering/fingerfood" },
     { label: "Maison Verde Catering", to: "/catering/maison-verde" },
-    { label: "Partyservice Küpper", to: "/catering/partyservice-kuepper" },
+    {
+      label: "Partyservice Küpper (Mönchengladbach, Düsseldorf, Köln)",
+      to: "/catering/partyservice-kuepper",
+    },
+    {
+      label: "Haus Spaas (Mönchengladbach & NRW)",
+      to: "/magazin/community/haus-spaas-moenchengladbach",
+    },
     { label: "RuStiko Sizilianisches Street Food", to: "/catering/rustiko" },
     { label: "Stadt-Tafel Catering", to: "/catering/stadt-tafel" },
-    { label: "Veedo's Kitchen Köln", to: "/catering/veedos-kitchen" },
+    { label: "VeeDo's Kitchen Berlin", to: "/catering/veedos-kitchen" },
     { label: "Olivenhain Catering", to: "/catering/olivenhain" },
     {
       label: "Meeting- & Firmencatering Guide",
@@ -228,7 +235,7 @@ export function SiteFooter() {
             </li>
             <li className="pt-1">
               <span className="block text-[10px] uppercase tracking-wider text-[#E6B84A] font-semibold mb-1">
-                Weitere Städte
+                NRW & Weitere Städte
               </span>
               <div className="flex items-center gap-1.5 flex-wrap">
                 <Link
@@ -245,6 +252,14 @@ export function SiteFooter() {
                   className="text-[oklch(0.97_0.02_92)]/75 hover:text-white hover:underline underline-offset-2 transition-colors"
                 >
                   Düsseldorf
+                </Link>
+                <span className="text-white/30">·</span>
+                <Link
+                  to="/catering/ort/$city"
+                  params={{ city: "moenchengladbach" }}
+                  className="text-[oklch(0.97_0.02_92)]/75 hover:text-white hover:underline underline-offset-2 transition-colors"
+                >
+                  Mönchengladbach
                 </Link>
                 <span className="text-white/30">·</span>
                 <Link
