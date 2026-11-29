@@ -26,6 +26,7 @@ export function SiteFooter() {
     { label: "Thronburger Berlin", to: "/magazin/community/thronburger-berlin" },
     { label: "Kokio Berlin", to: "/magazin/community/kokio-berlin" },
     { label: "Al Zaeem Berlin", to: "/magazin/community/alzaeem-restaurant-berlin" },
+    { label: "Khan Baba Berlin", to: "/restaurant/khan-baba" },
   ];
 
   const regionalStories = [
@@ -61,6 +62,7 @@ export function SiteFooter() {
     { label: "RuStiko Sizilianisches Street Food", to: "/catering/rustiko" },
     { label: "Stadt-Tafel Catering", to: "/catering/stadt-tafel" },
     { label: "VeeDo's Kitchen Berlin", to: "/catering/veedos-kitchen" },
+    { label: "Khan Baba Halal Catering Berlin", to: "/catering/khan-baba" },
     { label: "Olivenhain Catering", to: "/catering/olivenhain" },
     {
       label: "Meeting- & Firmencatering Guide",
