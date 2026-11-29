@@ -114,6 +114,43 @@ export const Route = createFileRoute("/catering/ort/$city")({
                   },
                 })),
               },
+              {
+                "@type": "FAQPage",
+                mainEntity: [
+                  {
+                    "@type": "Question",
+                    name: `Was kostet Catering in ${location.name} pro Person?`,
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: `Fingerfood-Catering in ${location.name} beginnt ab ca. 14,50 € pro Person, Business Lunch Menüs liegen bei rund 18,50 € und warme Buffets ab 24,00 € bis 32,00 € pro Gast.`,
+                    },
+                  },
+                  {
+                    "@type": "Question",
+                    name: `Wie viel Vorlaufzeit wird für Catering in ${location.name} benötigt?`,
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: `Kostenlose Angebote erhalten Sie über Speisely meist innerhalb von 24 Stunden. Für kleinere Business-Lunch-Bestellungen genügt ein Vorlauf von 24 bis 48 Stunden, für größere Buffets ab 50 Personen werden 5 bis 7 Werktage empfohlen.`,
+                    },
+                  },
+                  {
+                    "@type": "Question",
+                    name: `In welchem Umkreis um ${location.name} wird geliefert?`,
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: `Verifizierte Caterer auf Speisely liefern im Umkreis von bis zu 80 km um ${location.name} in professionellen HACCP-zertifizierten Thermoboxen direkt an Ihre Eventlocation oder Ihr Büro.`,
+                    },
+                  },
+                  {
+                    "@type": "Question",
+                    name: `Gibt es Halal-, vegane oder glutenfreie Catering-Optionen in ${location.name}?`,
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: `Ja, über Speisely finden Sie in ${location.name} 100% Halal-zertifizierte, vegane, vegetarische sowie laktose- und glutenfreie Catering-Menüs mit transparenter Allergen-Kennzeichnung.`,
+                    },
+                  },
+                ],
+              },
             ],
           }),
         },

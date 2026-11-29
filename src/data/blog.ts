@@ -128,7 +128,41 @@ export const blogPosts: BlogPost[] = [
           <li><strong>Tag 3:</strong> Mediterranes Sharing-Konzept (Focaccia-Kreationen, Pasta fresca, Burrata und geschmortes Ofengemüse).</li>
         </ul>
 
-        <h3>4. Zero-Waste und ESG-Berichterstattung: Speiselys Impact Sprint Lab '26</h3>
+        <h3>4. Formate im Vergleich: Fingerfood vs. Warmes Buffet vs. Lunch-Bowls</h3>
+        <p>Welches Catering-Format eignet sich für welches Setup? Die folgende Entscheidungstabelle hilft Office Managern bei der schnellen Budgetierung:</p>
+        <table class="w-full text-left my-6 text-sm border-collapse border border-forest/10">
+          <thead>
+            <tr class="bg-cream/50 text-forest">
+              <th class="p-3 border border-forest/10">Format</th>
+              <th class="p-3 border border-forest/10">Preis / Person</th>
+              <th class="p-3 border border-forest/10">Logistik & Besteck</th>
+              <th class="p-3 border border-forest/10">Empfohlen für</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-forest/10"><strong>Fingerfood & Flying Buffet</strong></td>
+              <td class="p-3 border border-forest/10">14,50 – 19,00 €</td>
+              <td class="p-3 border border-forest/10">Kein Besteck, Stehtische ausreichend</td>
+              <td class="p-3 border border-forest/10">1–2h Board Meetings, Networking (z. B. Arancinette von <a href="/catering/rustiko">RuStiko Berlin</a>)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-forest/10"><strong>Individuelle Lunch-Bowls</strong></td>
+              <td class="p-3 border border-forest/10">16,50 – 22,00 €</td>
+              <td class="p-3 border border-forest/10">Handliche Schalen, minimale Stellfläche</td>
+              <td class="p-3 border border-forest/10">Agile Sprints, Workshops & Hackathons</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-forest/10"><strong>Warmes Seminar-Buffet</strong></td>
+              <td class="p-3 border border-forest/10">24,00 – 35,00 €</td>
+              <td class="p-3 border border-forest/10">Chafing Dishes, Besteck & Sitzplätze</td>
+              <td class="p-3 border border-forest/10">Ganztags-Seminare & Konferenzen (z. B. Halal-Buffets von <a href="/catering/khan-baba">Khan Baba Berlin</a>)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p><em>Tipp: Alle Berliner Angebote lassen sich direkt im regionalen Portal für <a href="/catering/ort/berlin">Catering in Berlin vergleichen & anfragen</a>.</em></p>
+
+        <h3>5. Zero-Waste und ESG-Berichterstattung: Speiselys Impact Sprint Lab '26</h3>
         <p>Traditionelle Buffets produzieren im Schnitt <strong>30 % vermeidbaren Lebensmittelabfall</strong>. Vor allem große Unternehmen müssen im Rahmen der europäischen <strong>CSRD-Richtlinie</strong> (Corporate Sustainability Reporting Directive) ihre Scope-3-Emissionen nachweisen und senken.</p>
         <p>Speisely wurde offiziell für das <strong>Impact Sprint Lab '26 (UN SDG 12 & 13)</strong> ausgewählt. Unser B2B-Modell eliminiert Pufferüberhänge durch exakte Vorbestellungs-Quoten und batch-optimierte Küchenabläufe. Auf Wunsch erhalten Firmenkunden verifizierte Berichte über vermiedene Lebensmittelabfälle und eingespartes CO₂e pro Meeting.</p>
 
@@ -139,8 +173,8 @@ export const blogPosts: BlogPost[] = [
             <div class="cta-desc">Verifizierte Berliner Spitzen-Caterer für Meetings ab 10 bis 300 Personen mit direkter Angebots-Erstellung.</div>
           </div>
           <div class="cta-actions">
-            <a href="/catering" class="btn-gold">
-              Jetzt Catering anfragen →
+            <a href="/catering/ort/berlin" class="btn-gold">
+              Catering in Berlin anfragen →
             </a>
             <a href="/planner" class="btn-outline">
               Event-Planer finden
@@ -168,7 +202,41 @@ export const blogPosts: BlogPost[] = [
           <li><strong>Full-Day Seminar:</strong> Welcome breakfast + warm buffet lunch + afternoon booster (approx. 500–600g total per attendee).</li>
         </ul>
 
-        <h3>3. Sustainable Corporate Catering: Impact Sprint Lab '26</h3>
+        <h3>3. Format Comparison: Finger Food vs. Hot Buffet vs. Lunch Bowls</h3>
+        <p>Which format fits your team agenda? This benchmark matrix simplifies corporate budgeting:</p>
+        <table class="w-full text-left my-6 text-sm border-collapse border border-forest/10">
+          <thead>
+            <tr class="bg-cream/50 text-forest">
+              <th class="p-3 border border-forest/10">Format</th>
+              <th class="p-3 border border-forest/10">Price / Person</th>
+              <th class="p-3 border border-forest/10">Logistics & Setup</th>
+              <th class="p-3 border border-forest/10">Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-forest/10"><strong>Finger Food Platters</strong></td>
+              <td class="p-3 border border-forest/10">€14.50 – €19.00</td>
+              <td class="p-3 border border-forest/10">No cutlery, cocktail standing tables</td>
+              <td class="p-3 border border-forest/10">1–2h board meetings, networking (e.g. artisan bites by <a href="/catering/rustiko">RuStiko Berlin</a>)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-forest/10"><strong>Individual Lunch Bowls</strong></td>
+              <td class="p-3 border border-forest/10">€16.50 – €22.00</td>
+              <td class="p-3 border border-forest/10">Zero-touch bowls, minimal space</td>
+              <td class="p-3 border border-forest/10">Agile sprint sessions, hackathons</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-forest/10"><strong>Hot Seminar Buffet</strong></td>
+              <td class="p-3 border border-forest/10">€24.00 – €35.00</td>
+              <td class="p-3 border border-forest/10">Chafing dishes, seating tables</td>
+              <td class="p-3 border border-forest/10">Full-day conferences (e.g. authentic Halal buffets by <a href="/catering/khan-baba">Khan Baba Berlin</a>)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p><em>Compare verified packages directly on <a href="/catering/ort/berlin">Catering in Berlin</a>.</em></p>
+
+        <h3>4. Sustainable Corporate Catering: Impact Sprint Lab '26</h3>
         <p>Traditional conference buffets result in an estimated <strong>30% avoidable food surplus</strong>. With the EU <strong>CSRD directive</strong> mandating transparent Scope 3 carbon accounting, forward-thinking enterprises must rethink corporate food sourcing.</p>
         <p>Speisely has been selected for <strong>Impact Sprint Lab '26 (UN SDG 12 & 13)</strong>. By matching corporate headcounts directly to verified local kitchen production batches, Speisely eliminates buffet waste while providing enterprise clients with auditable CO₂e reduction metrics.</p>
 
@@ -179,8 +247,8 @@ export const blogPosts: BlogPost[] = [
             <div class="cta-desc">Hand-picked artisan caterers in Berlin for teams from 10 to 300 guests with transparent per-person pricing.</div>
           </div>
           <div class="cta-actions">
-            <a href="/catering" class="btn-gold">
-              Explore Caterers →
+            <a href="/catering/ort/berlin" class="btn-gold">
+              Inquire Berlin Catering →
             </a>
             <a href="/planner" class="btn-outline">
               Find Event Planner

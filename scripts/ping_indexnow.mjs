@@ -39,10 +39,17 @@ const URLS = [
   'https://speisely.de/catering/ort/frankfurt',
   'https://speisely.de/catering/ort/koeln',
   'https://speisely.de/catering/ort/duesseldorf',
+  'https://speisely.de/catering/ort/moenchengladbach',
   'https://speisely.de/catering/ort/stuttgart',
+  'https://speisely.de/catering/khan-baba',
+  'https://speisely.de/catering/veedos-kitchen',
+  'https://speisely.de/catering/rustiko',
+  'https://speisely.de/catering/kampala-rolex-germany',
+  'https://speisely.de/catering/partyservice-kuepper',
   'https://speisely.de/case-study/partyservice-kuepper',
   'https://speisely.de/case-study/haus-spaas',
-  'https://speisely.de/case-study/schnitzelschmiede'
+  'https://speisely.de/case-study/schnitzelschmiede',
+  'https://speisely.de/blog/catering-preise-vergleichen-deutschland'
 ];
 
 async function pingIndexNow() {
