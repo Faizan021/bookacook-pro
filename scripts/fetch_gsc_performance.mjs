@@ -83,6 +83,15 @@ async function getAccessToken(clientEmail, privateKey) {
   return data.access_token;
 }
 
+async function listSites(accessToken) {
+  const res = await fetch("https://www.googleapis.com/webmasters/v3/sites", {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  if (!res.ok) return [];
+  const data = await res.json();
+  return (data.siteEntry || []).map((s) => s.siteUrl);
+}
+
 async function querySearchConsole(accessToken, siteUrl, payload) {
   const encodedSite = encodeURIComponent(siteUrl);
   const url = `https://www.googleapis.com/webmasters/v3/sites/${encodedSite}/searchAnalytics/query`;
@@ -127,18 +136,22 @@ async function main() {
   const token = await getAccessToken(keyData.client_email, keyData.private_key);
   console.log("✓ Google Access Token erfolgreich erzeugt.\n");
 
-  // Determine siteUrl — test both domain property and URL prefix
-  const possibleSites = [
+  // Dynamically check authorized sites
+  console.log("🔍 Prüfe berechtigte Search Console Properties...");
+  const authorizedSites = await listSites(token);
+
+  const fallbackSites = [
     "sc-domain:speisely.de",
     "https://speisely.de/",
     "https://speisely.de",
+    "http://speisely.de/",
   ];
+
+  const possibleSites = [...new Set([...authorizedSites, ...fallbackSites])];
 
   const now = new Date();
   const endDate = new Date(now.setDate(now.getDate() - 2)).toISOString().split("T")[0]; // GSC has ~2-day lag
   const startDate = new Date(now.setDate(now.getDate() - 28)).toISOString().split("T")[0]; // 28 days back
-
-  console.log(`📅 Abfrage-Zeitraum: ${startDate} bis ${endDate} (Letzte 28 Tage)\n`);
 
   let queryData = null;
   let pageData = null;
@@ -167,12 +180,16 @@ async function main() {
 
   if (!verifiedSite || !queryData) {
     console.error("✗ Zugriff auf Speisely Property fehlgeschlagen.");
-    console.error("  Bitte prüfe, ob der Service Account in Google Search Console");
-    console.error(`  (${keyData.client_email}) als Nutzer (Eingeschränkt) hinzugefügt wurde.\n`);
+    console.error("  Grund: Der Service Account wurde in Google Search Console noch nicht hinzugefügt.");
+    console.error("\n👉 Bitte in Google Search Console (https://search.google.com/search-console) öffnen:");
+    console.error("   1. Settings (Einstellungen) ➔ Users and permissions (Nutzer & Berechtigungen)");
+    console.error(`   2. Nutzer hinzufügen: ${keyData.client_email}`);
+    console.error("   3. Berechtigung: Eingeschränkt (Restricted)\n");
     process.exit(1);
   }
 
-  console.log(`✓ Erfolgreich verbunden mit Property: ${verifiedSite}\n`);
+  console.log(`✓ Erfolgreich verbunden mit Property: ${verifiedSite}`);
+  console.log(`📅 Abfrage-Zeitraum: ${startDate} bis ${endDate} (Letzte 28 Tage)\n`);
 
   // Overall totals
   const queryRows = queryData.rows || [];
@@ -201,14 +218,18 @@ async function main() {
   );
   console.log("─".repeat(80));
 
-  queryRows.slice(0, 15).forEach((r) => {
-    const q = (r.keys[0] || "").slice(0, 40).padEnd(42);
-    const clicks = String(r.clicks || 0).padStart(8);
-    const impr = String(r.impressions || 0).padStart(8);
-    const ctr = `${((r.ctr || 0) * 100).toFixed(1)}%`.padStart(7);
-    const pos = (r.position || 0).toFixed(1).padStart(5);
-    console.log(` ${q} | ${clicks} | ${impr} | ${ctr} | ${pos}`);
-  });
+  if (queryRows.length === 0) {
+    console.log(" (Noch keine Klicks im ausgewählten Zeitraum verzeichnet)");
+  } else {
+    queryRows.slice(0, 15).forEach((r) => {
+      const q = (r.keys[0] || "").slice(0, 40).padEnd(42);
+      const clicks = String(r.clicks || 0).padStart(8);
+      const impr = String(r.impressions || 0).padStart(8);
+      const ctr = `${((r.ctr || 0) * 100).toFixed(1)}%`.padStart(7);
+      const pos = (r.position || 0).toFixed(1).padStart(5);
+      console.log(` ${q} | ${clicks} | ${impr} | ${ctr} | ${pos}`);
+    });
+  }
 
   console.log("\n📄 Top Zielseiten (Landing Pages):");
   console.log("─".repeat(80));
@@ -217,13 +238,17 @@ async function main() {
   );
   console.log("─".repeat(80));
 
-  pageRows.slice(0, 10).forEach((r) => {
-    const pageUrl = (r.keys[0] || "").replace("https://speisely.de", "") || "/";
-    const p = pageUrl.slice(0, 50).padEnd(52);
-    const clicks = String(r.clicks || 0).padStart(8);
-    const impr = String(r.impressions || 0).padStart(8);
-    console.log(` ${p} | ${clicks} | ${impr}`);
-  });
+  if (pageRows.length === 0) {
+    console.log(" (Noch keine Seitenaufrufe im ausgewählten Zeitraum verzeichnet)");
+  } else {
+    pageRows.slice(0, 10).forEach((r) => {
+      const pageUrl = (r.keys[0] || "").replace("https://speisely.de", "") || "/";
+      const p = pageUrl.slice(0, 50).padEnd(52);
+      const clicks = String(r.clicks || 0).padStart(8);
+      const impr = String(r.impressions || 0).padStart(8);
+      console.log(` ${p} | ${clicks} | ${impr}`);
+    });
+  }
 
   console.log("\n──────────────────────────────────────────────────────");
   console.log("✨ Abfrage erfolgreich abgeschlossen.\n");

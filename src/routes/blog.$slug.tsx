@@ -37,7 +37,7 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!loaderData) return { meta: [{ title: "Blog — Speisely" }] };
     const rawDesc = loaderData.description.de;
     const description = rawDesc.length > 160 ? rawDesc.slice(0, 157) + "..." : rawDesc;
-    const title = `${loaderData.title.de} | Speisely Blog`;
+    const title = loaderData.metaTitle?.de || `${loaderData.title.de} | Speisely Blog`;
     const ogImage = loaderData.image || "https://speisely.de/og-default.jpg";
     const canonicalUrl = `https://speisely.de/blog/${loaderData.slug}`;
     return {

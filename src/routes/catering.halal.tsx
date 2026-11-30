@@ -27,7 +27,7 @@ export const Route = createFileRoute("/catering/halal")({
       {
         name: "description",
         content:
-          "Zertifiziertes Halal Catering für Firmenfeiern, Hochzeiten & Events: Feinstes Fleisch, Buffets & Fingerfood in Berlin, Frankfurt, München & ganz DE.",
+          "100% zertifiziertes Halal Catering: Karachi Biryani Degs, Live-BBQ & Buffets ab 18,50 € p.P. für Firmenfeiern & Hochzeiten in Berlin & ganz DE.",
       },
       {
         name: "keywords",

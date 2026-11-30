@@ -18,6 +18,10 @@ export type BlogPost = {
     de: string;
     en: string;
   };
+  metaTitle?: {
+    de: string;
+    en: string;
+  };
   description: {
     de: string;
     en: string;
@@ -56,6 +60,10 @@ export const blogPosts: BlogPost[] = [
     title: {
       de: "Catering für Meetings & Seminare in Berlin: Der Leitfaden für Office Manager",
       en: "Corporate Meeting & Seminar Catering in Berlin: The Complete Office Manager Guide",
+    },
+    metaTitle: {
+      de: "Meeting-Catering Berlin: Preise ab 14,50 € | Speisely",
+      en: "Meeting Catering Berlin from €14.50 | Speisely",
     },
     description: {
       de: "Catering für Meetings & Seminare in Berlin: Mengenplanung, Brainfood, Zeitpläne & Zero-Waste-Catering für Office Manager. Jetzt B2B-Catering konfigurieren!",
@@ -119,6 +127,17 @@ export const blogPosts: BlogPost[] = [
           </tbody>
         </table>
         <p><em>Tipp: Für eine tiefergehende Mengenanalyse von Fleisch- und Beilagenkomponenten empfehlen wir auch den <a href="/case-study/partyservice-kuepper">Catering-Mengenratgeber unseres Partners Partyservice Küpper</a>.</em></p>
+
+        <div class="my-6 p-5 sm:p-6 rounded-2xl bg-[#FAF7F0] border border-forest/15 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#8C6B1F] bg-white px-2.5 py-0.5 rounded-full border border-forest/10">B2B Rechner</span>
+            <h4 class="font-serif text-base font-bold text-forest mt-1.5 mb-0.5">Speisemengen für dein Berlin-Meeting berechnen</h4>
+            <p class="text-xs text-forest/75">Exakte Portionskalkulation in Gramm für 10 bis 500 Gäste inklusive Fingerfood, Buffet & Getränke.</p>
+          </div>
+          <a href="/catering/rechner" class="shrink-0 px-4 py-2.5 rounded-xl bg-forest text-[#F6F4EB] text-xs font-bold hover:bg-[#0D4E30] transition shadow-sm">
+            Zum Catering-Rechner →
+          </a>
+        </div>
 
         <h3>3. Mehrtägige Seminare: Vielfalt statt Routine</h3>
         <p>Bei 2- bis 4-tägigen Schulungen in Berliner Konferenzhotels oder Coworking-Spaces wie Factory Berlin, Mindspace oder Betahaus ermüden Teams schnell, wenn die Stilistik stagniert:</p>
