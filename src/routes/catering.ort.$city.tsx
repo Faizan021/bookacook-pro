@@ -171,18 +171,19 @@ export const Route = createFileRoute("/catering/ort/$city")({
   ),
 });
 
-const BERLIN_KIEZE = [
-  { name: "Wedding", partner: "Khan Baba Berlin", zip: "13347" },
-  { name: "Mitte", partner: "Khan Baba & Küpper", zip: "10115" },
-  { name: "Moabit", partner: "Khan Baba Berlin", zip: "10551" },
-  { name: "Kreuzberg", partner: "Partyservice Küpper", zip: "10961" },
-  { name: "Friedenau", partner: "Partyservice Küpper", zip: "12159" },
-  { name: "Steglitz", partner: "Partyservice Küpper", zip: "12163" },
-  { name: "Charlottenburg", partner: "Khan Baba Berlin", zip: "10585" },
-  { name: "Schöneberg", partner: "Partyservice Küpper", zip: "10823" },
-  { name: "Neukölln", partner: "Khan Baba & Küpper", zip: "12043" },
-  { name: "Prenzlauer Berg", partner: "RuStiko Catering", zip: "10405" },
-  { name: "Friedrichshain", partner: "RuStiko Catering", zip: "10243" },
+const BERLIN_BEZIRKE = [
+  "Mitte",
+  "Wedding",
+  "Kreuzberg",
+  "Charlottenburg",
+  "Friedenau",
+  "Steglitz",
+  "Schöneberg",
+  "Neukölln",
+  "Prenzlauer Berg",
+  "Friedrichshain",
+  "Pankow",
+  "Spandau",
 ];
 
 function GeoCateringPage() {
@@ -344,30 +345,34 @@ function GeoCateringPage() {
           ))}
         </div>
 
-        {/* Berlin Kiez Quick Targeting */}
+        {/* Berlin Bezirke: 100% Stadtweite Liefergarantie ohne PLZ-Einschränkung */}
         {isBerlin && (
-          <div className="mt-6 pt-5 border-t border-forest/10">
-            <div className="flex items-center gap-2 mb-3">
-              <MapPin className="h-4 w-4 text-[#b28a3c]" />
-              <span className="text-xs font-bold uppercase tracking-wider text-forest/70">
-                Berliner Bezirke &amp; Kieze (Liefergebiete)
+          <div className="mt-6 pt-5 border-t border-forest/10 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-[#b28a3c]" />
+                <span className="text-xs font-bold uppercase tracking-wider text-forest">
+                  100% Stadtweite Liefergarantie — Alle Bezirke &amp; Berliner Umland
+                </span>
+              </div>
+              <span className="text-[11px] text-forest/70 font-medium">
+                Lieferung in alle PLZ-Zonen ohne Einschränkung
               </span>
             </div>
             <div className="flex flex-wrap gap-2">
-              {BERLIN_KIEZE.map((kiez) => {
-                const isActive = query.toLowerCase().includes(kiez.name.toLowerCase());
+              {BERLIN_BEZIRKE.map((bezirk) => {
+                const isActive = query.toLowerCase().includes(bezirk.toLowerCase());
                 return (
                   <button
-                    key={kiez.name}
-                    onClick={() => setQuery(isActive ? "" : kiez.name)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer border ${
+                    key={bezirk}
+                    onClick={() => setQuery(isActive ? "" : bezirk)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer border ${
                       isActive
                         ? "bg-forest text-cream border-forest shadow-sm"
                         : "bg-white/80 hover:bg-forest/5 text-forest/80 border-forest/15"
                     }`}
                   >
-                    {kiez.name}
-                    <span className="ml-1.5 opacity-60 text-[10px]">({kiez.zip})</span>
+                    {bezirk}
                   </button>
                 );
               })}

@@ -261,22 +261,13 @@ export const Route = createFileRoute("/catering/$slug")({
                   : "€€",
                 currenciesAccepted: "EUR",
                 telephone: c.phone || (params.slug === "khan-baba" ? "+49 30 45028448" : undefined),
-                areaServed:
-                  params.slug === "khan-baba"
-                    ? [
-                        "Berlin-Wedding (13347)",
-                        "Berlin-Mitte (10115)",
-                        "Berlin-Moabit (10551)",
-                        "Berlin-Charlottenburg (10623)",
-                        "Berlin-Kreuzberg (10961)",
-                        "Berlin-Steglitz (12163)",
-                        "Berlin-Neukölln (12043)",
-                        "Berlin-Friedenau (12159)",
-                        "Berlin-Pankow (13187)",
-                      ]
-                    : (c as any)?.seo_service_areas?.length
-                      ? (c as any).seo_service_areas
-                      : city,
+                areaServed: [
+                  { "@type": "City", name: city },
+                  {
+                    "@type": "AdministrativeArea",
+                    name: `${city} und Metropolregion (alle Bezirke & Umland)`,
+                  },
+                ],
                 ...((c as any)?.seo_event_types_target?.length ||
                 (c as any)?.seo_catering_styles?.length
                   ? {
