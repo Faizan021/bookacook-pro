@@ -20,7 +20,8 @@
     "ping:indexnow": "node scripts/ping_indexnow.mjs",
     "verify:deploy": "node scripts/smoke-test.mjs",
     "check": "node scripts/verify_agent_graph.js && tsc --noEmit && vite build && node scripts/smoke_test.js",
-    "prepare": "husky"
+    "prepare": "husky",
+    "report:gsc": "node scripts/fetch_gsc_performance.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

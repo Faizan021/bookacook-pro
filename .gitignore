@@ -33,6 +33,8 @@ dist-ssr
 
 .vercel
 .env*
+*service-account*.json
+*gsc*.json
 playwright-report/
 test-results/
 lighthouse-*.json
