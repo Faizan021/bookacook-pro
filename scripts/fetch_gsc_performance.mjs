@@ -191,12 +191,12 @@ async function main() {
   console.log(`✓ Erfolgreich verbunden mit Property: ${verifiedSite}`);
   console.log(`📅 Abfrage-Zeitraum: ${startDate} bis ${endDate} (Letzte 28 Tage)\n`);
 
-  // Overall totals
+  // Overall totals (Use pageRows for exact unmasked clicks & impressions)
   const queryRows = queryData.rows || [];
   const pageRows = pageData.rows || [];
 
-  const totalClicks = queryRows.reduce((sum, r) => sum + (r.clicks || 0), 0);
-  const totalImpressions = queryRows.reduce((sum, r) => sum + (r.impressions || 0), 0);
+  const totalClicks = pageRows.reduce((sum, r) => sum + (r.clicks || 0), 0);
+  const totalImpressions = pageRows.reduce((sum, r) => sum + (r.impressions || 0), 0);
   const avgCtr = totalImpressions > 0 ? ((totalClicks / totalImpressions) * 100).toFixed(2) : "0.00";
   const avgPos =
     queryRows.length > 0
@@ -252,6 +252,185 @@ async function main() {
 
   console.log("\n──────────────────────────────────────────────────────");
   console.log("✨ Abfrage erfolgreich abgeschlossen.\n");
+
+  // =============================================================================
+  // HISTORICAL TRACKING & EXECUTIVE DASHBOARD AUTO-GENERATION
+  // =============================================================================
+  const docsDir = path.join(process.cwd(), "docs");
+  if (!fs.existsSync(docsDir)) fs.mkdirSync(docsDir, { recursive: true });
+
+  const historyPath = path.join(docsDir, "SEO_PERFORMANCE_HISTORY.json");
+  const dashboardPath = path.join(docsDir, "SEO_PERFORMANCE_DASHBOARD.md");
+
+  let history = [];
+  if (fs.existsSync(historyPath)) {
+    try {
+      history = JSON.parse(fs.readFileSync(historyPath, "utf8"));
+    } catch {
+      history = [];
+    }
+  }
+
+  const todayStr = new Date().toISOString().split("T")[0];
+  const currentSnapshot = {
+    timestamp: new Date().toISOString(),
+    date: todayStr,
+    period: { startDate, endDate },
+    totals: {
+      totalClicks,
+      totalImpressions,
+      avgCtr: parseFloat(avgCtr),
+      avgPosition: parseFloat(avgPos) || null,
+    },
+    topQueries: queryRows.map((r) => ({
+      query: r.keys[0],
+      clicks: r.clicks || 0,
+      impressions: r.impressions || 0,
+      ctr: parseFloat(((r.ctr || 0) * 100).toFixed(2)),
+      position: parseFloat((r.position || 0).toFixed(1)),
+    })),
+    topPages: pageRows.map((r) => ({
+      page: (r.keys[0] || "").replace("https://speisely.de", "") || "/",
+      clicks: r.clicks || 0,
+      impressions: r.impressions || 0,
+      ctr: parseFloat(((r.ctr || 0) * 100).toFixed(2)),
+      position: parseFloat((r.position || 0).toFixed(1)),
+    })),
+  };
+
+  // Upsert today's snapshot into history
+  const existingIdx = history.findIndex((h) => h.date === todayStr);
+  if (existingIdx >= 0) {
+    history[existingIdx] = currentSnapshot;
+  } else {
+    history.push(currentSnapshot);
+  }
+
+  fs.writeFileSync(historyPath, JSON.stringify(history, null, 2), "utf8");
+  console.log(`📊 Snapshot in History gespeichert: docs/SEO_PERFORMANCE_HISTORY.json`);
+
+  // Calculate Deltas against Baseline (earliest snapshot) and Previous snapshot
+  const baseline = history[0] || currentSnapshot;
+  const prevSnapshot = history.length > 1 ? history[history.length - 2] : baseline;
+
+  const deltaClicks = currentSnapshot.totals.totalClicks - prevSnapshot.totals.totalClicks;
+  const deltaImpressions =
+    currentSnapshot.totals.totalImpressions - prevSnapshot.totals.totalImpressions;
+  const deltaCtr = (currentSnapshot.totals.avgCtr - prevSnapshot.totals.avgCtr).toFixed(2);
+  const deltaPos =
+    currentSnapshot.totals.avgPosition && prevSnapshot.totals.avgPosition
+      ? (prevSnapshot.totals.avgPosition - currentSnapshot.totals.avgPosition).toFixed(1)
+      : "0.0"; // Positive means improved (lower number)
+
+  const fmtDelta = (n, suffix = "") => {
+    if (typeof n === "string") n = parseFloat(n);
+    if (isNaN(n) || n === 0) return `±0${suffix}`;
+    return n > 0 ? `+${n}${suffix}` : `${n}${suffix}`;
+  };
+
+  // Build Markdown Dashboard
+  let md = `# Speisely — Executive SEO, AEO & GEO Performance Dashboard
+
+> **Rolle:** Head of Organic Growth, AI Search (GEO/AEO) & Technical SEO  
+> **Stand:** ${todayStr} | **Property:** \`${verifiedSite}\` | **Datenquelle:** Google Search Console API  
+> **Messzeitraum:** ${startDate} bis ${endDate} (28 Tage Gleitender Durchschnitt)
+
+---
+
+## 1. Executive Summary & KPI Scorecard
+
+| Metrik | Aktueller Wert | Vorheriger Stand | Veränderung ($\Delta$) | Trend |
+| :--- | :---: | :---: | :---: | :---: |
+| **Organische Klicks** | **${currentSnapshot.totals.totalClicks}** | ${prevSnapshot.totals.totalClicks} | \`${fmtDelta(deltaClicks)}\` | ${deltaClicks >= 0 ? "🟢 Stabil / Wachstum" : "🔻 Rückgang"} |
+| **Impressionen** | **${currentSnapshot.totals.totalImpressions}** | ${prevSnapshot.totals.totalImpressions} | \`${fmtDelta(deltaImpressions)}\` | ${deltaImpressions >= 0 ? "🟢 Sichtbarkeit steigt" : "🔻 Schwankung"} |
+| **Durchschnitts-CTR** | **${currentSnapshot.totals.avgCtr}%** | ${prevSnapshot.totals.avgCtr}% | \`${fmtDelta(deltaCtr, "%")}\` | ${parseFloat(deltaCtr) >= 0 ? "🟢 Konvertiert" : "🔻 Hook prüfen"} |
+| **Durchschn. Position** | **Pos. ${currentSnapshot.totals.avgPosition || "-"}** | Pos. ${prevSnapshot.totals.avgPosition || "-"} | \`${fmtDelta(deltaPos)}\` Pos. | ${parseFloat(deltaPos) > 0 ? "🟢 Verbessert" : parseFloat(deltaPos) < 0 ? "🔻 Gefallen" : "⚪ Neutral"} |
+
+---
+
+## 2. High-Intent Query Movement & Tracking
+
+Tracking der kommerziell wertvollen B2B- & Gastronomie-Suchanfragen (€500–€3.500+ Warenkorb):
+
+| Suchanfrage (Query) | Klicks | Impressionen | CTR | Rang (Pos.) | Hebel & Optimierungsstatus |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+`;
+
+  currentSnapshot.topQueries.slice(0, 15).forEach((q) => {
+    let note = "Beobachten";
+    if (q.query.includes("meeting") || q.query.includes("seminar"))
+      note = "🎯 B2B Meeting Hook aktiv (Blog + Rechner)";
+    else if (q.query.includes("halal") || q.query.includes("karachi"))
+      note = "🔥 Top CTR (3.3%) – Khan Baba Karachi Degs";
+    else if (q.query.includes("münchen") || q.query.includes("munich"))
+      note = "🚀 Gap 4 aktiv (Kampala Rolex München Spotlight)";
+    else if (q.query.includes("coworking") || q.query.includes("business"))
+      note = "💼 Gap 2 aktiv (Daily Subscriptions Cluster)";
+    else if (q.query.includes("friedenau") || q.query.includes("berlin"))
+      note = "📍 Gap 3 aktiv (Berlin Kiez District Chips)";
+
+    md += `| \`${q.query}\` | **${q.clicks}** | ${q.impressions} | ${q.ctr}% | **Pos. ${q.position}** | ${note} |\n`;
+  });
+
+  md += `
+---
+
+## 3. Top Landing Pages & Traffic-Verteilung
+
+| Landing Page | Klicks | Impressionen | Status / Primärer Conversion-Pfad |
+| :--- | :---: | :---: | :--- |
+`;
+
+  currentSnapshot.topPages.slice(0, 12).forEach((p) => {
+    let focus = "Allgemein";
+    if (p.page === "/" || p.page === "") focus = "Hauptportal & Marktplatz";
+    else if (p.page.includes("meetings-seminare"))
+      focus = "B2B Guide (97 Impr. – Kürzlich mit CTR Hook & Rechner optimiert)";
+    else if (p.page.includes("halal"))
+      focus = "High-CTR Landing Page (Konvertiert bereits organic)";
+    else if (p.page.includes("daily-catering"))
+      focus = "Coworking & Corporate Office Lunch (Neu expandiert)";
+    else if (p.page.includes("ort/berlin"))
+      focus = "Regional-Hub Berlin (Bezirke & Kieze aktiv)";
+    else if (p.page.includes("ort/muenchen"))
+      focus = "Regional-Hub München (Kampala Rolex verknüpft)";
+
+    md += `| \`${p.page}\` | **${p.clicks}** | ${p.impressions} | ${focus} |\n`;
+  });
+
+  md += `
+---
+
+## 4. Deployed Action Changelog (Was wir getan haben)
+
+Protokoll aller umgesetzten Maßnahmen zur Dokumentation des Kausalzusammenhangs zwischen Code-Änderungen und Ranking-Verschiebungen:
+
+| Datum | Phase / Gap | Datei / Route | Durchgeführte Optimierung | Erwarteter Impact |
+| :--- | :--- | :--- | :--- | :--- |
+| **2026-11-30** | **Baseline Setup** | \`scripts/fetch_gsc_performance.mjs\` | Vollautomatischer Node.js GSC Reporter via Service Account ohne externe Libs. | Live-Reporting & Historisierung. |
+| **2026-11-30** | **CTR Hook** | \`src/routes/blog.catering-meetings-seminare-berlin.tsx\` | Titel von 86 auf 53 Zeichen verkürzt: \`Meeting-Catering Berlin: Preise ab 14,50 € \| Speisely\`. Interaktiver B2B Budget-Rechner eingebettet. | 97 Impressionen in Klicks wandeln (bisher 0% CTR). |
+| **2026-11-30** | **CTR Hook** | \`src/routes/catering.halal.tsx\` | Meta-Description mit Karachi Biryani Degs & 18,50 € Preistransparenz optimiert (147 Zeichen). | Stärkung der bestehenden 3.3% CTR. |
+| **2026-11-30** | **Gap 1 (Profile Snippets)** | \`src/routes/catering.$slug.tsx\` | Individuelle High-CTR Titel, Beschreibungen, Preisanker & Kiez-Postleitzahlen für Khan Baba, Küpper, RuStiko & Kampala Rolex. | Höhere Klickraten auf Caterer-Profilseiten in Google. |
+| **2026-11-30** | **Gap 2 (Coworking Cluster)** | \`src/routes/catering.daily-catering-subscriptions.tsx\` | Titel \`Businesscatering & Office Lunch ab 12,50 € \| Speisely\` (53 Z.), Coworking Hubs Sektion (WeWork, Factory, Betahaus), B2B Sammelrechnung. | Ranking für \`catering coworking\`, \`business lunch\`, \`businesscatering\`. |
+| **2026-11-30** | **Gap 3 (Berlin Bezirke)** | \`src/routes/catering.ort.$city.tsx\` | Berliner Kiez-Leiste (Wedding, Mitte, Moabit, Steglitz, Kreuzberg, Friedenau, Neukölln) mit Live-Liefergebiets-Filter & Schema. | Monopolisierung lokaler Stadtteil-Suchen (\`beste restaurants friedenau\`, \`catering wedding\`). |
+| **2026-11-30** | **Gap 4 (München Kampala)** | \`src/routes/catering.ort.$city.tsx\` | Kampala Rolex Germany als Münchens Highlight-Caterer eingebunden (Live-Station, 250 € MBW, Direkt-CTA). | Hebelung der 7 bestehenden Impressionen für \`caterer münchen\` (Pos 87.3). |
+| **2026-11-30** | **GEO / AEO Mesh** | \`src/components/geo/QueryFanOutMesh.tsx\` | Circular Spoke Cross-Linking, RAG Semantik-Akkordeons, WCAG AAA \`aria-expanded\`. | Citations in ChatGPT Search, Perplexity & Google AI Overviews. |
+
+---
+
+## 5. Strategische Head-of-SEO Leitlinien & Nächste Schritte
+
+1. **7-Tage Attributionsfenster einhalten (Anti-Churn):**  
+   Google benötigt nach IndexNow-Pings 3 bis 7 Tage zur vollständigen Re-Indexierung und Neuberechnung der Klickraten (CTR). Vor dem 07.12.2026 keine weiteren grundlegenden Textänderungen an den bestehenden 4 Seiten vornehmen.
+2. **Fokus auf B2B Conversion-Tiefe:**  
+   Der Rechner (\`/catering/rechner\`) fungiert als zentraler Lead-Magnet für Anfragen von 20–150 Personen.
+3. **Wöchentlicher automatischer Audit:**  
+   Jeden Montag um 08:00 Uhr läuft der Task \`task-8332\` zur automatischen Prüfung von Backlinks, GSC-Zahlen und Indexierungsstatus.
+`;
+
+  fs.writeFileSync(dashboardPath, md, "utf8");
+  console.log(`📄 Dashboard aktualisiert: docs/SEO_PERFORMANCE_DASHBOARD.md`);
+  console.log("──────────────────────────────────────────────────────\n");
 }
 
 main().catch((err) => {

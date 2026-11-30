@@ -9,6 +9,9 @@ import {
   ArrowRight,
   Clock,
   Star,
+  MapPin,
+  Users,
+  Calculator,
 } from "lucide-react";
 import { SiteShell } from "@/components/SiteShell";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -18,22 +21,56 @@ import { PageHero } from "@/components/PageHero";
 export const Route = createFileRoute("/catering/daily-catering-subscriptions")({
   head: () => ({
     meta: [
-      { title: "Office & Meeting Catering für Firmen bestellen — Speisely" },
+      { title: "Businesscatering & Office Lunch ab 12,50 € | Speisely" },
       {
         name: "description",
         content:
-          "Office Lunch Catering für Firmen & Teams: Catering für Meetings und Büros online konfigurieren. Frische Menüs, pünktliche Lieferung & Sammelrechnung.",
+          "Business Catering & Lunch für Büros, Coworking Spaces & Teams: Warme Buffets, Bowls & Meetings ab 12,50 € p.P. mit Sammelrechnung in Berlin & ganz DE.",
       },
-      { property: "og:title", content: "Office & Meeting Catering für Firmen — Speisely" },
+      { property: "og:title", content: "Businesscatering & Office Lunch ab 12,50 € | Speisely" },
       {
         property: "og:description",
         content:
-          "Warmes, frisches Mittagessen direkt geliefert für dein Büro. Konfiguriere deinen wöchentlichen oder täglichen Essensplan.",
+          "Business Catering & Lunch für Büros, Coworking Spaces & Teams: Warme Buffets, Bowls & Meetings ab 12,50 € p.P. mit Sammelrechnung in Berlin & ganz DE.",
       },
       { property: "og:url", content: "https://speisely.de/catering/daily-catering-subscriptions" },
     ],
     links: [
       { rel: "canonical", href: "https://speisely.de/catering/daily-catering-subscriptions" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Businesscatering & Office Lunch Lieferservice",
+          serviceType: "Corporate Food Service",
+          provider: {
+            "@type": "Organization",
+            name: "Speisely",
+            url: "https://speisely.de",
+          },
+          areaServed: [
+            { "@type": "City", name: "Berlin" },
+            { "@type": "City", name: "München" },
+            { "@type": "Country", name: "DE" },
+          ],
+          offers: {
+            "@type": "Offer",
+            price: "12.50",
+            priceCurrency: "EUR",
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: "12.50",
+              priceCurrency: "EUR",
+              unitText: "Person",
+            },
+          },
+          description:
+            "Regelmäßige Mittagsverpflegung und Event-Catering für Teams, Agenturen und Coworking Spaces mit konsolidierter Monatsrechnung.",
+        }),
+      },
     ],
   }),
   component: DailySubscriptions,
@@ -248,6 +285,98 @@ function DailySubscriptions() {
                 className="w-full h-full object-cover"
               />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Coworking Spaces & B2B Lunch Hubs Cluster */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-16 md:py-20 text-left border-t border-[#eadfce]/30">
+        <div className="surface-card p-8 sm:p-12 rounded-[2.5rem] border border-forest/15 shadow-sm space-y-8">
+          <div className="max-w-3xl space-y-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-forest/5 px-3 py-1 text-xs font-bold uppercase tracking-wider text-forest/70">
+              <Building className="h-3.5 w-3.5 text-[#b28a3c]" /> Coworking &amp; Business Lunch
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-forest">
+              {lang === "de"
+                ? "Catering für Coworking Spaces & flexible Büros"
+                : "Catering for Coworking Spaces & Flexible Workspaces"}
+            </h2>
+            <p className="text-sm sm:text-base text-forest/75 leading-relaxed">
+              {lang === "de"
+                ? "Egal ob WeWork, Factory Berlin, Betahaus, Mindspace oder euer eigenes Firmenbüro: Speisely koordiniert regelmäßige Team-Lunches, Seminar-Platten und After-Work-Events ohne operativen Mehraufwand für euer Office Management."
+                : "Whether WeWork, Factory Berlin, Betahaus, Mindspace, or your private company office: Speisely coordinates regular team lunches, seminar platters, and after-work events with zero administrative burden on office management."}
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-3">
+            <div className="p-6 rounded-2xl bg-cream/40 border border-forest/10 space-y-3">
+              <div className="h-10 w-10 rounded-xl bg-forest/10 text-forest grid place-items-center">
+                <Clock className="h-5 w-5" />
+              </div>
+              <h3 className="font-display text-lg font-bold text-forest">
+                {lang === "de" ? "Geräuschlose Anlieferung" : "Silent Delivery"}
+              </h3>
+              <p className="text-xs text-forest/75 leading-relaxed">
+                {lang === "de"
+                  ? "Direktzustellung zur Community Kitchen oder Eventfläche mit präzisem 15-Minuten-Zeitfenster ohne Unterbrechung der Rezeption."
+                  : "Direct drop-off at community kitchens or event areas within a 15-minute delivery window without reception disruption."}
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-cream/40 border border-forest/10 space-y-3">
+              <div className="h-10 w-10 rounded-xl bg-forest/10 text-forest grid place-items-center">
+                <Utensils className="h-5 w-5" />
+              </div>
+              <h3 className="font-display text-lg font-bold text-forest">
+                {lang === "de" ? "100% Diät-Transparenz" : "100% Dietary Clarity"}
+              </h3>
+              <p className="text-xs text-forest/75 leading-relaxed">
+                {lang === "de"
+                  ? "Klare Trennung und Kennzeichnung: Halal-zertifiziert, vegan, vegetarisch und allergenarm – so fühlt sich jedes Teammitglied wertgeschätzt."
+                  : "Strict separation and clear labeling: Halal-certified, vegan, vegetarian, and low-allergen so every team member feels included."}
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-cream/40 border border-forest/10 space-y-3">
+              <div className="h-10 w-10 rounded-xl bg-forest/10 text-forest grid place-items-center">
+                <Building className="h-5 w-5" />
+              </div>
+              <h3 className="font-display text-lg font-bold text-forest">
+                {lang === "de" ? "Zentrale Monatsabrechnung" : "Consolidated Billing"}
+              </h3>
+              <p className="text-xs text-forest/75 leading-relaxed">
+                {lang === "de"
+                  ? "Eine Monatsrechnung für alle Caterings, Kostenstellenaufteilung nach Abteilungen und standardisierte B2B-Zahlungsziele."
+                  : "One single monthly invoice across all catering events, department cost-center breakdown, and standard corporate payment terms."}
+              </p>
+            </div>
+          </div>
+
+          {/* Direct Linking Spoke to B2B Resources & Top Caterers */}
+          <div className="pt-4 border-t border-forest/10 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-forest/80">
+              <span className="font-semibold text-forest">Beliebte B2B-Optionen:</span>
+              <Link
+                to="/catering/$slug"
+                params={{ slug: "khan-baba" }}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-forest/5 hover:bg-forest/10 text-forest font-medium transition"
+              >
+                Khan Baba (Halal Corporate ab 18,50 €)
+              </Link>
+              <Link
+                to="/catering/$slug"
+                params={{ slug: "partyservice-kuepper" }}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-forest/5 hover:bg-forest/10 text-forest font-medium transition"
+              >
+                Partyservice Küpper (Fingerfood &amp; Platten)
+              </Link>
+            </div>
+            <Link
+              to="/catering/rechner"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#b28a3c] hover:underline"
+            >
+              <Calculator className="h-4 w-4" /> B2B Catering Budget kalkulieren &rarr;
+            </Link>
           </div>
         </div>
       </section>

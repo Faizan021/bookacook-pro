@@ -171,6 +171,20 @@ export const Route = createFileRoute("/catering/ort/$city")({
   ),
 });
 
+const BERLIN_KIEZE = [
+  { name: "Wedding", partner: "Khan Baba Berlin", zip: "13347" },
+  { name: "Mitte", partner: "Khan Baba & Küpper", zip: "10115" },
+  { name: "Moabit", partner: "Khan Baba Berlin", zip: "10551" },
+  { name: "Kreuzberg", partner: "Partyservice Küpper", zip: "10961" },
+  { name: "Friedenau", partner: "Partyservice Küpper", zip: "12159" },
+  { name: "Steglitz", partner: "Partyservice Küpper", zip: "12163" },
+  { name: "Charlottenburg", partner: "Khan Baba Berlin", zip: "10585" },
+  { name: "Schöneberg", partner: "Partyservice Küpper", zip: "10823" },
+  { name: "Neukölln", partner: "Khan Baba & Küpper", zip: "12043" },
+  { name: "Prenzlauer Berg", partner: "RuStiko Catering", zip: "10405" },
+  { name: "Friedrichshain", partner: "RuStiko Catering", zip: "10243" },
+];
+
 function GeoCateringPage() {
   const { location, seoData, vendors, aggregateRating, searchParams } =
     Route.useLoaderData() as any;
@@ -188,8 +202,16 @@ function GeoCateringPage() {
     });
   };
 
+  const isBerlin = /berlin/i.test(location.name);
+  const isMuenchen = /m[üu]nchen/i.test(location.name);
+
   const filteredVendors = vendors.filter((v: any) => {
-    const qMatch = !query || v.name.toLowerCase().includes(query.toLowerCase());
+    const qLower = query.toLowerCase();
+    const qMatch =
+      !query ||
+      v.name.toLowerCase().includes(qLower) ||
+      (v.description && v.description.toLowerCase().includes(qLower)) ||
+      (v.city && v.city.toLowerCase().includes(qLower));
     // Diet filtering usually relies on a `tags` array or similar, defaulting to true if none present in caterer
     const dMatch =
       currentDiet === "all" || (v.description && v.description.toLowerCase().includes(currentDiet));
@@ -321,12 +343,85 @@ function GeoCateringPage() {
             </button>
           ))}
         </div>
+
+        {/* Berlin Kiez Quick Targeting */}
+        {isBerlin && (
+          <div className="mt-6 pt-5 border-t border-forest/10">
+            <div className="flex items-center gap-2 mb-3">
+              <MapPin className="h-4 w-4 text-[#b28a3c]" />
+              <span className="text-xs font-bold uppercase tracking-wider text-forest/70">
+                Berliner Bezirke &amp; Kieze (Liefergebiete)
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {BERLIN_KIEZE.map((kiez) => {
+                const isActive = query.toLowerCase().includes(kiez.name.toLowerCase());
+                return (
+                  <button
+                    key={kiez.name}
+                    onClick={() => setQuery(isActive ? "" : kiez.name)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer border ${
+                      isActive
+                        ? "bg-forest text-cream border-forest shadow-sm"
+                        : "bg-white/80 hover:bg-forest/5 text-forest/80 border-forest/15"
+                    }`}
+                  >
+                    {kiez.name}
+                    <span className="ml-1.5 opacity-60 text-[10px]">({kiez.zip})</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Vendor Grid */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-12">
         {/* AEO Fan-Out & Quick Answer Snippet Block */}
         <CityAeoQuickFacts cityName={location.name} />
+
+        {/* Munich Spotlight: Kampala Rolex Germany */}
+        {isMuenchen && (
+          <div className="mb-10 rounded-3xl bg-forest p-6 sm:p-8 text-cream flex flex-col md:flex-row items-center gap-6 justify-between shadow-lg border border-forest/10 text-left">
+            <div className="space-y-3 max-w-xl">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-cream/20 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-mint backdrop-blur-sm">
+                <Sparkles className="h-3 w-3 fill-mint text-mint" /> München Highlight
+              </span>
+              <h3 className="font-display text-2xl sm:text-3xl text-mint font-bold">
+                Kampala Rolex Germany – Live Street Food &amp; Buffets
+              </h3>
+              <p className="text-sm text-cream/80 leading-relaxed">
+                Authentisches ostafrikanisches Catering mit Live-Rolex-Station, Chapman Mocktails,
+                knusprigen Sambusas &amp; traditionellem Pilau Reis für Office-Events &amp; Feiern
+                in ganz München.
+              </p>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <Link
+                  to="/catering/$slug"
+                  params={{ slug: "kampala-rolex-germany" }}
+                  className="rounded-full bg-mint text-forest px-5 py-2.5 text-xs font-bold hover:bg-white transition shadow-sm inline-flex items-center gap-1.5"
+                >
+                  Kampala Rolex Menü ansehen <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  to="/catering/rechner"
+                  className="rounded-full border border-cream/20 bg-cream/10 hover:bg-cream/20 text-cream px-5 py-2.5 text-xs font-medium transition"
+                >
+                  Catering Budget berechnen
+                </Link>
+              </div>
+            </div>
+            <div className="w-full md:w-64 aspect-[4/3] rounded-2xl overflow-hidden shrink-0 border-2 border-white/10 shadow-md">
+              <img
+                src="/caterers/kampala-rolex-muenchen/06_buffet_event_guests.jpg"
+                alt="Kampala Rolex Munich Catering Event"
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        )}
 
         {vendors.length === 0 ? (
           <div className="space-y-12">

@@ -189,11 +189,42 @@ export const Route = createFileRoute("/catering/$slug")({
   head: ({ loaderData, params }) => {
     const c = loaderData?.fullCaterer;
     const city = c?.area ?? "Deutschland";
-    const rawDesc = c
-      ? `Professionelles Catering von ${c.name} in ${city}. Jetzt Anfrage stellen auf Speisely.`
-      : "Caterer auf Speisely – Catering für Events, Firmen & Hochzeiten.";
-    const description = rawDesc.length > 160 ? rawDesc.slice(0, 157) + "..." : rawDesc;
-    const title = c ? `${c.name} – Catering in ${city} | Speisely` : "Catering – Speisely";
+
+    // High-CTR tailored SERP hooks per partner
+    let title = "Catering – Speisely";
+    let description = "Catering für Events, Firmen & Hochzeiten auf Speisely vergleichen & anfragen.";
+
+    if (params.slug === "khan-baba") {
+      title = "Khan Baba Berlin: Halal Catering & Degs ab 16,50 €";
+      description =
+        "100% Halal Catering von Khan Baba Berlin: Karachi Biryani Degs, Nihari & Buffets ab 16,50 € p.P. für Events & Hochzeiten. Jetzt anfragen!";
+    } else if (params.slug === "partyservice-kuepper") {
+      title = "Partyservice Küpper: BBQ & Catering NRW ab 22 €";
+      description =
+        "Handwerkliches BBQ & Event-Catering von Partyservice Küpper: Spanferkel, Grillbuffets & Firmenfeiern in ganz NRW ab 22 € p.P. Jetzt anfragen!";
+    } else if (params.slug === "rustiko") {
+      title = "RuStiko Berlin: Sizilianisches Fingerfood ab 16,50 €";
+      description =
+        "Sizilianisches Street Food & Fingerfood Catering von RuStiko Berlin: Arancinette, Pinsa & Buffets ab 16,50 € p.P. für Empfänge & Events.";
+    } else if (params.slug === "kampala-rolex-germany") {
+      title = "Kampala Rolex: Ugandisches Catering München ab 15 €";
+      description =
+        "Authentisches ostafrikanisches & Street Food Catering von Kampala Rolex in München: Frische Rolex Rolls & Buffets ab 15 € p.P. Jetzt anfragen!";
+    } else if (c) {
+      const priceHook = c.perPerson ? ` ab ${Math.round(c.perPerson)} €` : "";
+      title = `${c.name}: Catering in ${city}${priceHook} | Speisely`;
+      if (title.length > 58) {
+        title = `${c.name}: Catering ${city} | Speisely`;
+        if (title.length > 58) {
+          title = `${c.name} | Catering Speisely`;
+        }
+      }
+      description = `${c.name} Catering in ${city}: Buffets, Fingerfood & Event-Catering${priceHook} pro Person für Firmenfeiern & Hochzeiten. Jetzt anfragen!`;
+      if (description.length > 155) {
+        description = description.slice(0, 152) + "...";
+      }
+    }
+
     const ogImage = c?.img ?? "https://speisely.de/og-default.jpg";
     const canonicalUrl = (c as any)?.custom_domain
       ? `https://${(c as any).custom_domain}`
@@ -202,11 +233,8 @@ export const Route = createFileRoute("/catering/$slug")({
       meta: [
         { title },
         { name: "description", content: description },
-        { property: "og:title", content: c ? `${c.name} – Catering auf Speisely` : title },
-        {
-          property: "og:description",
-          content: "Catering für Events, Firmen & Hochzeiten. Jetzt Angebot anfordern.",
-        },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
         { property: "og:image", content: ogImage },
         { property: "og:url", content: canonicalUrl },
         { property: "og:type", content: "website" },
@@ -221,14 +249,34 @@ export const Route = createFileRoute("/catering/$slug")({
                 "@type": "FoodService",
                 name: c.name,
                 image: c.img,
-                address: { "@type": "PostalAddress", addressLocality: city },
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: c.address || (params.slug === "khan-baba" ? "Amsterdamer Str. 12" : undefined),
+                  addressLocality: city,
+                  postalCode: params.slug === "khan-baba" ? "13347" : undefined,
+                  addressCountry: "DE",
+                },
                 priceRange: c.perPerson
                   ? `ab ${c.perPerson.toFixed(2).replace(".", ",")} € pro Person`
                   : "€€",
                 currenciesAccepted: "EUR",
-                areaServed: (c as any)?.seo_service_areas?.length
-                  ? (c as any).seo_service_areas
-                  : city,
+                telephone: c.phone || (params.slug === "khan-baba" ? "+49 30 45028448" : undefined),
+                areaServed:
+                  params.slug === "khan-baba"
+                    ? [
+                        "Berlin-Wedding (13347)",
+                        "Berlin-Mitte (10115)",
+                        "Berlin-Moabit (10551)",
+                        "Berlin-Charlottenburg (10623)",
+                        "Berlin-Kreuzberg (10961)",
+                        "Berlin-Steglitz (12163)",
+                        "Berlin-Neukölln (12043)",
+                        "Berlin-Friedenau (12159)",
+                        "Berlin-Pankow (13187)",
+                      ]
+                    : (c as any)?.seo_service_areas?.length
+                      ? (c as any).seo_service_areas
+                      : city,
                 ...((c as any)?.seo_event_types_target?.length ||
                 (c as any)?.seo_catering_styles?.length
                   ? {
