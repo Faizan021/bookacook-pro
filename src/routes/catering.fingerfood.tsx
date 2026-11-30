@@ -12,6 +12,8 @@ import {
   CheckCircle2,
   Coffee,
   Briefcase,
+  Calculator,
+  MapPin,
 } from "lucide-react";
 import { SiteShell } from "@/components/SiteShell";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -23,22 +25,22 @@ import { QueryFanOutMesh } from "@/components/geo/QueryFanOutMesh";
 export const Route = createFileRoute("/catering/fingerfood")({
   head: () => ({
     meta: [
-      { title: "Fingerfood Catering & Flying Buffet — Speisely" },
+      { title: "Fingerfood Catering ab 14,50 € | Flying Buffets Speisely" },
       {
         name: "description",
         content:
-          "Exklusives Fingerfood Catering & Flying Buffets für Firmenfeiern, Messen & Empfänge: Canapés, Mini-Burger & Spieße frisch geliefert in ganz DE.",
+          "Exklusives Fingerfood Catering für Firmenfeiern, Meetings & Messen: Canapés, Mini-Burger & Flying Buffets ab 14,50 € p.P. mit pünktlicher Lieferung.",
       },
       {
         name: "keywords",
         content:
           "Fingerfood Catering Berlin, Flying Buffet Firmenfeier, Fingerfood München, Canapes Catering Frankfurt, Business Lunch Fingerfood, Messe Catering Fingerfood, Fingerfood Hamburg",
       },
-      { property: "og:title", content: "Fingerfood Catering & Flying Buffet — Speisely" },
+      { property: "og:title", content: "Fingerfood Catering ab 14,50 € | Flying Buffets Speisely" },
       {
         property: "og:description",
         content:
-          "Handliches Gourmet-Fingerfood & Flying Buffets für Messen, Meetings und Empfänge. Unverbindlich vergleichen & konfigurieren.",
+          "Exklusives Fingerfood Catering für Firmenfeiern, Meetings & Messen: Canapés, Mini-Burger & Flying Buffets ab 14,50 € p.P. mit pünktlicher Lieferung.",
       },
       { property: "og:url", content: "https://speisely.de/catering/fingerfood" },
       { property: "og:type", content: "website" },
@@ -64,6 +66,17 @@ export const Route = createFileRoute("/catering/fingerfood")({
           areaServed: {
             "@type": "Country",
             name: "Germany",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "14.50",
+            priceCurrency: "EUR",
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: "14.50",
+              priceCurrency: "EUR",
+              unitText: "Person",
+            },
           },
           description:
             "Exklusives Fingerfood Catering und Flying Buffets für Firmenfeiern, Konferenzen und Empfänge in Berlin, München, Frankfurt und ganz Deutschland.",
@@ -280,6 +293,100 @@ function FingerfoodCateringPage() {
               width={800}
               height={600}
             />
+          </div>
+        </div>
+      </section>
+
+      {/* Fingerfood Partner Highlights & Live Pricing */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-16 md:py-20 border-b border-[#eadfce]/30 text-left">
+        <div className="surface-card p-8 sm:p-12 rounded-[2.5rem] border border-forest/15 shadow-sm space-y-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-forest/5 px-3 py-1 text-xs font-bold uppercase tracking-wider text-forest/70">
+                <Sparkles className="h-3.5 w-3.5 text-[#b28a3c]" /> Beliebte Fingerfood-Konzepte
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-forest">
+                {isDe
+                  ? "Handwerkliche Fingerfood-Spezialisten auf Speisely"
+                  : "Artisan Finger Food Caterers on Speisely"}
+              </h2>
+              <p className="text-sm text-forest/75 leading-relaxed">
+                {isDe
+                  ? "Von sizilianischer Pasticceria und Pinsa-Bites bis zu traditionellen Canapés und knusprigen Sambusas – direkt von unseren Spitzenköchen:"
+                  : "From Sicilian pastry bites and pinsa sliders to classic canapés and crispy samosas – delivered directly from our top kitchens:"}
+              </p>
+            </div>
+            <Link
+              to="/catering/rechner"
+              className="inline-flex items-center gap-2 rounded-full bg-forest text-cream px-5 py-3 text-xs font-bold shadow-md hover:bg-forest/90 transition"
+            >
+              <Calculator className="h-4 w-4 text-[#E6B84A]" /> Fingerfood-Budget berechnen &rarr;
+            </Link>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-3">
+            <div className="p-6 rounded-2xl bg-cream/35 border border-forest/10 flex flex-col justify-between hover:border-[#b28a3c]/40 transition">
+              <div className="space-y-3">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#b28a3c]">
+                  Sizilianisch &amp; Pinsa
+                </span>
+                <h3 className="font-display text-lg font-bold text-forest">RuStiko Berlin</h3>
+                <p className="text-xs text-forest/75 leading-relaxed">
+                  Knusprige Arancinette mit Safran, Caponata-Crostini, Mini-Pinsa-Bites und feine
+                  sizilianische Cannoli ab 16,50 € p.P.
+                </p>
+              </div>
+              <Link
+                to="/catering/$slug"
+                params={{ slug: "rustiko" }}
+                className="mt-4 pt-3 border-t border-forest/10 text-xs font-semibold text-forest flex items-center justify-between hover:text-[#b28a3c]"
+              >
+                <span>RuStiko Menü ansehen</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-cream/35 border border-forest/10 flex flex-col justify-between hover:border-[#b28a3c]/40 transition">
+              <div className="space-y-3">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#b28a3c]">
+                  Klassisch &amp; Canapés
+                </span>
+                <h3 className="font-display text-lg font-bold text-forest">Partyservice Küpper</h3>
+                <p className="text-xs text-forest/75 leading-relaxed">
+                  Canapés mit Räucherlachs, Roastbeef-Häppchen, Käsespieße mit Weintrauben und
+                  herzhafte Mini-Quiches ab 15,90 € p.P.
+                </p>
+              </div>
+              <Link
+                to="/catering/$slug"
+                params={{ slug: "partyservice-kuepper" }}
+                className="mt-4 pt-3 border-t border-forest/10 text-xs font-semibold text-forest flex items-center justify-between hover:text-[#b28a3c]"
+              >
+                <span>Küpper Menü ansehen</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-cream/35 border border-forest/10 flex flex-col justify-between hover:border-[#b28a3c]/40 transition">
+              <div className="space-y-3">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#b28a3c]">
+                  100% Halal Fingerfood
+                </span>
+                <h3 className="font-display text-lg font-bold text-forest">Khan Baba Berlin</h3>
+                <p className="text-xs text-forest/75 leading-relaxed">
+                  Knusprige Fleisch- und Gemüsesambusas, Shami-Kababs, Pakoras und Chutney-Dips für
+                  Meetings &amp; Empfänge ab 16,50 € p.P.
+                </p>
+              </div>
+              <Link
+                to="/catering/$slug"
+                params={{ slug: "khan-baba" }}
+                className="mt-4 pt-3 border-t border-forest/10 text-xs font-semibold text-forest flex items-center justify-between hover:text-[#b28a3c]"
+              >
+                <span>Khan Baba Menü ansehen</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
