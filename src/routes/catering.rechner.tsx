@@ -20,6 +20,9 @@ import {
   Flame,
   ShieldCheck,
   Info,
+  MapPin,
+  ChefHat,
+  ArrowRight,
 } from "lucide-react";
 import { SiteShell } from "@/components/SiteShell";
 import { PageHero } from "@/components/PageHero";
@@ -1264,6 +1267,183 @@ function CateringRechnerPage() {
               </div>
             </div>
           </div>
+
+          {/* VERIFIED REGIONAL PARTNER MATCHES (Query Fan-Out Spoke) */}
+          <section className="mt-16 sm:mt-24">
+            <div className="text-center max-w-2xl mx-auto space-y-3 mb-10">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8C6B1F] bg-[#FAF7F0] px-3 py-1 rounded-full border border-forest/10">
+                {isDe ? "GEPRÜFTE PARTNER FÜR DEINE MENGE" : "VETTED CATERERS FOR YOUR SPECS"}
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest">
+                {isDe
+                  ? "Direkt kalkulierte Menüs bei verifizierten Partnern ansehen"
+                  : "Explore Menus from Verified Catering Partners"}
+              </h2>
+              <p className="text-xs sm:text-sm text-forest/70">
+                {isDe
+                  ? "Verbinde deine Berechnung direkt mit den passenden Spezialisten für Firmenfeiern, Fingerfood und Hochzeiten."
+                  : "Connect your calculation directly with specialized caterers for corporate events, finger food and weddings."}
+              </p>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
+              {/* Partner Card 1: Khan Baba Berlin */}
+              <div className="rounded-3xl border-2 border-forest/15 bg-white p-6 shadow-sm hover:border-[#E6B84A] hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                      100% Halal · Pakistanisch
+                    </span>
+                    <span className="text-xs font-semibold text-forest/70 flex items-center gap-1">
+                      <MapPin className="h-3 w-3 text-[#E6B84A]" />
+                      Berlin-Wedding
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-lg font-bold text-forest mb-1.5">
+                    Khan Baba Catering Berlin
+                  </h3>
+                  <p className="text-xs text-forest/75 leading-relaxed mb-4">
+                    {isDe
+                      ? "Authentische Karachi Biryani Degs (ab 12 kg), Nihari, Tandoori BBQ & komplette Halal-Buffets für bis zu 500 Gäste."
+                      : "Authentic Karachi biryani degs, nihari, tandoori BBQ & full halal buffets for up to 500 guests."}
+                  </p>
+                  <div className="p-3 rounded-2xl bg-[#FAF7F0] border border-forest/10 text-xs flex justify-between items-center mb-4">
+                    <span className="text-forest/70">{isDe ? "Richtpreis:" : "Price guide:"}</span>
+                    <span className="font-bold text-forest">ab 18,50 € p.P.</span>
+                  </div>
+                </div>
+                <Link
+                  to="/catering/$slug"
+                  params={{ slug: "khan-baba" }}
+                  className="w-full py-3 px-4 rounded-2xl bg-forest text-[#F6F4EB] text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#0D4E30] transition-colors min-h-[44px]"
+                >
+                  <ChefHat className="h-4 w-4 text-[#E6B84A]" />
+                  <span>{isDe ? "Speisekarte & Degs ansehen" : "View Menu & Degs"}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              {/* Partner Card 2: Partyservice Küpper NRW */}
+              <div className="rounded-3xl border-2 border-forest/15 bg-white p-6 shadow-sm hover:border-[#E6B84A] hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
+                      BBQ & Handwerk
+                    </span>
+                    <span className="text-xs font-semibold text-forest/70 flex items-center gap-1">
+                      <MapPin className="h-3 w-3 text-[#E6B84A]" />
+                      Mönchengladbach / NRW
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-lg font-bold text-forest mb-1.5">
+                    Partyservice Küpper
+                  </h3>
+                  <p className="text-xs text-forest/75 leading-relaxed mb-4">
+                    {isDe
+                      ? "Meister-Fleischerei mit 30+ Jahren Erfahrung. Spanferkel, Grillbuffets & Full-Service Event-Catering im gesamten Rheinland."
+                      : "Master butchery with 30+ years experience. Roast pork, grill buffets and full-service event catering across Rhineland."}
+                  </p>
+                  <div className="p-3 rounded-2xl bg-[#FAF7F0] border border-forest/10 text-xs flex justify-between items-center mb-4">
+                    <span className="text-forest/70">{isDe ? "Richtpreis:" : "Price guide:"}</span>
+                    <span className="font-bold text-forest">ab 22,00 € p.P.</span>
+                  </div>
+                </div>
+                <Link
+                  to="/catering/$slug"
+                  params={{ slug: "partyservice-kuepper" }}
+                  className="w-full py-3 px-4 rounded-2xl bg-forest text-[#F6F4EB] text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#0D4E30] transition-colors min-h-[44px]"
+                >
+                  <ChefHat className="h-4 w-4 text-[#E6B84A]" />
+                  <span>{isDe ? "Grillmenüs ansehen" : "View BBQ Menus"}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              {/* Partner Card 3: RuStiko Sizilianisch Berlin */}
+              <div className="rounded-3xl border-2 border-forest/15 bg-white p-6 shadow-sm hover:border-[#E6B84A] hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-rose-800 bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200">
+                      Sizilianisch · Fingerfood
+                    </span>
+                    <span className="text-xs font-semibold text-forest/70 flex items-center gap-1">
+                      <MapPin className="h-3 w-3 text-[#E6B84A]" />
+                      Berlin-Britz
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-lg font-bold text-forest mb-1.5">
+                    RuStiko Street Food
+                  </h3>
+                  <p className="text-xs text-forest/75 leading-relaxed mb-4">
+                    {isDe
+                      ? "Handgemachte sizilianische Arancinette, Cannoli, Pinsa & mediterranes Fingerfood für stilvolle Empfänge & Messen."
+                      : "Handmade Sicilian arancini, cannoli, pinsa and Mediterranean finger food for receptions and trade fairs."}
+                  </p>
+                  <div className="p-3 rounded-2xl bg-[#FAF7F0] border border-forest/10 text-xs flex justify-between items-center mb-4">
+                    <span className="text-forest/70">{isDe ? "Richtpreis:" : "Price guide:"}</span>
+                    <span className="font-bold text-forest">ab 16,50 € p.P.</span>
+                  </div>
+                </div>
+                <Link
+                  to="/catering/$slug"
+                  params={{ slug: "rustiko" }}
+                  className="w-full py-3 px-4 rounded-2xl bg-forest text-[#F6F4EB] text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#0D4E30] transition-colors min-h-[44px]"
+                >
+                  <ChefHat className="h-4 w-4 text-[#E6B84A]" />
+                  <span>{isDe ? "Fingerfood ansehen" : "View Finger Food"}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Nationwide City Quick Links */}
+            <div className="mt-8 text-center text-xs text-forest/75 max-w-2xl mx-auto p-4 rounded-2xl bg-[#FAF7F0] border border-forest/10">
+              <span className="font-bold text-forest mr-2">
+                {isDe ? "Weitere Städte & Regionen:" : "Other Cities & Regions:"}
+              </span>
+              <span className="inline-flex flex-wrap justify-center gap-x-3 gap-y-1">
+                <Link
+                  to="/catering/$slug"
+                  params={{ slug: "kampala-rolex-germany" }}
+                  className="underline hover:text-[#B88728] font-medium"
+                >
+                  München (Kampala Rolex)
+                </Link>
+                <span>·</span>
+                <Link
+                  to="/catering/ort/$city"
+                  params={{ city: "koeln" }}
+                  className="underline hover:text-[#B88728] font-medium"
+                >
+                  Köln
+                </Link>
+                <span>·</span>
+                <Link
+                  to="/catering/ort/$city"
+                  params={{ city: "duesseldorf" }}
+                  className="underline hover:text-[#B88728] font-medium"
+                >
+                  Düsseldorf
+                </Link>
+                <span>·</span>
+                <Link
+                  to="/catering/ort/$city"
+                  params={{ city: "frankfurt" }}
+                  className="underline hover:text-[#B88728] font-medium"
+                >
+                  Frankfurt
+                </Link>
+                <span>·</span>
+                <Link
+                  to="/catering/ort/$city"
+                  params={{ city: "hamburg" }}
+                  className="underline hover:text-[#B88728] font-medium"
+                >
+                  Hamburg
+                </Link>
+              </span>
+            </div>
+          </section>
 
           {/* INQUIRY SECTION (Lead Magnet Conversion) */}
           <section

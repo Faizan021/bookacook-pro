@@ -3,6 +3,7 @@ import { getGeoPageData } from "@/lib/geo/server.functions";
 import { SiteShell } from "@/components/SiteShell";
 import { CityCrossLinks } from "@/components/geo/CityCrossLinks";
 import { CityAeoQuickFacts } from "@/components/geo/CityAeoQuickFacts";
+import { QueryFanOutMesh } from "@/components/geo/QueryFanOutMesh";
 import {
   MapPin,
   Star,
@@ -565,6 +566,14 @@ function GeoCateringPage() {
           />
         </section>
       )}
+      {/* Query Fan-Out Mesh & AEO Knowledge Hub */}
+      <QueryFanOutMesh
+        catererName={`Catering-Partner ${location.name}`}
+        cityName={location.name}
+        citySlug={location.slug || location.name.toLowerCase().replace(/\s+/g, "-")}
+        category="general"
+      />
+
       {/* City Cross-Linking Hub (pSEO equity & cross-vertical discovery) */}
       <CityCrossLinks
         cityName={location.name}

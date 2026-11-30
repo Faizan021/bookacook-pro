@@ -18,6 +18,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { B2bCateringDialog } from "@/components/B2bCateringDialog";
 import { PageHero } from "@/components/PageHero";
 import { AiConciergeFloatingButton } from "@/components/search/AiConciergeFloatingButton";
+import { QueryFanOutMesh } from "@/components/geo/QueryFanOutMesh";
 
 export const Route = createFileRoute("/catering/halal")({
   head: () => ({
@@ -429,6 +430,48 @@ function HalalCateringPage() {
           </div>
         </div>
       </section>
+
+      {/* Query Fan-Out Mesh & AEO Knowledge Hub */}
+      <QueryFanOutMesh
+        catererName="Khan Baba & Halal-Partner"
+        cityName="Berlin & Deutschland"
+        citySlug="berlin"
+        category="halal"
+        faqItems={[
+          {
+            question: isDe
+              ? "Ist das angebotene Catering zu 100% Halal-zertifiziert?"
+              : "Is the catering 100% halal certified?",
+            answer: isDe
+              ? "Ja. Alle Fleischsorten (Lamm, Hähnchen, Rind) stammen aus nachweislich ritueller Schlachtung zertifizierter Partner. Die Zubereitung erfolgt in strikt getrennten Gastro-Küchen ohne Alkohol- oder Schweinefleisch-Kreuzkontamination."
+              : "Yes. All meats (lamb, chicken, beef) originate from certified halal slaughter with strict separation and zero alcohol or pork cross-contamination.",
+          },
+          {
+            question: isDe
+              ? "Können authentische Biryani-Degs für Großveranstaltungen geliefert werden?"
+              : "Can authentic biryani degs be delivered for large gatherings?",
+            answer: isDe
+              ? "Ja. Über Spezialisten wie Khan Baba Berlin liefern wir traditionelle Karachi Biryani Degs (ab 12 kg bis 100+ Portionen) versiegelt und heiß direkt an Ihre Hochzeits- oder Event-Location."
+              : "Yes. Through partners like Khan Baba Berlin, authentic Karachi biryani degs (12 kg to 100+ servings) are delivered piping hot to your venue.",
+          },
+          {
+            question: isDe
+              ? "Wie viel Gramm Fleisch kalkuliert man pro Gast bei Halal Buffets?"
+              : "How many grams of meat should be planned per guest for a halal buffet?",
+            answer: isDe
+              ? "Für ein ausgewogenes Hauptbuffet rechnet man mit 220g bis 250g gegrilltem Fleisch (Seekh Kebab, Tikka, Korma), 200g Basmati-Reis/Biryani und 120g Salaten, Naan-Brot und Raita. Unser Speisely Rechner kalkuliert dies automatisch."
+              : "For a full buffet, caterers plan 220g to 250g of meat per guest alongside 200g basmati rice and 120g salads, naan, and raita.",
+          },
+          {
+            question: isDe
+              ? "Gibt es auch vegetarische und vegane Optionen auf den Halal-Buffets?"
+              : "Are vegetarian and vegan options available alongside halal dishes?",
+            answer: isDe
+              ? "Selbstverständlich. Jedes Buffet umfasst aromatische Linsen-Dal-Gerichte, frisches Tandoori-Gemüse, Paneer-Spezialitäten und Kichererbsen-Currys, damit alle Gäste Ihrer Feier voll auf ihre Kosten kommen."
+              : "Absolutely. Every buffet includes aromatic lentil dals, tandoori vegetables, paneer dishes, and chickpea curries for all dietary requirements.",
+          },
+        ]}
+      />
 
       {/* Reusable B2B Dialog */}
       <B2bCateringDialog open={b2bOpen} onOpenChange={setB2bOpen} />

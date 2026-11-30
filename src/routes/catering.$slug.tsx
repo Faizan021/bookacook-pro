@@ -38,6 +38,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { recordPageView } from "@/lib/vendor/analytics.functions";
+import { QueryFanOutMesh } from "@/components/geo/QueryFanOutMesh";
 import { UnifiedCustomerFields } from "@/components/UnifiedCustomerFields";
 import {
   Dialog,
@@ -2786,6 +2787,25 @@ function CatererPage() {
           </button>
         </DialogContent>
       </Dialog>
+
+      <QueryFanOutMesh
+        catererName={catererProfile.name}
+        cityName={catererProfile.city || "Berlin"}
+        citySlug={(catererProfile.city || "berlin")
+          .toLowerCase()
+          .replace(/ü/g, "ue")
+          .replace(/ö/g, "oe")
+          .replace(/ä/g, "ae")}
+        category={
+          slug === "khan-baba"
+            ? "halal"
+            : slug === "rustiko"
+              ? "italian"
+              : slug === "partyservice-kuepper"
+                ? "bbq"
+                : "general"
+        }
+      />
 
       <MarketplacePromiseCTA vertical="caterer" />
     </SiteShell>

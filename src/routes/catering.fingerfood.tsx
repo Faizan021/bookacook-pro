@@ -18,6 +18,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { B2bCateringDialog } from "@/components/B2bCateringDialog";
 import { PageHero } from "@/components/PageHero";
 import { AiConciergeFloatingButton } from "@/components/search/AiConciergeFloatingButton";
+import { QueryFanOutMesh } from "@/components/geo/QueryFanOutMesh";
 
 export const Route = createFileRoute("/catering/fingerfood")({
   head: () => ({
@@ -282,6 +283,48 @@ function FingerfoodCateringPage() {
           </div>
         </div>
       </section>
+
+      {/* Query Fan-Out Mesh & AEO Knowledge Hub */}
+      <QueryFanOutMesh
+        catererName="RuStiko & Fingerfood-Partner"
+        cityName="Berlin & Deutschland"
+        citySlug="berlin"
+        category="fingerfood"
+        faqItems={[
+          {
+            question: isDe
+              ? "Wie viele Fingerfood-Teile kalkuliert man pro Person?"
+              : "How many finger food pieces should you calculate per person?",
+            answer: isDe
+              ? "Für einen 1- bis 2-stündigen Stehempfang kalkuliert man 5 bis 7 Teile (ca. 250g) pro Gast. Soll das Fingerfood ein vollwertiges Abendessen ersetzen (Flying Buffet ab 3 Stunden), werden 10 bis 14 Teile (ca. 450g bis 550g) empfohlen."
+              : "For a 1-2 hour reception, caterers calculate 5 to 7 pieces (~250g) per guest. For evening dinner replacement, 10 to 14 pieces (~500g) are recommended.",
+          },
+          {
+            question: isDe
+              ? "Welche Fingerfood-Konzepte sind für Firmenfeiern am beliebtesten?"
+              : "What finger food concepts are most popular for corporate events?",
+            answer: isDe
+              ? "Besonders beliebt sind handwerklich gerollte Pinsa-Bites, sizilianische Mini-Arancinette (über RuStiko), edle Canapés, Mini-Burger sowie mundgerechte vegane Spieße, die ohne Besteck und ohne Teller im Stehen gegessen werden können."
+              : "Popular choices include pinsa bites, Sicilian mini arancini, artisan canapés, mini burgers, and cocktail skewers designed for cutlery-free standing enjoyment.",
+          },
+          {
+            question: isDe
+              ? "Wird Servicepersonal für Flying Buffets bereitgestellt?"
+              : "Is service staff provided for flying buffets?",
+            answer: isDe
+              ? "Ja. Neben reinen Drop-Off-Lieferungen auf edlen Schieferplatten können über Speisely erfahrene Servicekräfte gebucht werden, die die Häppchen fortlaufend unter den Gästen servieren."
+              : "Yes. Alongside drop-off platters, experienced waitstaff can be booked to circulate appetizers continuously among guests.",
+          },
+          {
+            question: isDe
+              ? "Wie viel Vorlaufzeit wird für Fingerfood-Lieferungen benötigt?"
+              : "How much lead time is required for finger food deliveries?",
+            answer: isDe
+              ? "Kleinere Meetings ab 15 Personen können meist mit 48 Stunden Vorlauf realisiert werden. Für aufwendige Flying Buffets ab 50 Gästen empfiehlt sich eine Vorlaufzeit von 4 bis 6 Tagen."
+              : "Small orders (15+ people) can be accommodated with 48 hours notice. Larger receptions require 4 to 6 days lead time.",
+          },
+        ]}
+      />
 
       {/* Reusable B2B Dialog */}
       <B2bCateringDialog open={b2bOpen} onOpenChange={setB2bOpen} />
