@@ -166,7 +166,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "https://www.linkedin.com/company/speisely",
               "https://www.instagram.com/speisely/",
             ],
-            dateModified: new Date().toISOString().split("T")[0],
           },
           {
             "@context": "https://schema.org",
@@ -180,8 +179,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             },
             description:
               "Speisely verbindet Restaurants, Caterer und Event-Planer mit Kunden in ganz Deutschland — Sofortbestellung, Catering-Anfragen und Event-Planung auf einer Plattform.",
-            datePublished: "2026-06-01",
-            dateModified: new Date().toISOString().split("T")[0],
             potentialAction: {
               "@type": "SearchAction",
               target: {

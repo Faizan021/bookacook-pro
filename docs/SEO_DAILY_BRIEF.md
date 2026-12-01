@@ -43,7 +43,7 @@ Letzte abgeschlossene Updates:
 
 ---
 
-## 5. Live Technical Health Checks (`speisely.de`)
+## 5. Live Technical & AI-Overview Health Checks (`speisely.de`)
 
 | Check | Status | Bewertung | Details |
 | :--- | :---: | :---: | :--- |
@@ -54,11 +54,15 @@ Letzte abgeschlossene Updates:
 | `planner slug 404 check` | **HTTP 404** | ✅ OK | Direkte Antwort |
 | `restaurant slug 404 check` | **HTTP 404** | ✅ OK | Direkte Antwort |
 | `/order redirect check` | **HTTP 308** | ✅ OK | Ziel: `/restaurants` |
+| `Snippet Controls (AI Overviews)` | **Unrestricted** | ✅ OK | Kein `nosnippet` / enges `max-snippet` |
+| `Echte Änderungsdaten (No Fake Dates)` | **Statisch/Echt** | ✅ OK | Root Schema & `sitemap.xml` ohne `new Date()`-Churn |
 
 ---
 
 ## 6. Heutige Action Items (Head of AI Marketing)
 
 1. **Core Update Ruhe bewahren:** Keine optimierten Zielseiten (`/catering/halal`, `/catering/ort/muenchen`, `/blog/catering-meetings-seminare-berlin`) umschreiben — Google evaluiert unsere Updates vom 30.11./01.12. bis mindestens **08.12.2026**.
-2. **Neuen Original-Content liefern:** Nächsten verifizierten *Speisely Visits* Restaurant-/Caterer-Bericht mit echten Preisen & Video-Reel vorbereiten (das stärkste Signal für Google Generative AI).
-3. **Manuelle UI-Kontrollen (alle 2–3 Tage):** In Search Console *Generative AI features (Beta)* und `@speisely` Instagram Platform Property prüfen.
+2. **Echte Updates statt Datum-Kosmetik:** `dateModified` / `lastmod` nur nach substanziellen inhaltlichen Erweiterungen anpassen.
+3. **Breiteres Prompt-Tracking (AI Personalization):** Bei AI Overviews & ChatGPT mehrere B2B-Prompt-Varianten im Multi-Sample (3x–5x) testen statt einzelner Abfragen.
+4. **Neuen Original-Content liefern:** Nächsten verifizierten *Speisely Visits* Restaurant-/Caterer-Bericht mit echten Preisen & Video-Reel vorbereiten (das stärkste Signal für Google Generative AI).
+5. **Manuelle UI-Kontrollen (alle 2–3 Tage):** In Search Console *Generative AI features (Beta)* und `@speisely` Instagram Platform Property prüfen.

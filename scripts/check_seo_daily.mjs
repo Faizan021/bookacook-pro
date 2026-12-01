@@ -227,6 +227,32 @@ async function main() {
     );
   });
 
+  // 3b. AI Overviews Eligibility & Date-Integrity Code Audit
+  const routesDir = path.join(process.cwd(), "src", "routes");
+  const routeFiles = fs.existsSync(routesDir)
+    ? fs.readdirSync(routesDir).filter((f) => f.endsWith(".tsx") || f.endsWith(".ts"))
+    : [];
+  const snippetBlockedFiles = routeFiles.filter((f) => {
+    const txt = fs.readFileSync(path.join(routesDir, f), "utf8");
+    return /nosnippet|max-snippet:\s*[0-9]{1,2}\b|data-nosnippet/i.test(txt);
+  });
+  const rootSrc = fs.existsSync(path.join(routesDir, "__root.tsx"))
+    ? fs.readFileSync(path.join(routesDir, "__root.tsx"), "utf8")
+    : "";
+  const sitemapSrc = fs.existsSync(path.join(routesDir, "sitemap[.]xml.ts"))
+    ? fs.readFileSync(path.join(routesDir, "sitemap[.]xml.ts"), "utf8")
+    : "";
+  const hasFakeRootDate = /dateModified:\s*new Date\(\)/.test(rootSrc);
+  const hasFakeSitemapToday = /const today\s*=\s*new Date\(\)/.test(sitemapSrc);
+
+  console.log("\n🤖 AI Overviews & Date-Integrity Audit:");
+  console.log(
+    `   • Snippet-Eligibility (zero nosnippet/tight max-snippet): ${snippetBlockedFiles.length === 0 ? "✅ OK" : `⚠️ Blockiert in ${snippetBlockedFiles.join(", ")}`}`,
+  );
+  console.log(
+    `   • Keine Fake-Dates in Root-Schema / Sitemap: ${!hasFakeRootDate && !hasFakeSitemapToday ? "✅ OK" : "⚠️ Runtime new Date() gefunden"}`,
+  );
+
   // 4. Write Daily Brief Markdown
   const docsDir = path.join(process.cwd(), "docs");
   if (!fs.existsSync(docsDir)) fs.mkdirSync(docsDir, { recursive: true });
@@ -289,7 +315,7 @@ ${
 
 ---
 
-## 5. Live Technical Health Checks (\`speisely.de\`)
+## 5. Live Technical & AI-Overview Health Checks (\`speisely.de\`)
 
 | Check | Status | Bewertung | Details |
 | :--- | :---: | :---: | :--- |
@@ -299,6 +325,8 @@ ${liveChecks
       `| \`${c.label}\` | **HTTP ${c.status}** | ${c.ok ? "✅ OK" : `⚠️ Erwartet HTTP ${c.expected}`} | ${c.location ? `Ziel: \`${c.location}\`` : "Direkte Antwort"} |`,
   )
   .join("\n")}
+| \`Snippet Controls (AI Overviews)\` | **${snippetBlockedFiles.length === 0 ? "Unrestricted" : "Restricted"}** | ${snippetBlockedFiles.length === 0 ? "✅ OK" : "⚠️ Prüfen"} | ${snippetBlockedFiles.length === 0 ? "Kein `nosnippet` / enges `max-snippet`" : snippetBlockedFiles.join(", ")} |
+| \`Echte Änderungsdaten (No Fake Dates)\` | **${!hasFakeRootDate && !hasFakeSitemapToday ? "Statisch/Echt" : "Dynamisch"}** | ${!hasFakeRootDate && !hasFakeSitemapToday ? "✅ OK" : "⚠️ Fake-Date"} | Root Schema & \`sitemap.xml\` ohne \`new Date()\`-Churn |
 
 ---
 
@@ -309,8 +337,10 @@ ${liveChecks
       ? `**Core Update Ruhe bewahren:** Keine optimierten Zielseiten (\`/catering/halal\`, \`/catering/ort/muenchen\`, \`/blog/catering-meetings-seminare-berlin\`) umschreiben — Google evaluiert unsere Updates vom 30.11./01.12. bis mindestens **08.12.2026**.`
       : `**7-Tage Attributionsfenster prüfen:** Gewinnerseiten weiter beobachten.`
   }
-2. **Neuen Original-Content liefern:** Nächsten verifizierten *Speisely Visits* Restaurant-/Caterer-Bericht mit echten Preisen & Video-Reel vorbereiten (das stärkste Signal für Google Generative AI).
-3. **Manuelle UI-Kontrollen (alle 2–3 Tage):** In Search Console *Generative AI features (Beta)* und \`@speisely\` Instagram Platform Property prüfen.
+2. **Echte Updates statt Datum-Kosmetik:** \`dateModified\` / \`lastmod\` nur nach substanziellen inhaltlichen Erweiterungen anpassen.
+3. **Breiteres Prompt-Tracking (AI Personalization):** Bei AI Overviews & ChatGPT mehrere B2B-Prompt-Varianten im Multi-Sample (3x–5x) testen statt einzelner Abfragen.
+4. **Neuen Original-Content liefern:** Nächsten verifizierten *Speisely Visits* Restaurant-/Caterer-Bericht mit echten Preisen & Video-Reel vorbereiten (das stärkste Signal für Google Generative AI).
+5. **Manuelle UI-Kontrollen (alle 2–3 Tage):** In Search Console *Generative AI features (Beta)* und \`@speisely\` Instagram Platform Property prüfen.
 `;
 
   fs.writeFileSync(path.join(docsDir, "SEO_DAILY_BRIEF.md"), md, "utf8");
