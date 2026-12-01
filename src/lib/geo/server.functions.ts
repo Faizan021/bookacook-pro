@@ -56,14 +56,14 @@ export const getGeoPageData = createServerFn({ method: "GET" })
         .join(" ");
 
     // 1. Location Lookup (check both display umlaut name and hyphenated name)
-    const { data: location } = await supabaseAdmin
+    const { data: location, error: locErr } = await supabaseAdmin
       .from("german_locations")
       .select("*")
       .or(`name.ilike.${displayName},name.ilike.${data.citySlug.replace(/-/g, " ")}`)
       .limit(1)
       .maybeSingle();
 
-    // locationObj is always non-null: either from DB or normalized display fallback.
+    // locationObj fallback used only for confirmed hubs / supply cities or DB lookup errors.
     let locationObj = location;
     if (!locationObj) {
       locationObj = {
@@ -245,8 +245,21 @@ export const getGeoPageData = createServerFn({ method: "GET" })
       console.error("Vendor fetch error in getGeoPageData:", vErr);
     }
 
-    // 4. Quality Evaluation: Only index core strategic hubs OR cities with real local supply
+    // 4. Quality Evaluation: Only index core strategic hubs OR cities with real local supply.
+    // Return 404 (not cached) when an unknown slug is neither a DB German location, core/crosslink hub, SEO page, nor local vendor city.
     const isCoreHub = CORE_GEO_HUBS.some((h) => h.slug === asciiSlug);
+    const isKnownSecondaryHub = asciiSlug === "stuttgart";
+    if (!locErr && !location && !isCoreHub && !isKnownSecondaryHub && !seoData && !hasLocalVendors) {
+      return {
+        indexStatus: "404" as const,
+        location: null,
+        seoData: null,
+        vendors: [],
+        aggregateRating: null,
+        stats: null,
+      };
+    }
+
     const indexStatus: "index" | "noindex" | "404" =
       hasLocalVendors || isCoreHub ? "index" : "noindex";
 

@@ -187,26 +187,45 @@ async function main() {
   }
 
   // 3. Live Technical Health Spot-Check on speisely.de
-  const spotUrls = [
-    ["https://speisely.de/robots.txt", "robots.txt"],
-    ["https://speisely.de/sitemap.xml", "sitemap.xml"],
-    ["https://speisely.de/catering/non-existent-health-check", "catering soft-404 check"],
-    ["https://speisely.de/planner/non-existent-health-check", "planner 404 check"],
-    ["https://speisely.de/order", "/order redirect check"],
+  const spotChecks = [
+    { url: "https://speisely.de/robots.txt", label: "robots.txt", expected: 200 },
+    { url: "https://speisely.de/sitemap.xml", label: "sitemap.xml", expected: 200 },
+    { url: "https://speisely.de/catering/non-existent-health-check", label: "catering slug 404 check", expected: 404 },
+    { url: "https://speisely.de/catering/ort/non-existent-city-xyz", label: "catering city 404 check", expected: 404 },
+    { url: "https://speisely.de/planner/non-existent-health-check", label: "planner slug 404 check", expected: 404 },
+    { url: "https://speisely.de/restaurants/non-existent-health-check", label: "restaurant slug 404 check", expected: 404 },
+    { url: "https://speisely.de/order", label: "/order redirect check", expected: 308 },
   ];
   const liveChecks = [];
-  for (const [u, label] of spotUrls) {
+  for (const check of spotChecks) {
     try {
-      const r = await fetch(u, { redirect: "manual" });
-      liveChecks.push({ label, url: u, status: r.status, location: r.headers.get("location") });
+      const r = await fetch(check.url, { redirect: "manual" });
+      liveChecks.push({
+        label: check.label,
+        url: check.url,
+        status: r.status,
+        expected: check.expected,
+        ok: r.status === check.expected,
+        location: r.headers.get("location"),
+      });
     } catch (e) {
-      liveChecks.push({ label, url: u, status: "ERR", location: e.message });
+      liveChecks.push({
+        label: check.label,
+        url: check.url,
+        status: "ERR",
+        expected: check.expected,
+        ok: false,
+        location: e.message,
+      });
     }
   }
   console.log("\n🩺 Live Technical Spot-Checks:");
-  liveChecks.forEach((c) =>
-    console.log(`   • ${c.label}: HTTP ${c.status}${c.location ? ` -> ${c.location}` : ""}`),
-  );
+  liveChecks.forEach((c) => {
+    const badge = c.ok ? "✅" : `⚠️ (Erwartet ${c.expected})`;
+    console.log(
+      `   • ${c.label}: HTTP ${c.status} ${badge}${c.location ? ` -> ${c.location}` : ""}`,
+    );
+  });
 
   // 4. Write Daily Brief Markdown
   const docsDir = path.join(process.cwd(), "docs");
@@ -272,10 +291,13 @@ ${
 
 ## 5. Live Technical Health Checks (\`speisely.de\`)
 
-| Check | Status | Details |
-| :--- | :---: | :--- |
+| Check | Status | Bewertung | Details |
+| :--- | :---: | :---: | :--- |
 ${liveChecks
-  .map((c) => `| \`${c.label}\` | **HTTP ${c.status}** | ${c.location ? `Ziel: \`${c.location}\`` : "Direkte Antwort"} |`)
+  .map(
+    (c) =>
+      `| \`${c.label}\` | **HTTP ${c.status}** | ${c.ok ? "✅ OK" : `⚠️ Erwartet HTTP ${c.expected}`} | ${c.location ? `Ziel: \`${c.location}\`` : "Direkte Antwort"} |`,
+  )
   .join("\n")}
 
 ---

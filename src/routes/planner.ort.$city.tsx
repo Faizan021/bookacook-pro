@@ -19,6 +19,9 @@ export const Route = createFileRoute("/planner/ort/$city")({
       throw redirect({ href: `/planner/ort/${asciiCity}`, statusCode: 301 });
     }
     const data = await getGeoPageData({ data: { role: "planner", citySlug: params.city } });
+    if (!data.location || data.indexStatus === "404") {
+      throw notFound();
+    }
     return { ...data, searchParams: deps };
   },
   head: ({ loaderData }) => {

@@ -20,6 +20,9 @@ export const Route = createFileRoute("/restaurant/ort/$city")({
       throw redirect({ href: `/restaurant/ort/${asciiCity}`, statusCode: 301 });
     }
     const data = await getGeoPageData({ data: { role: "restaurants", citySlug: params.city } });
+    if (!data.location || data.indexStatus === "404") {
+      throw notFound();
+    }
     return { ...data, searchParams: deps };
   },
   head: ({ loaderData }) => {
