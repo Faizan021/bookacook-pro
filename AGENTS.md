@@ -168,3 +168,21 @@ To ensure Speisely achieves compounding organic and AI search dominance without 
    - Optimize exclusively for high-intent, commercially valuable queries (e.g., `catering für meetings berlin`, `seminarcatering bestellen`, `office catering b2b`) with high basket sizes (€500–€3,500+).
    - Reject vanity keywords, low-intent "free tool" traps, or unmonetizable traffic that inflates impression counts without driving real catering inquiries.
 
+---
+
+## 12. Mandatory Google Search Central Preflight Gate (`developers.google.com/search/docs`)
+
+Before modifying **any** public route, metadata, sitemap, redirect, HTTP status code, structured data, image/video presentation, multilingual URL, ecommerce pricing, or AI-search behavior:
+
+1. **Preflight Documentation Check:**
+   - You MUST consult the relevant section(s) of [`docs/GOOGLE_SEARCH_CENTRAL_PREFLIGHT.md`](docs/GOOGLE_SEARCH_CENTRAL_PREFLIGHT.md) and verify alignment against official Google Search Central docs (`https://developers.google.com/search/docs`) covering:
+     - **Fundamentals & AI:** Introduction, Search Essentials, SEO Starter Guide, Optimizing for Generative AI Search (`ai-optimization-guide`), How Google Search Works, Do You Need an SEO?
+     - **Crawling & Indexing:** Sitemaps, `robots.txt`, Meta tags, Crawler management, Removals (`404`/`410`), Canonicalization, Redirects (`301`), JavaScript SEO.
+     - **Search Appearance:** Visual Elements gallery, Title links, Snippets, Images, Videos, Structured data gallery, Favicons.
+     - **Specialty & Monitoring:** Ecommerce, International/Multilingual (`hreflang`), Identify Google Search traffic, Debug traffic drops, Search Console + Analytics, Analyze social and video platform content.
+2. **Strict Anti-Penalty Guardrails:**
+   - Never redirect retired pages to `/` (Soft 404); return `404` or `410` (and exclude from `sitemap.xml`, keep crawlable in `robots.txt`).
+   - Never add empty/duplicate `/ort/` fallback cities to `sitemap.xml` or put bot-facing "GEO hack" jargon in user-visible UI.
+   - Never add `hreflang` pointing multiple languages to the same SSR URL.
+
+
