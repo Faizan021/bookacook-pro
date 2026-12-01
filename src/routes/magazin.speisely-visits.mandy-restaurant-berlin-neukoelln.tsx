@@ -178,6 +178,19 @@ export const Route = createFileRoute("/magazin/speisely-visits/mandy-restaurant-
               },
             },
             {
+              "@type": "VideoObject",
+              name: "Speisely Visits: Mandy Restaurant in Berlin-Neukölln",
+              description:
+                "Authentischer Video-Besuch bei Mandy – Happy Jemen Restaurant in Berlin-Neukölln: Mandy Lamm für zwei, Reisplatte und frischer Chai.",
+              thumbnailUrl:
+                "https://speisely.de/magazin/mandy/mandy-lamm-fuer-zwei-berlin-neukoelln.webp",
+              uploadDate: "2026-08-17T10:00:00+02:00",
+              contentUrl: "https://speisely.de/magazin/mandy/mandy_berlin_reel_1080x1920.mp4",
+              publisher: {
+                "@id": "https://speisely.de/#organization",
+              },
+            },
+            {
               "@type": "BreadcrumbList",
               "@id":
                 "https://speisely.de/magazin/speisely-visits/mandy-restaurant-berlin-neukoelln#breadcrumb",
@@ -970,6 +983,25 @@ function MandyArticlePage() {
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </Link>
+            </div>
+          </section>
+
+          {/* Editorial Video Reel Showcase (Google Video SEO compliant) */}
+          <section className="my-10 space-y-4 not-prose">
+            <h3 className="font-serif text-2xl font-bold text-[#173C32]">
+              {isDe ? "Vor-Ort Video: Speisely Visits Reel" : "On-Site Video: Speisely Visits Reel"}
+            </h3>
+            <div className="mx-auto max-w-sm rounded-3xl overflow-hidden border border-[#173C32]/15 bg-[#173C32] shadow-lg">
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster="/magazin/mandy/mandy-lamm-fuer-zwei-berlin-neukoelln.webp"
+                aria-label="Speisely Visits Mandy Restaurant Berlin-Neukölln Video"
+                className="w-full aspect-[9/16] object-cover"
+              >
+                <source src="/magazin/mandy/mandy_berlin_reel_1080x1920.mp4" type="video/mp4" />
+              </video>
             </div>
           </section>
 

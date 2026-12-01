@@ -155,6 +155,7 @@ async function main() {
 
   let queryData = null;
   let pageData = null;
+  let deviceData = null;
   let verifiedSite = null;
 
   for (const site of possibleSites) {
@@ -171,12 +172,22 @@ async function main() {
         dimensions: ["page"],
         rowLimit: 15,
       });
+      deviceData = await querySearchConsole(token, site, {
+        startDate,
+        endDate,
+        dimensions: ["device"],
+        rowLimit: 5,
+      });
       verifiedSite = site;
       break;
     } catch (e) {
       // Try next format
     }
   }
+
+  const socialPlatforms = authorizedSites.filter((s) =>
+    /(instagram\.com|tiktok\.com|youtube\.com|twitter\.com|x\.com)/i.test(s),
+  );
 
   if (!verifiedSite || !queryData) {
     console.error("✗ Zugriff auf Speisely Property fehlgeschlagen.");
@@ -194,6 +205,7 @@ async function main() {
   // Overall totals (Use pageRows for exact unmasked clicks & impressions)
   const queryRows = queryData.rows || [];
   const pageRows = pageData.rows || [];
+  const deviceRows = (deviceData && deviceData.rows) || [];
 
   const totalClicks = pageRows.reduce((sum, r) => sum + (r.clicks || 0), 0);
   const totalImpressions = pageRows.reduce((sum, r) => sum + (r.impressions || 0), 0);
@@ -296,6 +308,14 @@ async function main() {
       ctr: parseFloat(((r.ctr || 0) * 100).toFixed(2)),
       position: parseFloat((r.position || 0).toFixed(1)),
     })),
+    devices: deviceRows.map((r) => ({
+      device: r.keys[0],
+      clicks: r.clicks || 0,
+      impressions: r.impressions || 0,
+      ctr: parseFloat(((r.ctr || 0) * 100).toFixed(2)),
+      position: parseFloat((r.position || 0).toFixed(1)),
+    })),
+    socialPropertiesCount: socialPlatforms.length,
   };
 
   // Upsert today's snapshot into history
@@ -401,6 +421,36 @@ Tracking der kommerziell wertvollen B2B- & Gastronomie-Suchanfragen (€500–�
   md += `
 ---
 
+## 3b. Geräte-Verteilung & Social-Search-Kanäle (Search Console + Funnel)
+
+| Endgerät | Klicks | Impressionen | CTR | Ø Position | B2B Interpretation |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+`;
+
+  (currentSnapshot.devices || []).forEach((d) => {
+    const devLabel =
+      d.device === "DESKTOP"
+        ? "💻 Desktop (B2B)"
+        : d.device === "MOBILE"
+          ? "📱 Mobile"
+          : "📟 Tablet";
+    const devNote =
+      d.device === "DESKTOP"
+        ? "Büro- & HR-Einkäufer (Hohe Warenkörbe €500–€3.500+)"
+        : "Mobile Entdeckung & lokale Sofortsuche";
+    md += `| ${devLabel} | **${d.clicks}** | ${d.impressions} | ${d.ctr}% | Pos. ${d.position} | ${devNote} |\n`;
+  });
+
+  md += `
+* **Social & Video Platform Properties in GSC:** ${
+    socialPlatforms.length > 0
+      ? `🟢 Verbunden (${socialPlatforms.join(", ")})`
+      : "🔴 Noch nicht verknüpft — Instagram `@speisely` / TikTok / YouTube in Search Console als Platform Property hinzufügen, um Google-Search-Klicks auf Reels direkt zu messen."
+  }
+* **Post-Click Attribution (PostHog & GA4 \`dataLayer\`):** Eingehender organischer Google-, ChatGPT-, Gemini- und Perplexity-Traffic wird in \`src/routes/__root.tsx\` mit \`sessionStorage\` & \`ai_referral\` Events an \`/catering/rechner\` und Lead-Formulare durchgereicht.
+
+---
+
 ## 4. Deployed Action Changelog (Was wir getan haben)
 
 Protokoll aller umgesetzten Maßnahmen zur Dokumentation des Kausalzusammenhangs zwischen Code-Änderungen und Ranking-Verschiebungen:
@@ -408,13 +458,11 @@ Protokoll aller umgesetzten Maßnahmen zur Dokumentation des Kausalzusammenhangs
 | Datum | Phase / Gap | Datei / Route | Durchgeführte Optimierung | Erwarteter Impact |
 | :--- | :--- | :--- | :--- | :--- |
 | **2026-11-30** | **Baseline Setup** | \`scripts/fetch_gsc_performance.mjs\` | Vollautomatischer Node.js GSC Reporter via Service Account ohne externe Libs. | Live-Reporting & Historisierung. |
-| **2026-11-30** | **CTR Hook** | \`src/routes/blog.catering-meetings-seminare-berlin.tsx\` | Titel von 86 auf 53 Zeichen verkürzt: \`Meeting-Catering Berlin: Preise ab 14,50 € \| Speisely\`. Interaktiver B2B Budget-Rechner eingebettet. | 97 Impressionen in Klicks wandeln (bisher 0% CTR). |
-| **2026-11-30** | **CTR Hook** | \`src/routes/catering.halal.tsx\` | Meta-Description mit Karachi Biryani Degs & 18,50 € Preistransparenz optimiert (147 Zeichen). | Stärkung der bestehenden 3.3% CTR. |
-| **2026-11-30** | **Gap 1 (Profile Snippets)** | \`src/routes/catering.$slug.tsx\` | Individuelle High-CTR Titel, Beschreibungen, Preisanker & Kiez-Postleitzahlen für Khan Baba, Küpper, RuStiko & Kampala Rolex. | Höhere Klickraten auf Caterer-Profilseiten in Google. |
-| **2026-11-30** | **Gap 2 (Coworking Cluster)** | \`src/routes/catering.daily-catering-subscriptions.tsx\` | Titel \`Businesscatering & Office Lunch ab 12,50 € \| Speisely\` (53 Z.), Coworking Hubs Sektion (WeWork, Factory, Betahaus), B2B Sammelrechnung. | Ranking für \`catering coworking\`, \`business lunch\`, \`businesscatering\`. |
-| **2026-11-30** | **Gap 3 (Berlin Bezirke)** | \`src/routes/catering.ort.$city.tsx\` | Berliner Kiez-Leiste (Wedding, Mitte, Moabit, Steglitz, Kreuzberg, Friedenau, Neukölln) mit Live-Liefergebiets-Filter & Schema. | Monopolisierung lokaler Stadtteil-Suchen (\`beste restaurants friedenau\`, \`catering wedding\`). |
-| **2026-11-30** | **Gap 4 (München Kampala)** | \`src/routes/catering.ort.$city.tsx\` | Kampala Rolex Germany als Münchens Highlight-Caterer eingebunden (Live-Station, 250 € MBW, Direkt-CTA). | Hebelung der 7 bestehenden Impressionen für \`caterer münchen\` (Pos 87.3). |
-| **2026-11-30** | **GEO / AEO Mesh** | \`src/components/geo/QueryFanOutMesh.tsx\` | Circular Spoke Cross-Linking, RAG Semantik-Akkordeons, WCAG AAA \`aria-expanded\`. | Citations in ChatGPT Search, Perplexity & Google AI Overviews. |
+| **2026-11-30** | **CTR Hook & Rechner** | \`src/routes/blog.catering-meetings-seminare-berlin.tsx\` | Titel auf 53 Zeichen verkürzt + interaktiver B2B Budget-Rechner. | 97 Impressionen in Klicks wandeln. |
+| **2026-11-30** | **4 Growth Gaps & B2B Grid** | \`catering.$slug.tsx\`, \`daily-catering\`, \`fingerfood\`, \`events\`, \`ort/$city\` | High-CTR Preis-Hooks (€12,50–€18,50), stadtweite Liefergarantie ohne PLZ-Limits, München Kampala Spotlight. | Abdeckung aller Heycater/Caterwings-Suchcluster. |
+| **2026-12-01** | **404/410 & Soft-404 Fix** | \`server.ts\`, \`gone.ts\`, \`catering.$slug.tsx\`, \`planner.$slug.tsx\`, \`vercel.json\` | Soft-404s auf \`/catering/$slug\` & 500s auf \`/planner/$slug\` behoben, \`/order -> /\` gefixt, 410 Gone eingeführt. | Sauberes Crawl-Budget nach Google Nov 27 Richtlinie. |
+| **2026-12-01** | **Sitemap & GEO Cleanup** | \`server.functions.ts\`, \`taxonomy.ts\`, \`QueryFanOutMesh.tsx\` | Leere Fallback-Städte & Umlaut-Duplikate (\`münchen\`/\`köln\`) aus Sitemap entfernt, Bot-Jargon ersetzt. | Fokus auf echte Standorte & menschliche Nutzerqualität. |
+| **2026-12-01** | **4 Search Central Upgrades** | \`__root.tsx\`, \`sitemap[.]xml.ts\`, \`neumanns-cafe\`, \`nadir-gullu\`, \`mandy\` | 48px/96px/192px PNG Favicons, \`hreflang\`-Konflikt entfernt, Image Sitemap (\`xmlns:image\`), \`VideoObject\` + \`<video>\` Reels. | Bessere SERP-Icons, Google Bilder, Video-Modus & saubere Attribution. |
 
 ---
 

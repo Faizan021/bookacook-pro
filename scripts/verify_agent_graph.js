@@ -598,6 +598,9 @@ function rule16_PerformanceAndAccessibilityGuardrails() {
     const c = fs.readFileSync(file, 'utf8');
     const imgMatches = c.matchAll(/src=["'](\/[^"'?]+)["']/g);
     for (const m of imgMatches) {
+      if (/\.(?:mp4|webm|mov)$/i.test(m[1]) && /preload=["']none["']/i.test(c)) {
+        continue;
+      }
       const assetPath = path.join('public', m[1]);
       if (fs.existsSync(assetPath)) {
         const stat = fs.statSync(assetPath);

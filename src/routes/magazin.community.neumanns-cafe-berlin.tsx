@@ -74,21 +74,6 @@ export const Route = createFileRoute("/magazin/community/neumanns-cafe-berlin")(
         rel: "canonical",
         href: "https://speisely.de/magazin/community/neumanns-cafe-berlin",
       },
-      {
-        rel: "alternate",
-        hrefLang: "de",
-        href: "https://speisely.de/magazin/community/neumanns-cafe-berlin",
-      },
-      {
-        rel: "alternate",
-        hrefLang: "en",
-        href: "https://speisely.de/magazin/community/neumanns-cafe-berlin",
-      },
-      {
-        rel: "alternate",
-        hrefLang: "x-default",
-        href: "https://speisely.de/magazin/community/neumanns-cafe-berlin",
-      },
     ],
     scripts: [
       {

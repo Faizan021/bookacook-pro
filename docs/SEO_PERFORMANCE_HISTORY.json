@@ -296,5 +296,327 @@
         "position": 44
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-01T09:35:28.171Z",
+    "date": "2026-12-01",
+    "period": {
+      "startDate": "2026-11-01",
+      "endDate": "2026-11-29"
+    },
+    "totals": {
+      "totalClicks": 4,
+      "totalImpressions": 437,
+      "avgCtr": 0.92,
+      "avgPosition": 78.5
+    },
+    "topQueries": [
+      {
+        "query": "bad friedrichshall schnitzel charly",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 68
+      },
+      {
+        "query": "berlin caterer",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 90
+      },
+      {
+        "query": "berlin catering",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 97.8
+      },
+      {
+        "query": "beste restaurants friedenau",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 3
+      },
+      {
+        "query": "business catering",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 91.5
+      },
+      {
+        "query": "business lunch catering",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 73.5
+      },
+      {
+        "query": "businesscatering",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 75.8
+      },
+      {
+        "query": "caterer berlin",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 87
+      },
+      {
+        "query": "caterer münchen",
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 87.6
+      },
+      {
+        "query": "catering als restaurant",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 76.5
+      },
+      {
+        "query": "catering berlin",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 92.8
+      },
+      {
+        "query": "catering berlin steglitz",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 89
+      },
+      {
+        "query": "catering close to me",
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 57.4
+      },
+      {
+        "query": "catering coworking",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 70.8
+      },
+      {
+        "query": "catering for companies",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 100
+      },
+      {
+        "query": "catering für 10 personen büro",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 87
+      },
+      {
+        "query": "catering für 20 personen büro",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 80
+      },
+      {
+        "query": "catering für 30 personen büro",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 91
+      },
+      {
+        "query": "catering für abteilungsmeeting",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 72.5
+      },
+      {
+        "query": "catering für firmen mitagessen",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 93.7
+      },
+      {
+        "query": "catering für firmen mittagessen",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 79
+      },
+      {
+        "query": "catering für meeting bestellen",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 84
+      },
+      {
+        "query": "catering für mehrtägige seminare",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 74.3
+      },
+      {
+        "query": "catering für onboarding",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 71.5
+      },
+      {
+        "query": "catering für projektmeeting",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 70
+      }
+    ],
+    "topPages": [
+      {
+        "page": "/",
+        "clicks": 3,
+        "impressions": 48,
+        "ctr": 6.25,
+        "position": 45
+      },
+      {
+        "page": "/catering/halal",
+        "clicks": 1,
+        "impressions": 33,
+        "ctr": 3.03,
+        "position": 73.5
+      },
+      {
+        "page": "http://speisely.de/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "page": "/blog",
+        "clicks": 0,
+        "impressions": 24,
+        "ctr": 0,
+        "position": 72.4
+      },
+      {
+        "page": "/blog/catering-meetings-seminare-berlin",
+        "clicks": 0,
+        "impressions": 103,
+        "ctr": 0,
+        "position": 86.6
+      },
+      {
+        "page": "/blog/speisely-google-for-startups-immersion-emea",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 2.7
+      },
+      {
+        "page": "/catering",
+        "clicks": 0,
+        "impressions": 56,
+        "ctr": 0,
+        "position": 65.8
+      },
+      {
+        "page": "/catering/events",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "page": "/catering/fingerfood",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 91.3
+      },
+      {
+        "page": "/catering/ort/berlin",
+        "clicks": 0,
+        "impressions": 28,
+        "ctr": 0,
+        "position": 86.5
+      },
+      {
+        "page": "/catering/ort/muenchen",
+        "clicks": 0,
+        "impressions": 112,
+        "ctr": 0,
+        "position": 88.2
+      },
+      {
+        "page": "/magazin",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 1.9
+      },
+      {
+        "page": "/magazin/speisely-visits/mandy-restaurant-berlin-neukoelln",
+        "clicks": 0,
+        "impressions": 10,
+        "ctr": 0,
+        "position": 34.5
+      },
+      {
+        "page": "/magazin/speisely-visits/nadir-gullu-baklava-muenchen",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 21
+      },
+      {
+        "page": "/magazin/speisely-visits/shawarma-albaik-berlin",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 44
+      }
+    ],
+    "devices": [
+      {
+        "device": "MOBILE",
+        "clicks": 3,
+        "impressions": 64,
+        "ctr": 4.69,
+        "position": 65.8
+      },
+      {
+        "device": "DESKTOP",
+        "clicks": 1,
+        "impressions": 352,
+        "ctr": 0.28,
+        "position": 79.7
+      },
+      {
+        "device": "TABLET",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 74.6
+      }
+    ],
+    "socialPropertiesCount": 0
   }
 ]

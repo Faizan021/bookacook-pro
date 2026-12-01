@@ -161,6 +161,20 @@ export const Route = createFileRoute("/magazin/speisely-visits/nadir-gullu-bakla
               },
             },
             {
+              "@type": "VideoObject",
+              name: "Speisely Visits: Nadir Güllü Baklava am Viktualienmarkt München",
+              description:
+                "Authentischer Video-Einblick bei Nadir Güllü (Karaköy Güllüoğlu) am Viktualienmarkt in München: Havuç Dilimi Baklava, Antep-Pistazien & Handwerkskunst.",
+              thumbnailUrl:
+                "https://speisely.de/magazin/nadir-gullu/nadir-gullu-havuc-dilimi-landscape.webp",
+              uploadDate: "2026-10-16T10:00:00+02:00",
+              contentUrl:
+                "https://speisely.de/magazin/nadir-gullu/speisely_nadir_gullu_premium_reel_clean.mp4",
+              publisher: {
+                "@id": "https://speisely.de/#organization",
+              },
+            },
+            {
               "@type": "BreadcrumbList",
               itemListElement: [
                 {
@@ -674,6 +688,30 @@ function NadirGulluArticlePage() {
                 mit Frische-Garantie in ganz Deutschland.
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* Editorial Video Reel Showcase (Google Video SEO compliant) */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-serif text-2xl sm:text-3xl font-black text-[#173C32] tracking-tight">
+              {isDe ? "Vor-Ort Video: Speisely Visits Reel" : "On-Site Video: Speisely Visits Reel"}
+            </h2>
+          </div>
+          <div className="mx-auto max-w-sm rounded-3xl overflow-hidden border border-[#173C32]/15 bg-[#173C32] shadow-lg">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster="/magazin/nadir-gullu/nadir-gullu-havuc-dilimi-landscape.webp"
+              aria-label="Speisely Visits Nadir Güllü Baklava Viktualienmarkt München Video"
+              className="w-full aspect-[9/16] object-cover"
+            >
+              <source
+                src="/magazin/nadir-gullu/speisely_nadir_gullu_premium_reel_clean.mp4"
+                type="video/mp4"
+              />
+            </video>
           </div>
         </section>
 

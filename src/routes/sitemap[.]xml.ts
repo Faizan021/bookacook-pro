@@ -9,11 +9,37 @@ import { isGonePath, normalizeSeoPath } from "@/lib/seo/gone";
 
 const BASE_URL = "https://speisely.de";
 
+interface SitemapImage {
+  loc: string;
+  title?: string;
+}
+
 interface SitemapEntry {
   path: string;
   lastmod?: string;
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
+  images?: SitemapImage[];
+}
+
+function escapeXml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function toSitemapImages(imgPath?: string | null, title?: string): SitemapImage[] | undefined {
+  if (!imgPath || typeof imgPath !== "string") return undefined;
+  const trimmed = imgPath.trim();
+  if (!trimmed) return undefined;
+  const loc = trimmed.startsWith("http")
+    ? trimmed
+    : `${BASE_URL}${trimmed.startsWith("/") ? trimmed : `/${trimmed}`}`;
+  if (!loc.startsWith("https://")) return undefined;
+  return [{ loc, title }];
 }
 
 export const Route = createFileRoute("/sitemap.xml")({
@@ -30,13 +56,43 @@ export const Route = createFileRoute("/sitemap.xml")({
         ]);
 
         const entries: SitemapEntry[] = [
-          { path: "/", lastmod: today, changefreq: "weekly", priority: "1.0" },
+          {
+            path: "/",
+            lastmod: today,
+            changefreq: "weekly",
+            priority: "1.0",
+            images: toSitemapImages("/hero-cinematic.webp", "Speisely Marktplatz für Catering & Restaurants"),
+          },
           { path: "/restaurants", lastmod: today, changefreq: "daily", priority: "0.9" },
-          { path: "/catering", lastmod: today, changefreq: "weekly", priority: "0.9" },
+          {
+            path: "/catering",
+            lastmod: today,
+            changefreq: "weekly",
+            priority: "0.9",
+            images: toSitemapImages("/images/office_catering_hero.webp", "Speisely Catering Marktplatz"),
+          },
           { path: "/catering/rechner", lastmod: today, changefreq: "weekly", priority: "0.9" },
-          { path: "/catering/halal", lastmod: today, changefreq: "weekly", priority: "0.9" },
-          { path: "/catering/fingerfood", lastmod: today, changefreq: "weekly", priority: "0.9" },
-          { path: "/catering/events", lastmod: today, changefreq: "weekly", priority: "0.8" },
+          {
+            path: "/catering/halal",
+            lastmod: today,
+            changefreq: "weekly",
+            priority: "0.9",
+            images: toSitemapImages("/caterers/khan-baba/01_hero_pakistani_buffet.webp", "Zertifiziertes Halal Catering"),
+          },
+          {
+            path: "/catering/fingerfood",
+            lastmod: today,
+            changefreq: "weekly",
+            priority: "0.9",
+            images: toSitemapImages("/images/business_lunch_plating.webp", "Fingerfood & Flying Buffet Catering"),
+          },
+          {
+            path: "/catering/events",
+            lastmod: today,
+            changefreq: "weekly",
+            priority: "0.8",
+            images: toSitemapImages("/images/event_catering_hero.webp", "Event & Firmenevent Catering"),
+          },
           {
             path: "/catering/daily-catering-subscriptions",
             lastmod: today,
@@ -110,18 +166,21 @@ export const Route = createFileRoute("/sitemap.xml")({
             lastmod: today,
             changefreq: "monthly",
             priority: "0.8",
+            images: toSitemapImages("/magazin/albaik/albaik-shawarma-rice-hero.webp", "Shawarma Albaik Berlin-Neukölln"),
           },
           {
             path: "/magazin/speisely-visits/mandy-restaurant-berlin-neukoelln",
             lastmod: today,
             changefreq: "monthly",
             priority: "0.8",
+            images: toSitemapImages("/magazin/mandy/mandy-lamm-fuer-zwei-berlin-neukoelln.webp", "Mandy Happy Jemen Restaurant Berlin"),
           },
           {
             path: "/magazin/speisely-visits/nadir-gullu-baklava-muenchen",
             lastmod: today,
             changefreq: "monthly",
             priority: "0.8",
+            images: toSitemapImages("/magazin/nadir-gullu/nadir-gullu-havuc-dilimi-landscape.webp", "Nadir Güllü Baklava Viktualienmarkt München"),
           },
           {
             path: "/community",
@@ -244,6 +303,7 @@ export const Route = createFileRoute("/sitemap.xml")({
               lastmod: today,
               changefreq: "weekly" as const,
               priority: "0.8",
+              images: toSitemapImages((r as any).img, r.name),
             })),
           ...caterers
             .filter((c) => c.slug || c.id)
@@ -252,6 +312,7 @@ export const Route = createFileRoute("/sitemap.xml")({
               lastmod: today,
               changefreq: "weekly" as const,
               priority: "0.8",
+              images: toSitemapImages((c as any).img, c.name),
             })),
           ...planners
             .filter((p) => p.slug || p.id)
@@ -260,12 +321,14 @@ export const Route = createFileRoute("/sitemap.xml")({
               lastmod: today,
               changefreq: "weekly" as const,
               priority: "0.7",
+              images: toSitemapImages((p as any).img, p.name),
             })),
           ...blogPosts.map((b) => ({
             path: `/blog/${b.slug}`,
             lastmod: b.date,
             changefreq: "monthly" as const,
             priority: "0.7",
+            images: toSitemapImages(b.image, typeof b.title === "string" ? b.title : b.title?.de),
           })),
           ...validGeoLocations.map(({ path }: { path: string }) => ({
             path,
@@ -285,12 +348,26 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         const urls = cleanEntries.map((e) => {
           const fullUrl = e.path === "/" ? BASE_URL : `${BASE_URL}${e.path}`;
+          const imageXml = (e.images || [])
+            .map((img) =>
+              [
+                `    <image:image>`,
+                `      <image:loc>${escapeXml(img.loc)}</image:loc>`,
+                img.title ? `      <image:title>${escapeXml(img.title)}</image:title>` : null,
+                `    </image:image>`,
+              ]
+                .filter(Boolean)
+                .join("\n"),
+            )
+            .join("\n");
+
           return [
             `  <url>`,
-            `    <loc>${fullUrl}</loc>`,
+            `    <loc>${escapeXml(fullUrl)}</loc>`,
             e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
+            imageXml || null,
             `  </url>`,
           ]
             .filter(Boolean)
@@ -299,7 +376,7 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         const xml = [
           `<?xml version="1.0" encoding="UTF-8"?>`,
-          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">`,
           ...urls,
           `</urlset>`,
         ].join("\n");
