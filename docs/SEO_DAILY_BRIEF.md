@@ -45,13 +45,15 @@ Letzte abgeschlossene Updates:
 
 ## 5. Live Technical Health Checks (`speisely.de`)
 
-| Check | Status | Details |
-| :--- | :---: | :--- |
-| `robots.txt` | **HTTP 200** | Direkte Antwort |
-| `sitemap.xml` | **HTTP 200** | Direkte Antwort |
-| `catering soft-404 check` | **HTTP 200** | Direkte Antwort |
-| `planner 404 check` | **HTTP 404** | Direkte Antwort |
-| `/order redirect check` | **HTTP 308** | Ziel: `/restaurants` |
+| Check | Status | Bewertung | Details |
+| :--- | :---: | :---: | :--- |
+| `robots.txt` | **HTTP 200** | ✅ OK | Direkte Antwort |
+| `sitemap.xml` | **HTTP 200** | ✅ OK | Direkte Antwort |
+| `catering slug 404 check` | **HTTP 404** | ✅ OK | Direkte Antwort |
+| `catering city 404 check` | **HTTP 404** | ✅ OK | Direkte Antwort |
+| `planner slug 404 check` | **HTTP 404** | ✅ OK | Direkte Antwort |
+| `restaurant slug 404 check` | **HTTP 404** | ✅ OK | Direkte Antwort |
+| `/order redirect check` | **HTTP 308** | ✅ OK | Ziel: `/restaurants` |
 
 ---
 
