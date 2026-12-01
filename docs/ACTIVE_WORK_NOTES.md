@@ -2,6 +2,19 @@
 
 _This document serves as the active working memory for ongoing tasks, context updates, and immediate implementation states. Permanent decisions are moved to core documentation once finalized._
 
+## Post-Traction Product Backlog (Gated by Real Traction — Do NOT Pre-Build, Added 2026-12-01)
+
+*Unlock rule: Do NOT build these until Berlin Wave 1 + active partner pipeline validates real inquiry volume (3–5+ active paying caterers & consistent monthly B2B leads).*
+
+1. **Physical-to-Digital Partner QR Bridge** *(Unlock trigger: 5+ active paying caterers/restaurants)*
+   - Printable counter/flyer/menu QR codes for active partners (*Khan Baba*, *RuStiko*, *Partyservice Küpper*, *Kampala Rolex*, *Speisely Visits* venues) linking straight to their Speisely catering calculator (`/catering/rechner`) or storefront to convert offline dining traffic into €500–€3,500+ catering leads at €0 ad cost.
+2. **Lead-Rescue & Automated Follow-Up Workflow for Busy Kitchens** *(Unlock trigger: real inquiry drop-off observed across 10+ monthly B2B leads)*
+   - Solve kitchens missing leads while cooking (quote-reminder pings and 48h client follow-ups; hold off on any AI voice caller until manual workflow limits are proven).
+3. **Grounded First-Party AI Catering Assistant** *(Unlock trigger: sustained search/site traffic & verified menu data density)*
+   - Event & menu helper on `/catering` strictly grounded in verified database records (real partner menus, € prices, minimum guest counts, 100% Halal / Vegan / Gluten-free tags — zero hallucinated recommendations or estimates).
+
+---
+
 ## Current Status (2026-11-20)
 
 **Active Priority Task 1: GSC & Indexing Verification (Owned by Agent)**

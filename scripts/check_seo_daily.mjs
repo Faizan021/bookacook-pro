@@ -105,6 +105,32 @@ async function safeFetchText(url) {
   return res.text();
 }
 
+async function fetchBlogExcerpt(url) {
+  try {
+    const html = await safeFetchText(url);
+    const bodyIdx = html.indexOf("devsite-article-body");
+    const raw = bodyIdx >= 0 ? html.slice(bodyIdx, bodyIdx + 12000) : html;
+    const endIdx = raw.indexOf("devsite-content-footer");
+    const scoped = endIdx > 0 ? raw.slice(0, endIdx) : raw;
+    const paragraphs = [...scoped.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+      .map((m) =>
+        m[1]
+          .replace(/<[^>]+>/g, " ")
+          .replace(/&#39;/g, "'")
+          .replace(/&quot;/g, '"')
+          .replace(/&amp;/g, "&")
+          .replace(/&ndash;/g, "-")
+          .replace(/&nbsp;/g, " ")
+          .replace(/\s+/g, " ")
+          .trim(),
+      )
+      .filter((p) => p.length > 45 && !/^Monday|^Tuesday|^Wednesday|^Thursday|^Friday|^Saturday|^Sunday/i.test(p));
+    return paragraphs.slice(0, 3).join(" ");
+  } catch {
+    return "";
+  }
+}
+
 async function main() {
   const today = new Date().toISOString().split("T")[0];
   console.log(`\n╔══════════════════════════════════════════════════════════════╗`);
@@ -123,6 +149,42 @@ async function main() {
   const docUpdates = docUpdatesRes.status === "fulfilled" ? parseRssItems(docUpdatesRes.value, 5) : [];
   const blogPosts = blogFeedRes.status === "fulfilled" ? parseRssItems(blogFeedRes.value, 5) : [];
 
+  // Fetch clean excerpts of the 2 newest Google Search Central Blog posts so we read them daily
+  await Promise.all(
+    blogPosts.slice(0, 2).map(async (b) => {
+      if (b.link) b.excerpt = await fetchBlogExcerpt(b.link);
+    }),
+  );
+
+  // 1b. Compare against previous seen items (New Updates / Blogs / Rollouts since last check)
+  const docsDir = path.join(process.cwd(), "docs");
+  if (!fs.existsSync(docsDir)) fs.mkdirSync(docsDir, { recursive: true });
+  const statePath = path.join(docsDir, "SEO_DAILY_STATE.json");
+  let prevState = { seenBlogs: [], seenDocs: [], seenIncidents: [] };
+  if (fs.existsSync(statePath)) {
+    try {
+      prevState = JSON.parse(fs.readFileSync(statePath, "utf8"));
+    } catch {}
+  }
+  const newBlogs = blogPosts.filter((b) => b.link && !prevState.seenBlogs?.includes(b.link));
+  const newDocs = docUpdates.filter((d) => !prevState.seenDocs?.includes(`${d.date}|${d.title}`));
+  const newIncidents = incidents.filter((i) => i.id && !prevState.seenIncidents?.includes(i.id));
+
+  fs.writeFileSync(
+    statePath,
+    JSON.stringify(
+      {
+        lastRun: new Date().toISOString(),
+        seenBlogs: Array.from(new Set([...(prevState.seenBlogs || []), ...blogPosts.map((b) => b.link).filter(Boolean)])).slice(-50),
+        seenDocs: Array.from(new Set([...(prevState.seenDocs || []), ...docUpdates.map((d) => `${d.date}|${d.title}`)])).slice(-50),
+        seenIncidents: Array.from(new Set([...(prevState.seenIncidents || []), ...incidents.map((i) => i.id).filter(Boolean)])).slice(-30),
+      },
+      null,
+      2,
+    ),
+    "utf8",
+  );
+
   console.log("🚦 Google Search Ranking / Incident Status:");
   if (activeUpdates.length > 0) {
     activeUpdates.forEach((u) =>
@@ -136,7 +198,10 @@ async function main() {
   docUpdates.forEach((d) => console.log(`   • [${d.date}] ${d.title}`));
 
   console.log("\n📰 Neueste Search Central Blog-Beiträge:");
-  blogPosts.forEach((b) => console.log(`   • [${b.date}] ${b.title}`));
+  blogPosts.forEach((b) => {
+    console.log(`   • [${b.date}] ${b.title}`);
+    if (b.excerpt) console.log(`     ↳ ${b.excerpt.slice(0, 280)}...`);
+  });
 
   // 2. GSC Live Metrics + Multimodal + Branded
   let gscSummary = null;
@@ -150,7 +215,7 @@ async function main() {
       const startDate = new Date(now.setDate(now.getDate() - 28)).toISOString().split("T")[0];
       const site = "sc-domain:speisely.de";
 
-      const [pageData, deviceData, multimodalData, brandedData] = await Promise.all([
+      const [pageData, deviceData, multimodalData, brandedData, instaData] = await Promise.all([
         queryGsc(token, site, { startDate, endDate, dimensions: ["page"], rowLimit: 25 }),
         queryGsc(token, site, { startDate, endDate, dimensions: ["device"], rowLimit: 5 }),
         queryGsc(token, site, { startDate, endDate, type: "webMultimodal", rowLimit: 10 }),
@@ -160,6 +225,12 @@ async function main() {
           dimensions: ["brandedClassification"],
           rowLimit: 5,
         }),
+        queryGsc(token, "sc-creator-profile:instagram.com/speisely", {
+          startDate,
+          endDate,
+          dimensions: ["page"],
+          rowLimit: 10,
+        }),
       ]);
 
       const pages = pageData?.rows || [];
@@ -168,6 +239,9 @@ async function main() {
       const mmRows = multimodalData?.rows || [];
       const mmImpr = mmRows.reduce((s, r) => s + (r.impressions || 0), 0);
       const mmClicks = mmRows.reduce((s, r) => s + (r.clicks || 0), 0);
+      const igRows = instaData?.rows || [];
+      const igImpr = igRows.reduce((s, r) => s + (r.impressions || 0), 0);
+      const igClicks = igRows.reduce((s, r) => s + (r.clicks || 0), 0);
 
       gscSummary = {
         startDate,
@@ -177,9 +251,10 @@ async function main() {
         devices: deviceData?.rows || [],
         multimodal: { clicks: mmClicks, impressions: mmImpr },
         brandedRows: brandedData?.rows || [],
+        instagram: { clicks: igClicks, impressions: igImpr, available: instaData !== null },
       };
       console.log(
-        `\n📊 GSC (28d ${startDate}..${endDate}): ${totalClicks} Klicks | ${totalImpr} Impr. | Multimodal (Lens): ${mmClicks} Klicks / ${mmImpr} Impr.`,
+        `\n📊 GSC (28d ${startDate}..${endDate}): ${totalClicks} Klicks | ${totalImpr} Impr. | Multimodal (Lens): ${mmClicks} Klicks / ${mmImpr} Impr. | @speisely IG: ${igClicks} Klicks / ${igImpr} Impr.`,
       );
     } catch (err) {
       console.warn(`\n⚠️ GSC API Abfrage übersprungen: ${err.message}`);
@@ -254,13 +329,24 @@ async function main() {
   );
 
   // 4. Write Daily Brief Markdown
-  const docsDir = path.join(process.cwd(), "docs");
-  if (!fs.existsSync(docsDir)) fs.mkdirSync(docsDir, { recursive: true });
-
   let md = `# Speisely — Daily Search Central & Growth Action Brief (${today})
 
 > **Automatisiert erzeugt durch:** \`npm run check:seo:daily\`  
 > **Mandat:** Tägliche Prüfung gemäß \`AGENTS.md\` Abschnitt 12
+
+---
+
+## 0. Neu seit letztem Check
+
+${
+  newBlogs.length + newDocs.length + newIncidents.length === 0
+    ? "- ✅ Keine neuen Google Search Blog-, Doku- oder Algorithmus-Meldungen seit dem letzten Lauf."
+    : [
+        ...newIncidents.map((i) => `- 🚨 **Neuer Search Status:** ${i.external_desc} (\`${i.begin?.split("T")[0]}\`)`),
+        ...newBlogs.map((b) => `- 🆕 **Neuer Google Blog-Post:** [${b.title}](${b.link}) (\`${b.date}\`)`),
+        ...newDocs.map((d) => `- 🆕 **Neues Doku-Update:** [${d.title}](${d.link}) (\`${d.date}\`)`),
+      ].join("\n")
+}
 
 ---
 
@@ -290,9 +376,11 @@ ${incidents
 
 ${docUpdates.map((d) => `- \`${d.date}\` — [${d.title}](${d.link})`).join("\n")}
 
-## 3. Neueste Google Search Central Blog-Meldungen
+## 3. Neueste Google Search Central Blog-Meldungen (inkl. Zusammenfassung)
 
-${blogPosts.map((b) => `- \`${b.date}\` — [${b.title}](${b.link})`).join("\n")}
+${blogPosts
+  .map((b) => `- \`${b.date}\` — [${b.title}](${b.link})${b.excerpt ? `\n  > ${b.excerpt}` : ""}`)
+  .join("\n")}
 
 ---
 
@@ -303,6 +391,11 @@ ${
     ? `- **Zeitraum:** \`${gscSummary.startDate}\` bis \`${gscSummary.endDate}\`
 - **Web Search Gesamt:** **${gscSummary.totalClicks} Klicks** | **${gscSummary.totalImpr} Impressionen**
 - **Multimodal / Google Lens (\`webMultimodal\`):** **${gscSummary.multimodal.clicks} Klicks** | **${gscSummary.multimodal.impressions} Impressionen**
+- **Instagram Platform Property (\`@speisely\`):** ${
+        gscSummary.instagram.available
+          ? `**${gscSummary.instagram.clicks} Klicks** | **${gscSummary.instagram.impressions} Impressionen**`
+          : "Verknüpft / Daten erscheinen binnen ~48h"
+      }
 - **Branded vs. Non-Branded:** ${
         gscSummary.brandedRows.length > 0
           ? gscSummary.brandedRows
