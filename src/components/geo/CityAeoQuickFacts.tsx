@@ -14,7 +14,7 @@ export function CityAeoQuickFacts({ cityName }: CityAeoQuickFactsProps) {
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#b28a3c]">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>AEO Quick Answer · Schnell-Fakten</span>
+            <span>Auf einen Blick · Richtwerte 2026</span>
           </div>
           <h2
             id="aeo-quick-facts-heading"

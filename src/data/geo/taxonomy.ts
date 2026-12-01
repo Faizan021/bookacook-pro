@@ -27,3 +27,19 @@ export const isValidCateringCity = (slug: string): slug is CateringCity => {
 };
 
 export const isValidPlannerCity = isValidCateringCity;
+
+/**
+ * Normalizes a German city name or slug to canonical ASCII URL format
+ * (e.g., "München" -> "muenchen", "Köln" -> "koeln", "Bad Homburg" -> "bad-homburg").
+ */
+export function toAsciiCitySlug(value: string): string {
+  return (value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "");
+}

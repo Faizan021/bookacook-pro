@@ -77,7 +77,7 @@ export function QueryFanOutMesh({
 
   return (
     <section
-      aria-label="Catering Vernetzung und AEO Wissens-Hub"
+      aria-label="Catering Planung und Ratgeber"
       className="border-t border-[#083822]/10 bg-[#FAF7F0] py-14 px-4 sm:px-6 lg:px-8 mt-16"
     >
       <div className="mx-auto max-w-6xl">
@@ -85,7 +85,7 @@ export function QueryFanOutMesh({
         <div className="mb-10 text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 rounded-full bg-[#E6B84A]/20 text-[#8C6B1F] px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-3">
             <Sparkles className="h-3.5 w-3.5 text-[#B88728]" />
-            <span>{isDe ? "AEO & Catering-Netzwerk" : "AEO & Catering Network"}</span>
+            <span>{isDe ? "Planung & Orientierung" : "Planning & Resources"}</span>
           </div>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#083822] tracking-tight">
             {isDe
@@ -211,14 +211,14 @@ export function QueryFanOutMesh({
           </Link>
         </div>
 
-        {/* Semantic AEO RAG Chunks / Accordion (Direct Answers for AI Engines) */}
+        {/* Frequently Asked Questions */}
         <div className="rounded-3xl border border-[#083822]/15 bg-white p-6 sm:p-10 shadow-sm">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8C6B1F] mb-2">
             <CheckCircle2 className="h-4 w-4 text-emerald-700" />
             <span>
               {isDe
-                ? "Häufige Fragen & Richtwerte (AEO Answer Hub)"
-                : "Frequently Asked Questions (AEO)"}
+                ? "Häufige Fragen & Richtwerte"
+                : "Frequently Asked Questions"}
             </span>
           </div>
           <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#083822] mb-6">

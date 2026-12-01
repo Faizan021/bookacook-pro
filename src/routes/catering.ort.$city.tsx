@@ -1,5 +1,6 @@
-import { createFileRoute, notFound, useRouter, Link } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect, useRouter, Link } from "@tanstack/react-router";
 import { getGeoPageData } from "@/lib/geo/server.functions";
+import { toAsciiCitySlug } from "@/data/geo/taxonomy";
 import { SiteShell } from "@/components/SiteShell";
 import { CityCrossLinks } from "@/components/geo/CityCrossLinks";
 import { CityAeoQuickFacts } from "@/components/geo/CityAeoQuickFacts";
@@ -30,18 +31,23 @@ export const Route = createFileRoute("/catering/ort/$city")({
   }),
   loaderDeps: ({ search }) => search,
   loader: async ({ params, deps }) => {
+    const asciiCity = toAsciiCitySlug(params.city);
+    if (asciiCity && params.city !== asciiCity) {
+      throw redirect({ href: `/catering/ort/${asciiCity}`, statusCode: 301 });
+    }
     const data = await getGeoPageData({ data: { role: "caterer", citySlug: params.city } });
     return { ...data, searchParams: deps };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [] };
-    const { seoData, location, searchParams } = loaderData;
+    const { seoData, location, searchParams, indexStatus } = loaderData;
     if (!location) return { meta: [] };
 
     const isFiltered = Object.keys(searchParams).length > 0;
-    const finalIndexStatus = isFiltered ? "noindex, follow" : "index, follow";
+    const finalIndexStatus =
+      isFiltered || indexStatus === "noindex" ? "noindex, follow" : "index, follow";
 
-    const canonicalUrl = `https://speisely.de/catering/ort/${location.name.toLowerCase().replace(/\s+/g, "-")}`;
+    const canonicalUrl = `https://speisely.de/catering/ort/${toAsciiCitySlug(location.name)}`;
 
     const candidateTitle = `Catering in ${location.name} – Angebote & Preise | Speisely`;
     const defaultTitle =
@@ -670,14 +676,14 @@ function GeoCateringPage() {
       <QueryFanOutMesh
         catererName={`Catering-Partner ${location.name}`}
         cityName={location.name}
-        citySlug={location.slug || location.name.toLowerCase().replace(/\s+/g, "-")}
+        citySlug={toAsciiCitySlug(location.slug || location.name)}
         category="general"
       />
 
       {/* City Cross-Linking Hub (pSEO equity & cross-vertical discovery) */}
       <CityCrossLinks
         cityName={location.name}
-        citySlug={location.slug || location.name.toLowerCase().replace(/\s+/g, "-")}
+        citySlug={toAsciiCitySlug(location.slug || location.name)}
         currentVertical="catering"
       />
     </SiteShell>

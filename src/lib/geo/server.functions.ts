@@ -1,6 +1,31 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { toAsciiCitySlug } from "@/data/geo/taxonomy";
+
+const CORE_GEO_HUBS = [
+  { slug: "berlin", label: "Berlin" },
+  { slug: "muenchen", label: "München" },
+  { slug: "hamburg", label: "Hamburg" },
+  { slug: "koeln", label: "Köln" },
+  { slug: "frankfurt", label: "Frankfurt" },
+  { slug: "duesseldorf", label: "Düsseldorf" },
+  { slug: "moenchengladbach", label: "Mönchengladbach" },
+] as const;
+
+const ASCII_CITY_DISPLAY: Record<string, string> = {
+  muenchen: "München",
+  koeln: "Köln",
+  duesseldorf: "Düsseldorf",
+  moenchengladbach: "Mönchengladbach",
+  nuernberg: "Nürnberg",
+  wuerzburg: "Würzburg",
+  muenster: "Münster",
+  luebeck: "Lübeck",
+  saarbruecken: "Saarbrücken",
+  osnabrueck: "Osnabrück",
+  muelheim: "Mülheim",
+};
 
 const geoPageCache = new Map<string, { data: any; timestamp: number }>();
 const GEO_PAGE_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes TTL
@@ -13,7 +38,8 @@ export const getGeoPageData = createServerFn({ method: "GET" })
     }),
   )
   .handler(async ({ data }) => {
-    const cacheKey = `${data.role}:${data.citySlug.toLowerCase()}`;
+    const asciiSlug = toAsciiCitySlug(data.citySlug);
+    const cacheKey = `${data.role}:${asciiSlug}`;
     const cached = geoPageCache.get(cacheKey);
     const now = Date.now();
     if (cached && now - cached.timestamp < GEO_PAGE_CACHE_TTL_MS) {
@@ -22,27 +48,27 @@ export const getGeoPageData = createServerFn({ method: "GET" })
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-    // 1. Location Validity Check
-    const { data: location } = await supabaseAdmin
-      .from("german_locations")
-      .select("*")
-      .ilike("name", data.citySlug.replace(/-/g, " "))
-      .limit(1)
-      .maybeSingle();
-
-    // locationObj is always non-null: either from DB or from the fallback below.
-    let locationObj = location;
-    if (!locationObj) {
-      const cityNameFormatted = data.citySlug
+    const displayName =
+      ASCII_CITY_DISPLAY[asciiSlug] ||
+      data.citySlug
         .split("-")
         .map((w: string) => w.charAt(0).toUpperCase() + w.slice(1))
         .join(" ");
 
-      // Cast to `any` so we can supply a minimal shape without matching the full
-      // Supabase-generated row type (slug, postal_code etc. may not exist on the schema).
+    // 1. Location Lookup (check both display umlaut name and hyphenated name)
+    const { data: location } = await supabaseAdmin
+      .from("german_locations")
+      .select("*")
+      .or(`name.ilike.${displayName},name.ilike.${data.citySlug.replace(/-/g, " ")}`)
+      .limit(1)
+      .maybeSingle();
+
+    // locationObj is always non-null: either from DB or normalized display fallback.
+    let locationObj = location;
+    if (!locationObj) {
       locationObj = {
-        id: data.citySlug,
-        name: cityNameFormatted,
+        id: asciiSlug,
+        name: displayName,
         state: "Deutschland",
         postal_code: null,
         type: null,
@@ -51,23 +77,26 @@ export const getGeoPageData = createServerFn({ method: "GET" })
       } as any;
     }
 
-    // 2. SEO Content Lookup
-    const expectedSlug = `${data.role}/ort/${data.citySlug}`;
+    // 2. SEO Content Lookup (check ASCII slug first, then umlaut slug)
+    const expectedSlug = `${data.role}/ort/${asciiSlug}`;
+    const altSlug = `${data.role}/ort/${displayName.toLowerCase().replace(/\s+/g, "-")}`;
     let seoData: any = null;
     try {
       const { data: seo } = await supabaseAdmin
         .from("seo_content_pages")
         .select("*")
-        .eq("slug", expectedSlug)
+        .in("slug", expectedSlug === altSlug ? [expectedSlug] : [expectedSlug, altSlug])
         .eq("status", "published")
+        .limit(1)
         .maybeSingle();
       seoData = seo;
     } catch {
       // SEO page lookup failed or not found, fall back cleanly
     }
 
-    // 3. Vendor Lookup
+    // 3. Vendor Lookup & Local Supply Tracking
     let vendors: any[] = [];
+    let hasLocalVendors = false;
     try {
       if (data.role === "restaurants") {
         const { data: res } = await supabaseAdmin
@@ -78,6 +107,18 @@ export const getGeoPageData = createServerFn({ method: "GET" })
           .eq("is_published", true)
           .ilike("city", `%${locationObj!.name}%`);
         vendors = res || [];
+
+        if (vendors.length > 0) {
+          hasLocalVendors = true;
+        }
+
+        const { fallbackRestaurants } = await import("@/data/restaurants");
+        const localShowcase = fallbackRestaurants.filter(
+          (fb) => fb.area && fb.area.toLowerCase().includes(locationObj!.name.toLowerCase()),
+        );
+        if (localShowcase.length > 0) {
+          hasLocalVendors = true;
+        }
 
         if (vendors.length === 0) {
           const { data: allRes } = await supabaseAdmin
@@ -91,7 +132,6 @@ export const getGeoPageData = createServerFn({ method: "GET" })
         }
 
         if (vendors.length < 4) {
-          const { fallbackRestaurants } = await import("@/data/restaurants");
           const existingSlugs = new Set(vendors.map((v: any) => v.slug || v.id));
           for (const fb of fallbackRestaurants) {
             if (vendors.length >= 6) break;
@@ -123,48 +163,51 @@ export const getGeoPageData = createServerFn({ method: "GET" })
           )
           .ilike("city", `%${locationObj!.name}%`);
         vendors = res || [];
+        if (vendors.length > 0) {
+          hasLocalVendors = true;
+        }
 
         // Ensure Kampala Rolex Germany is present for Munich & surrounding region
         const isMuenchen =
           /m[üu]nchen/i.test(locationObj!.name) ||
-          (data.citySlug && /m[üu]nchen/i.test(data.citySlug));
-        if (
-          isMuenchen &&
-          !vendors.some((v) => (v.slug || v.id || "").toLowerCase() === "kampala-rolex-germany")
-        ) {
-          vendors.unshift({
-            id: "kampala-rolex-germany",
-            name: "Kampala Rolex Germany",
-            slug: "kampala-rolex-germany",
-            logo_url: "/caterers/kampala-rolex-muenchen/logo.png",
-            banner_image_url: "/caterers/kampala-rolex-muenchen/06_buffet_event_guests.jpg",
-            min_delivery_cents: 25000,
-            delivery_fee_cents: 0,
-            city: "München",
-            description:
-              "Authentisches ugandisches & ostafrikanisches Catering mit Live-Rolex-Station & Buffet-Kultur in München.",
-          });
+          (data.citySlug && /m[üu]nchen|muenchen/i.test(data.citySlug));
+        if (isMuenchen) {
+          hasLocalVendors = true;
+          if (!vendors.some((v) => (v.slug || v.id || "").toLowerCase() === "kampala-rolex-germany")) {
+            vendors.unshift({
+              id: "kampala-rolex-germany",
+              name: "Kampala Rolex Germany",
+              slug: "kampala-rolex-germany",
+              logo_url: "/caterers/kampala-rolex-muenchen/logo.png",
+              banner_image_url: "/caterers/kampala-rolex-muenchen/06_buffet_event_guests.jpg",
+              min_delivery_cents: 25000,
+              delivery_fee_cents: 0,
+              city: "München",
+              description:
+                "Authentisches ugandisches & ostafrikanisches Catering mit Live-Rolex-Station & Buffet-Kultur in München.",
+            });
+          }
         }
 
         // Ensure Khan Baba Berlin is present for Berlin & surrounding capital region
         const isBerlin =
           /berlin/i.test(locationObj!.name) || (data.citySlug && /berlin/i.test(data.citySlug));
-        if (
-          isBerlin &&
-          !vendors.some((v) => (v.slug || v.id || "").toLowerCase() === "khan-baba")
-        ) {
-          vendors.unshift({
-            id: "khan-baba",
-            name: "Khan Baba Berlin",
-            slug: "khan-baba",
-            logo_url: "/caterers/khan-baba/official_logo.webp",
-            banner_image_url: "/caterers/khan-baba/01_hero_pakistani_buffet.webp",
-            min_delivery_cents: 12000,
-            delivery_fee_cents: 0,
-            city: "Berlin",
-            description:
-              "Authentisches pakistanisches Catering, Karachi Biryani Degs & 100% Halal Buffets in ganz Berlin.",
-          });
+        if (isBerlin) {
+          hasLocalVendors = true;
+          if (!vendors.some((v) => (v.slug || v.id || "").toLowerCase() === "khan-baba")) {
+            vendors.unshift({
+              id: "khan-baba",
+              name: "Khan Baba Berlin",
+              slug: "khan-baba",
+              logo_url: "/caterers/khan-baba/official_logo.webp",
+              banner_image_url: "/caterers/khan-baba/01_hero_pakistani_buffet.webp",
+              min_delivery_cents: 12000,
+              delivery_fee_cents: 0,
+              city: "Berlin",
+              description:
+                "Authentisches pakistanisches Catering, Karachi Biryani Degs & 100% Halal Buffets in ganz Berlin.",
+            });
+          }
         }
 
         if (vendors.length === 0) {
@@ -184,6 +227,9 @@ export const getGeoPageData = createServerFn({ method: "GET" })
           )
           .ilike("city", `%${locationObj!.name}%`);
         vendors = res || [];
+        if (vendors.length > 0) {
+          hasLocalVendors = true;
+        }
 
         if (vendors.length === 0) {
           const { data: allPlan } = await supabaseAdmin
@@ -199,8 +245,10 @@ export const getGeoPageData = createServerFn({ method: "GET" })
       console.error("Vendor fetch error in getGeoPageData:", vErr);
     }
 
-    // 4. Quality Evaluation (All valid city pages are indexable)
-    const indexStatus: "index" | "noindex" | "404" = "index";
+    // 4. Quality Evaluation: Only index core strategic hubs OR cities with real local supply
+    const isCoreHub = CORE_GEO_HUBS.some((h) => h.slug === asciiSlug);
+    const indexStatus: "index" | "noindex" | "404" =
+      hasLocalVendors || isCoreHub ? "index" : "noindex";
 
     // 5. Aggregate Rating
     // We will aggregate reviews for these specific vendors if we need to.
@@ -281,61 +329,60 @@ export const getValidGeoLocations = createServerFn({ method: "GET" }).handler(as
     const fetchPromise = (async () => {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-      // 1. Fetch published pages
-      const { data: seoPages } = (await supabaseAdmin
-        .from("seo_content_pages")
-        .select("slug, content, meta_title, target_keyword")
-        .eq("status", "published")
-        .like("slug", "%/ort/%")) as { data: any[] | null };
+      // 1. Fetch active cities that genuinely have published local supply per vertical
+      const [{ data: resCities }, { data: catCities }, { data: planCities }, { fallbackRestaurants }] =
+        await Promise.all([
+          supabaseAdmin.from("restaurants").select("city").eq("is_published", true),
+          supabaseAdmin.from("caterers").select("city"),
+          supabaseAdmin.from("planners").select("city"),
+          import("@/data/restaurants"),
+        ]);
 
       const validEntriesMap = new Map<string, { path: string; label: string }>();
 
-      // Core German cities always included
-      const coreCities = [
-        { slug: "berlin", label: "Berlin" },
-        { slug: "muenchen", label: "München" },
-        { slug: "hamburg", label: "Hamburg" },
-        { slug: "koeln", label: "Köln" },
-        { slug: "frankfurt", label: "Frankfurt" },
-      ];
-      for (const c of coreCities) {
-        validEntriesMap.set(`/restaurant/ort/${c.slug}`, {
-          path: `/restaurant/ort/${c.slug}`,
-          label: c.label,
-        });
-        validEntriesMap.set(`/catering/ort/${c.slug}`, {
-          path: `/catering/ort/${c.slug}`,
-          label: c.label,
-        });
-        validEntriesMap.set(`/planner/ort/${c.slug}`, {
-          path: `/planner/ort/${c.slug}`,
-          label: c.label,
-        });
+      const addEntry = (vertical: "restaurant" | "catering" | "planner", rawCity: string) => {
+        // Strip parentheticals/districts like "Berlin-Wedding" -> "Berlin" or "Mönchengladbach (Bettrath)" -> "Mönchengladbach"
+        const baseCity = rawCity
+          .split("(")[0]
+          .split(",")[0]
+          .replace(/^Berlin[- ].*/i, "Berlin")
+          .replace(/^München[- ].*/i, "München")
+          .replace(/^Hamburg[- ].*/i, "Hamburg")
+          .replace(/^Köln[- ].*/i, "Köln")
+          .replace(/^Frankfurt.*/i, "Frankfurt")
+          .trim();
+        const slug = toAsciiCitySlug(baseCity);
+        if (!slug || slug === "deutschland" || slug === "germany" || slug === "ganz-deutschland") {
+          return;
+        }
+        const path = `/${vertical}/ort/${slug}`;
+        if (!validEntriesMap.has(path)) {
+          const label = ASCII_CITY_DISPLAY[slug] || baseCity;
+          validEntriesMap.set(path, { path, label });
+        }
+      };
+
+      // Always include core strategic hubs across all verticals
+      for (const c of CORE_GEO_HUBS) {
+        addEntry("restaurant", c.slug);
+        addEntry("catering", c.slug);
+        addEntry("planner", c.slug);
       }
 
-      if (seoPages && seoPages.length > 0) {
-        for (const page of seoPages) {
-          const parts = page.slug?.split("/");
-          if (!parts || parts.length !== 3) continue;
-
-          const citySlug = parts[2];
-          const locationName = citySlug
-            .split("-")
-            .map((w: string) => w.charAt(0).toUpperCase() + w.slice(1))
-            .join(" ");
-
-          let finalSlug = page.slug;
-          if (finalSlug && finalSlug.startsWith("restaurants/ort/")) {
-            finalSlug = finalSlug.replace("restaurants/ort/", "restaurant/ort/");
-          }
-          if (finalSlug && finalSlug.startsWith("caterer/ort/")) {
-            finalSlug = finalSlug.replace("caterer/ort/", "catering/ort/");
-          }
-          const path = `/${finalSlug}`;
-          if (!validEntriesMap.has(path)) {
-            validEntriesMap.set(path, { path, label: locationName });
-          }
+      // Include only non-hub cities where genuine local supply actually exists
+      for (const r of resCities || []) {
+        if (r.city) addEntry("restaurant", r.city);
+      }
+      for (const fb of fallbackRestaurants) {
+        if (fb.area && !fb.area.includes(",")) {
+          addEntry("restaurant", fb.area);
         }
+      }
+      for (const c of catCities || []) {
+        if (c.city) addEntry("catering", c.city);
+      }
+      for (const p of planCities || []) {
+        if (p.city) addEntry("planner", p.city);
       }
 
       const validEntries = Array.from(validEntriesMap.values());
