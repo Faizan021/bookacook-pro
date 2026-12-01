@@ -1,0 +1,301 @@
+import fs from "fs";
+import path from "path";
+import crypto from "crypto";
+
+// =============================================================================
+// SPEISELY — Daily Google Search Central, Status & GSC Action Monitor
+// =============================================================================
+// Checks:
+//   1. Google Search Status Dashboard (Active Core/Spam/Indexing updates)
+//   2. Google Search Central Documentation Updates RSS
+//   3. Google Search Central Official Blog RSS
+//   4. Live GSC Web + Multimodal (Google Lens) + Branded metrics
+//   5. Live HTTP status spot-checks on speisely.de (sitemap, robots, 404/soft-404)
+// Generates: docs/SEO_DAILY_BRIEF.md
+// =============================================================================
+
+function findKeyFile() {
+  const root = process.cwd();
+  for (const name of ["gsc-service-account.json", "service-account.json"]) {
+    const p = path.join(root, name);
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+function base64UrlEncode(str) {
+  return Buffer.from(str)
+    .toString("base64")
+    .replace(/=/g, "")
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_");
+}
+
+async function getAccessToken(clientEmail, privateKey) {
+  const now = Math.floor(Date.now() / 1000);
+  const encodedHeader = base64UrlEncode(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+  const encodedClaim = base64UrlEncode(
+    JSON.stringify({
+      iss: clientEmail,
+      scope: "https://www.googleapis.com/auth/webmasters.readonly",
+      aud: "https://oauth2.googleapis.com/token",
+      exp: now + 3600,
+      iat: now,
+    }),
+  );
+  const sigInput = `${encodedHeader}.${encodedClaim}`;
+  const signer = crypto.createSign("RSA-SHA256");
+  signer.update(sigInput);
+  const sig = signer
+    .sign(privateKey, "base64")
+    .replace(/=/g, "")
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_");
+
+  const res = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion: `${sigInput}.${sig}`,
+    }),
+  });
+  if (!res.ok) throw new Error(`OAuth failed: ${res.status}`);
+  const data = await res.json();
+  return data.access_token;
+}
+
+async function queryGsc(token, site, payload) {
+  const res = await fetch(
+    `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`,
+    {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    },
+  );
+  if (!res.ok) return null;
+  return res.json();
+}
+
+function parseRssItems(xml, limit = 5) {
+  const tag = xml.includes("<entry>") ? "entry" : "item";
+  const regex = new RegExp(`<${tag}>([\\s\\S]*?)<\\/${tag}>`, "gi");
+  return [...xml.matchAll(regex)].slice(0, limit).map((m) => {
+    const block = m[1];
+    const title = ((block.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "")
+      .replace(/<!\[CDATA\[|\]\]>/g, "")
+      .replace(/<[^>]+>/g, "")
+      .trim();
+    const linkMatch =
+      block.match(/<link[^>]+href="([^"]+)"/i) || block.match(/<link>([\s\S]*?)<\/link>/i);
+    const link = (linkMatch ? linkMatch[1] : "").trim();
+    const pubDate = (
+      (block.match(/<(?:pubDate|updated|published)[^>]*>([\s\S]*?)<\/(?:pubDate|updated|published)>/i) ||
+        [])[1] || ""
+    ).trim();
+    const dateShort = pubDate ? new Date(pubDate).toISOString().split("T")[0] : "";
+    return { title, link, date: dateShort || pubDate };
+  });
+}
+
+async function safeFetchText(url) {
+  const res = await fetch(url, { headers: { "User-Agent": "Speisely-SEO-Monitor/1.0" } });
+  if (!res.ok) throw new Error(`${url} returned ${res.status}`);
+  return res.text();
+}
+
+async function main() {
+  const today = new Date().toISOString().split("T")[0];
+  console.log(`\n╔══════════════════════════════════════════════════════════════╗`);
+  console.log(`║   SPEISELY — Daily Search Central & GSC Action Brief (${today}) ║`);
+  console.log(`╚══════════════════════════════════════════════════════════════╝\n`);
+
+  // 1. Live Google Feeds
+  const [incidentsRes, docUpdatesRes, blogFeedRes] = await Promise.allSettled([
+    safeFetchText("https://status.search.google.com/incidents.json").then((t) => JSON.parse(t)),
+    safeFetchText("https://developers.google.com/search/updates/search_docs_updates.rss"),
+    safeFetchText("https://developers.google.com/search/blog/feed.xml"),
+  ]);
+
+  const incidents = incidentsRes.status === "fulfilled" ? incidentsRes.value.slice(0, 4) : [];
+  const activeUpdates = incidents.filter((i) => !i.end);
+  const docUpdates = docUpdatesRes.status === "fulfilled" ? parseRssItems(docUpdatesRes.value, 5) : [];
+  const blogPosts = blogFeedRes.status === "fulfilled" ? parseRssItems(blogFeedRes.value, 5) : [];
+
+  console.log("🚦 Google Search Ranking / Incident Status:");
+  if (activeUpdates.length > 0) {
+    activeUpdates.forEach((u) =>
+      console.log(`   ⚠️ ACTIVE: ${u.external_desc} (seit ${u.begin?.split("T")[0]})`),
+    );
+  } else {
+    console.log("   🟢 Keine aktiven Core/Spam-Rollouts gemeldet.");
+  }
+
+  console.log("\n📘 Neueste Search Central Doku-Updates:");
+  docUpdates.forEach((d) => console.log(`   • [${d.date}] ${d.title}`));
+
+  console.log("\n📰 Neueste Search Central Blog-Beiträge:");
+  blogPosts.forEach((b) => console.log(`   • [${b.date}] ${b.title}`));
+
+  // 2. GSC Live Metrics + Multimodal + Branded
+  let gscSummary = null;
+  const keyPath = findKeyFile();
+  if (keyPath) {
+    try {
+      const keyData = JSON.parse(fs.readFileSync(keyPath, "utf8"));
+      const token = await getAccessToken(keyData.client_email, keyData.private_key);
+      const now = new Date();
+      const endDate = new Date(now.setDate(now.getDate() - 2)).toISOString().split("T")[0];
+      const startDate = new Date(now.setDate(now.getDate() - 28)).toISOString().split("T")[0];
+      const site = "sc-domain:speisely.de";
+
+      const [pageData, deviceData, multimodalData, brandedData] = await Promise.all([
+        queryGsc(token, site, { startDate, endDate, dimensions: ["page"], rowLimit: 25 }),
+        queryGsc(token, site, { startDate, endDate, dimensions: ["device"], rowLimit: 5 }),
+        queryGsc(token, site, { startDate, endDate, type: "webMultimodal", rowLimit: 10 }),
+        queryGsc(token, site, {
+          startDate,
+          endDate,
+          dimensions: ["brandedClassification"],
+          rowLimit: 5,
+        }),
+      ]);
+
+      const pages = pageData?.rows || [];
+      const totalClicks = pages.reduce((s, r) => s + (r.clicks || 0), 0);
+      const totalImpr = pages.reduce((s, r) => s + (r.impressions || 0), 0);
+      const mmRows = multimodalData?.rows || [];
+      const mmImpr = mmRows.reduce((s, r) => s + (r.impressions || 0), 0);
+      const mmClicks = mmRows.reduce((s, r) => s + (r.clicks || 0), 0);
+
+      gscSummary = {
+        startDate,
+        endDate,
+        totalClicks,
+        totalImpr,
+        devices: deviceData?.rows || [],
+        multimodal: { clicks: mmClicks, impressions: mmImpr },
+        brandedRows: brandedData?.rows || [],
+      };
+      console.log(
+        `\n📊 GSC (28d ${startDate}..${endDate}): ${totalClicks} Klicks | ${totalImpr} Impr. | Multimodal (Lens): ${mmClicks} Klicks / ${mmImpr} Impr.`,
+      );
+    } catch (err) {
+      console.warn(`\n⚠️ GSC API Abfrage übersprungen: ${err.message}`);
+    }
+  }
+
+  // 3. Live Technical Health Spot-Check on speisely.de
+  const spotUrls = [
+    ["https://speisely.de/robots.txt", "robots.txt"],
+    ["https://speisely.de/sitemap.xml", "sitemap.xml"],
+    ["https://speisely.de/catering/non-existent-health-check", "catering soft-404 check"],
+    ["https://speisely.de/planner/non-existent-health-check", "planner 404 check"],
+    ["https://speisely.de/order", "/order redirect check"],
+  ];
+  const liveChecks = [];
+  for (const [u, label] of spotUrls) {
+    try {
+      const r = await fetch(u, { redirect: "manual" });
+      liveChecks.push({ label, url: u, status: r.status, location: r.headers.get("location") });
+    } catch (e) {
+      liveChecks.push({ label, url: u, status: "ERR", location: e.message });
+    }
+  }
+  console.log("\n🩺 Live Technical Spot-Checks:");
+  liveChecks.forEach((c) =>
+    console.log(`   • ${c.label}: HTTP ${c.status}${c.location ? ` -> ${c.location}` : ""}`),
+  );
+
+  // 4. Write Daily Brief Markdown
+  const docsDir = path.join(process.cwd(), "docs");
+  if (!fs.existsSync(docsDir)) fs.mkdirSync(docsDir, { recursive: true });
+
+  let md = `# Speisely — Daily Search Central & Growth Action Brief (${today})
+
+> **Automatisiert erzeugt durch:** \`npm run check:seo:daily\`  
+> **Mandat:** Tägliche Prüfung gemäß \`AGENTS.md\` Abschnitt 12
+
+---
+
+## 1. Google Search Status & Aktive Updates
+
+${
+  activeUpdates.length > 0
+    ? activeUpdates
+        .map(
+          (u) =>
+            `- ⚠️ **AKTIVES UPDATE:** **${u.external_desc}** (Beginn: \`${u.begin?.split("T")[0]}\`) — *Während aktiver Core Updates gilt strikte Anti-Churn-Disziplin!*`,
+        )
+        .join("\n")
+    : "- 🟢 **Keine aktiven Ranking-/Spam-Rollouts** auf `status.search.google.com`."
+}
+
+Letzte abgeschlossene Updates:
+${incidents
+  .filter((i) => i.end)
+  .slice(0, 3)
+  .map((i) => `- **${i.external_desc}** (\`${i.begin?.split("T")[0]}\` bis \`${i.end?.split("T")[0]}\`)`)
+  .join("\n")}
+
+---
+
+## 2. Neueste Google Search Central Dokumentations-Updates
+
+${docUpdates.map((d) => `- \`${d.date}\` — [${d.title}](${d.link})`).join("\n")}
+
+## 3. Neueste Google Search Central Blog-Meldungen
+
+${blogPosts.map((b) => `- \`${b.date}\` — [${b.title}](${b.link})`).join("\n")}
+
+---
+
+## 4. Live Search Console Telemetry
+
+${
+  gscSummary
+    ? `- **Zeitraum:** \`${gscSummary.startDate}\` bis \`${gscSummary.endDate}\`
+- **Web Search Gesamt:** **${gscSummary.totalClicks} Klicks** | **${gscSummary.totalImpr} Impressionen**
+- **Multimodal / Google Lens (\`webMultimodal\`):** **${gscSummary.multimodal.clicks} Klicks** | **${gscSummary.multimodal.impressions} Impressionen**
+- **Branded vs. Non-Branded:** ${
+        gscSummary.brandedRows.length > 0
+          ? gscSummary.brandedRows
+              .map((r) => `${r.keys[0]}: ${r.clicks} Klicks / ${r.impressions} Impr.`)
+              .join(" · ")
+          : "Noch nicht für diese Domain freigeschaltet (abwarten)"
+      }`
+    : "- ⚠️ Keine GSC API Daten geladen."
+}
+
+---
+
+## 5. Live Technical Health Checks (\`speisely.de\`)
+
+| Check | Status | Details |
+| :--- | :---: | :--- |
+${liveChecks
+  .map((c) => `| \`${c.label}\` | **HTTP ${c.status}** | ${c.location ? `Ziel: \`${c.location}\`` : "Direkte Antwort"} |`)
+  .join("\n")}
+
+---
+
+## 6. Heutige Action Items (Head of AI Marketing)
+
+1. ${
+    activeUpdates.length > 0
+      ? `**Core Update Ruhe bewahren:** Keine optimierten Zielseiten (\`/catering/halal\`, \`/catering/ort/muenchen\`, \`/blog/catering-meetings-seminare-berlin\`) umschreiben — Google evaluiert unsere Updates vom 30.11./01.12. bis mindestens **08.12.2026**.`
+      : `**7-Tage Attributionsfenster prüfen:** Gewinnerseiten weiter beobachten.`
+  }
+2. **Neuen Original-Content liefern:** Nächsten verifizierten *Speisely Visits* Restaurant-/Caterer-Bericht mit echten Preisen & Video-Reel vorbereiten (das stärkste Signal für Google Generative AI).
+3. **Manuelle UI-Kontrollen (alle 2–3 Tage):** In Search Console *Generative AI features (Beta)* und \`@speisely\` Instagram Platform Property prüfen.
+`;
+
+  fs.writeFileSync(path.join(docsDir, "SEO_DAILY_BRIEF.md"), md, "utf8");
+  console.log(`\n📄 Tagesbriefing gespeichert: docs/SEO_DAILY_BRIEF.md\n`);
+}
+
+main().catch((e) => {
+  console.error("✗ Daily SEO Check fehlgeschlagen:", e.message);
+  process.exit(1);
+});

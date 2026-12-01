@@ -21,7 +21,8 @@
     "verify:deploy": "node scripts/smoke-test.mjs",
     "check": "node scripts/verify_agent_graph.js && tsc --noEmit && vite build && node scripts/smoke_test.js",
     "prepare": "husky",
-    "report:gsc": "node scripts/fetch_gsc_performance.mjs"
+    "report:gsc": "node scripts/fetch_gsc_performance.mjs",
+    "check:seo:daily": "node scripts/check_seo_daily.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
