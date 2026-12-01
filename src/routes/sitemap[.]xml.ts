@@ -5,6 +5,7 @@ import { getRestaurants } from "@/data/restaurants";
 import { getPlanners } from "@/data/planners";
 import { blogPosts } from "@/data/blog";
 import { getValidGeoLocations } from "@/lib/geo/server.functions";
+import { isGonePath, normalizeSeoPath } from "@/lib/seo/gone";
 
 const BASE_URL = "https://speisely.de";
 
@@ -274,7 +275,15 @@ export const Route = createFileRoute("/sitemap.xml")({
           })),
         ];
 
-        const urls = entries.map((e) => {
+        const seenPaths = new Set<string>();
+        const cleanEntries = entries.filter((e) => {
+          const normalized = normalizeSeoPath(e.path);
+          if (isGonePath(normalized) || seenPaths.has(normalized)) return false;
+          seenPaths.add(normalized);
+          return true;
+        });
+
+        const urls = cleanEntries.map((e) => {
           const fullUrl = e.path === "/" ? BASE_URL : `${BASE_URL}${e.path}`;
           return [
             `  <url>`,

@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { isGonePath, renderGonePage } from "./lib/seo/gone";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -54,6 +55,17 @@ export default {
           url.protocol = "https:";
           url.hostname = "speisely.de";
           return Response.redirect(url.toString(), 301);
+        }
+
+        // Permanently retired / discontinued URLs -> HTTP 410 Gone (Google Search Central Nov 2026)
+        if (isGonePath(url.pathname)) {
+          return new Response(renderGonePage(url.pathname), {
+            status: 410,
+            headers: {
+              "Content-Type": "text/html; charset=utf-8",
+              "Cache-Control": "public, max-age=3600, s-maxage=3600",
+            },
+          });
         }
 
         let isSpeiselySubdomain = false;

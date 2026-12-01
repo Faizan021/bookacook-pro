@@ -17,7 +17,7 @@ export interface QueryFanOutMeshProps {
   catererName?: string;
   cityName?: string;
   citySlug?: string;
-  category?: "halal" | "bbq" | "fingerfood" | "general" | "italian";
+  category?: "halal" | "bbq" | "fingerfood" | "general" | "italian" | "event";
   faqItems?: Array<{
     question: string;
     answer: string;
@@ -160,9 +160,12 @@ export function QueryFanOutMesh({
 
           {/* Card 3: Guide / Concept Spoke */}
           <Link
-            to={
-              category === "halal" ? "/catering/halal" : "/blog/catering-meetings-seminare-berlin"
-            }
+            {...(category === "halal"
+              ? { to: "/catering/halal" as const }
+              : {
+                  to: "/blog/$slug" as const,
+                  params: { slug: "catering-meetings-seminare-berlin" },
+                })}
             className="group rounded-3xl border-2 border-[#083822]/15 bg-white p-6 shadow-sm transition-all duration-300 hover:border-[#E6B84A] hover:shadow-xl flex flex-col justify-between"
           >
             <div>

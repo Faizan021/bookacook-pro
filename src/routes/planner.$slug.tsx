@@ -1,5 +1,5 @@
 /* eslint-disable */
-import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useMemo, useState, useEffect } from "react";
 import { trackEvent } from "@/utils/posthog";
 import {
@@ -165,8 +165,8 @@ export const Route = createFileRoute("/planner/$slug")({
     if (!fullPlanner) {
       fullPlanner = await getPlanner(params.slug);
     }
-    if (!fullPlanner) {
-      throw new Error("Planner not found");
+    if (!fullPlanner && !profile) {
+      throw notFound();
     }
 
     let reviewsData = null;

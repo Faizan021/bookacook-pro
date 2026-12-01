@@ -1,5 +1,5 @@
 /* eslint-disable */
-import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { trackEvent } from "@/utils/posthog";
 import {
@@ -166,6 +166,9 @@ export const Route = createFileRoute("/catering/$slug")({
 
     if (!fullCaterer) {
       fullCaterer = await getCaterer(params.slug);
+    }
+    if (!fullCaterer && !profile) {
+      throw notFound();
     }
 
     let reviewsData = null;
