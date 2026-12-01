@@ -68,7 +68,7 @@ Tracking der kommerziell wertvollen B2B- & Gastronomie-Suchanfragen (€500–�
 | 💻 Desktop (B2B) | **1** | 352 | 0.28% | Pos. 79.7 | Büro- & HR-Einkäufer (Hohe Warenkörbe €500–€3.500+) |
 | 📟 Tablet | **0** | 7 | 0% | Pos. 74.6 | Mobile Entdeckung & lokale Sofortsuche |
 
-* **Social & Video Platform Properties in GSC:** 🔴 Noch nicht verknüpft — Instagram `@speisely` / TikTok / YouTube in Search Console als Platform Property hinzufügen, um Google-Search-Klicks auf Reels direkt zu messen.
+* **Social & Video Platform Properties in GSC:** 🟢 **`@speisely` (Instagram) verknüpft am 01.12.2026** (`sc-creator-profile:instagram.com/speisely`; Service Account mit Restricted-Zugriff hinterlegt). Erste Google-Search-Daten für Reels/Posts erscheinen binnen 48h in der Search Console UI (GSC REST API liefert Platform Properties aktuell noch nicht direkt aus).
 * **Post-Click Attribution (PostHog & GA4 `dataLayer`):** Eingehender organischer Google-, ChatGPT-, Gemini- und Perplexity-Traffic wird in `src/routes/__root.tsx` mit `sessionStorage` & `ai_referral` Events an `/catering/rechner` und Lead-Formulare durchgereicht.
 
 ---

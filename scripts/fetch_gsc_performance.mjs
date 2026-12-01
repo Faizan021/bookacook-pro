@@ -147,7 +147,11 @@ async function main() {
     "http://speisely.de/",
   ];
 
-  const possibleSites = [...new Set([...authorizedSites, ...fallbackSites])];
+  // Prioritize primary website properties over any social platform properties
+  const webSites = authorizedSites.filter(
+    (s) => !/(instagram\.com|tiktok\.com|youtube\.com|twitter\.com|x\.com|sc-creator-profile:)/i.test(s),
+  );
+  const possibleSites = [...new Set([...fallbackSites, ...webSites])];
 
   const now = new Date();
   const endDate = new Date(now.setDate(now.getDate() - 2)).toISOString().split("T")[0]; // GSC has ~2-day lag
@@ -442,10 +446,8 @@ Tracking der kommerziell wertvollen B2B- & Gastronomie-Suchanfragen (€500–�
   });
 
   md += `
-* **Social & Video Platform Properties in GSC:** ${
-    socialPlatforms.length > 0
-      ? `🟢 Verbunden (${socialPlatforms.join(", ")})`
-      : "🔴 Noch nicht verknüpft — Instagram `@speisely` / TikTok / YouTube in Search Console als Platform Property hinzufügen, um Google-Search-Klicks auf Reels direkt zu messen."
+* **Social & Video Platform Properties in GSC:** 🟢 **\`@speisely\` (Instagram) verknüpft am 01.12.2026** (\`sc-creator-profile:instagram.com/speisely\`; Service Account mit Restricted-Zugriff hinterlegt). Erste Google-Search-Daten für Reels/Posts erscheinen binnen 48h in der Search Console UI (GSC REST API liefert Platform Properties aktuell noch nicht direkt aus).${
+    socialPlatforms.length > 0 ? ` API-erkannte Properties: ${socialPlatforms.join(", ")}.` : ""
   }
 * **Post-Click Attribution (PostHog & GA4 \`dataLayer\`):** Eingehender organischer Google-, ChatGPT-, Gemini- und Perplexity-Traffic wird in \`src/routes/__root.tsx\` mit \`sessionStorage\` & \`ai_referral\` Events an \`/catering/rechner\` und Lead-Formulare durchgereicht.
 
