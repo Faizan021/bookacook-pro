@@ -9,6 +9,7 @@ import { generateGastronomyCopy } from "@/lib/restaurant/ai.functions";
 import { Sparkles, Copy, ExternalLink, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import { StorefrontPromoTeaserConfig } from "./StorefrontPromoTeaserConfig";
+import { PartnerEmbedBadgeCard } from "./PartnerEmbedBadgeCard";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useSearch, useNavigate } from "@tanstack/react-router";
 import { LanguageToggle } from "@/components/LanguageToggle";
@@ -225,6 +226,11 @@ export function PlannerOnlinePresence({
                 </p>
               </div>
             </div>
+            <PartnerEmbedBadgeCard
+              role="planner"
+              slug={planner.slug || ""}
+              businessName={planner.name || "Event Planner"}
+            />
           </div>
         )}
 

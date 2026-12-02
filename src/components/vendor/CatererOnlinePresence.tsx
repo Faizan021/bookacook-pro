@@ -9,6 +9,7 @@ import { generateGastronomyCopy } from "@/lib/restaurant/ai.functions";
 import { Sparkles, Copy, ExternalLink, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import { StorefrontPromoTeaserConfig } from "./StorefrontPromoTeaserConfig";
+import { PartnerEmbedBadgeCard } from "./PartnerEmbedBadgeCard";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useSearch, useNavigate } from "@tanstack/react-router";
 import { LanguageToggle } from "@/components/LanguageToggle";
@@ -235,6 +236,11 @@ export function CatererOnlinePresence({
                 </p>
               </div>
             </div>
+            <PartnerEmbedBadgeCard
+              role="caterer"
+              slug={caterer.slug || ""}
+              businessName={caterer.name || "Caterer"}
+            />
           </div>
         )}
 
@@ -244,7 +250,10 @@ export function CatererOnlinePresence({
               <div className="flex items-center justify-between">
                 <Label className="font-display font-bold text-forest text-base flex items-center gap-2">
                   <span>🎯</span>
-                  {tt("Angebotene Catering-Sparten & Zielgruppen", "Offered Catering Service Categories")}
+                  {tt(
+                    "Angebotene Catering-Sparten & Zielgruppen",
+                    "Offered Catering Service Categories",
+                  )}
                 </Label>
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">
                   {tt("Mehrfachauswahl aktiv", "Multi-Category Supported")}
@@ -375,7 +384,9 @@ export function CatererOnlinePresence({
                 disabled={saving}
                 className="bg-forest hover:bg-forest/90 text-white rounded-full px-6"
               >
-                {saving ? tt("Speichere...", "Saving...") : tt("Sparten speichern", "Save Categories")}
+                {saving
+                  ? tt("Speichere...", "Saving...")
+                  : tt("Sparten speichern", "Save Categories")}
               </Button>
             </div>
           </div>
