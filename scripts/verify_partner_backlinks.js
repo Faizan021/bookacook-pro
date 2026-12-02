@@ -33,6 +33,12 @@ const PARTNERS = [
     expectedDomain: "speisely.de",
     required: true,
   },
+  {
+    name: "Atelier Textiles",
+    url: "https://ateliertextiles.com",
+    expectedDomain: "speisely.de",
+    required: true,
+  },
 ];
 
 async function fetchHtml(url) {
