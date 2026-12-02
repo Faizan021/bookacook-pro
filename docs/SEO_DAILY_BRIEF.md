@@ -43,7 +43,7 @@ Letzte abgeschlossene Updates:
 ## 3b. Bing Webmaster & Bing Search Updates (Copilot / IndexNow)
 
 - `2026-11-11` (**Bing Search Blog**) — [Your choice: Turn AI answers on or off in Bing](https://blogs.bing.com/search/2026/11/your-choice-turn-ai-answers-on-or-off-in-bing/)
-  > When it comes to AI, we believe Bing users should have a choice in how they search. That&apos;s why Bing offers both AI-powered and traditional search experiences, including a browser extension that lets people easily turn off AI features in Bing.
+  > When it comes to AI, we believe Bing users should have a choice in how they search. That's why Bing offers both AI-powered and traditional search experiences, including a browser extension that lets people easily turn off AI features in Bing.
 - `2026-10-30` (**Bing Search Blog**) — [Your content, your choice: clearer preferences for training and grounding](https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/)
   > Microsoft is expanding web publisher choice with independent preferences for training and grounding, building on a shared industry training preference – without changing eligibility for Bing search results.
 - `2026-10-13` (**Bing Webmaster Blog**) — [Introducing Topics Portfolio (Beta) in AI Performance](https://blogs.bing.com/webmaster/2026/10/introducing-topics-portfolio-beta-in-ai-performance/)
@@ -78,6 +78,21 @@ Letzte abgeschlossene Updates:
 - **Instagram Platform Property (`@speisely`):** Verknüpft / Daten erscheinen binnen ~48h
 - **Branded vs. Non-Branded:** Noch nicht für diese Domain freigeschaltet (abwarten)
 
+## 4b. Live Bing Webmaster Telemetry
+
+- **Status:** Noch nicht gekoppelt — in Bing Webmaster Tools (*Settings → API Access*) Key erzeugen und als `BING_WEBMASTER_API_KEY=...` in `.env.local` speichern (REST JSON API aktiv; `BingSiteAuth.xml` & IndexNow laufen bereits).
+
+## 4c. Google URL Inspection (Core Money Pages)
+
+| URL | Verdict | Coverage State | Letzter Crawl | Canonical OK |
+| :--- | :---: | :--- | :---: | :---: |
+| `/` | **PASS** | Submitted and indexed | `2026-11-28` | ✅ |
+| `/catering/halal` | **PASS** | Submitted and indexed | `2026-11-18` | ✅ |
+| `/catering/rechner` | **PASS** | Submitted and indexed | `2026-11-18` | ✅ |
+| `/catering/ort/berlin` | **PASS** | Submitted and indexed | `2026-11-16` | ✅ |
+| `/catering/ort/muenchen` | **PASS** | Submitted and indexed | `2026-11-18` | ✅ |
+| `/blog/catering-meetings-seminare-berlin` | **PASS** | Submitted and indexed | `2026-11-13` | ✅ |
+
 ---
 
 ## 5. Live Technical & AI-Overview Health Checks (`speisely.de`)
@@ -95,7 +110,7 @@ Letzte abgeschlossene Updates:
 | `/order redirect check` | **HTTP 308** | ✅ OK | Ziel: `/restaurants` |
 | `Snippet Controls (AI Overviews)` | **Unrestricted** | ✅ OK | Kein `nosnippet` / enges `max-snippet` |
 | `Echte Änderungsdaten (No Fake Dates)` | **Statisch/Echt** | ✅ OK | Root Schema & `sitemap.xml` ohne `new Date()`-Churn |
-| `IndexNow Sitemap Sync (Bing/Copilot)` | **HTTP 200** | ✅ OK | 83 neu/geändert von 83 URLs gepusht |
+| `IndexNow Sitemap Sync (Bing/Copilot)` | **In Sync** | ✅ OK | 83 Sitemap-URLs aktuell (0 Spam) |
 
 ---
 

@@ -73,10 +73,109 @@ async function queryGsc(token, site, payload) {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(12000),
     },
   );
   if (!res.ok) return null;
   return res.json();
+}
+
+async function inspectGscUrl(token, siteUrl, inspectionUrl) {
+  const res = await fetch("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ inspectionUrl, siteUrl, languageCode: "en-US" }),
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!res.ok) {
+    return { url: inspectionUrl, status: res.status, error: res.statusText };
+  }
+  const data = await res.json();
+  const idx = data?.inspectionResult?.indexStatusResult || {};
+  return {
+    url: inspectionUrl,
+    status: 200,
+    verdict: idx.verdict || "UNKNOWN",
+    coverageState: idx.coverageState || "Unknown",
+    lastCrawlTime: idx.lastCrawlTime ? idx.lastCrawlTime.split("T")[0] : "—",
+    canonicalMatch:
+      idx.googleCanonical && idx.userCanonical ? idx.googleCanonical === idx.userCanonical : null,
+  };
+}
+
+function readLocalEnvVar(key) {
+  if (process.env[key]) return process.env[key].trim();
+  for (const fname of [".env.local", ".env"]) {
+    const fpath = path.join(process.cwd(), fname);
+    if (!fs.existsSync(fpath)) continue;
+    const lines = fs.readFileSync(fpath, "utf8").split(/\r?\n/);
+    for (const line of lines) {
+      const m = line.match(new RegExp(`^${key}\\s*=\\s*(.+)$`));
+      if (m) {
+        return m[1].trim().replace(/^["']|["']$/g, "");
+      }
+    }
+  }
+  return "";
+}
+
+function parseMsJsonDate(raw) {
+  const m = String(raw || "").match(/\/Date\((-?\d+)/);
+  if (!m) return "";
+  const d = new Date(Number(m[1]));
+  return Number.isNaN(d.getTime()) ? "" : d.toISOString().split("T")[0];
+}
+
+async function fetchBingWebmasterSummary(apiKey, siteUrl = "https://speisely.de/") {
+  const callBing = async (method) => {
+    const endpoint = `https://ssl.bing.com/webmaster/api.svc/json/${method}?siteUrl=${encodeURIComponent(siteUrl)}&apikey=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(endpoint, { signal: AbortSignal.timeout(12000) });
+    if (!res.ok) {
+      throw new Error(`Bing ${method} HTTP ${res.status}`);
+    }
+    const json = await res.json();
+    return Array.isArray(json?.d) ? json.d : [];
+  };
+
+  const [trafficRows, queryRows, crawlRows] = await Promise.all([
+    callBing("GetRankAndTrafficStats"),
+    callBing("GetQueryStats"),
+    callBing("GetCrawlStats"),
+  ]);
+
+  const cutoffMs = Date.now() - 28 * 86400000;
+  const recentTraffic = trafficRows.filter((r) => {
+    const dStr = parseMsJsonDate(r.Date);
+    return dStr ? new Date(dStr).getTime() >= cutoffMs : true;
+  });
+
+  const clicks28d = recentTraffic.reduce((s, r) => s + (Number(r.Clicks) || 0), 0);
+  const impr28d = recentTraffic.reduce((s, r) => s + (Number(r.Impressions) || 0), 0);
+
+  const queryAgg = new Map();
+  for (const q of queryRows) {
+    const key = q.Query || "";
+    if (!key) continue;
+    const prev = queryAgg.get(key) || { query: key, clicks: 0, impressions: 0 };
+    prev.clicks += Number(q.Clicks) || 0;
+    prev.impressions += Number(q.Impressions) || 0;
+    queryAgg.set(key, prev);
+  }
+  const topQueries = Array.from(queryAgg.values())
+    .sort((a, b) => b.impressions - a.impressions || b.clicks - a.clicks)
+    .slice(0, 5);
+
+  const latestCrawl = crawlRows.length > 0 ? crawlRows[crawlRows.length - 1] : null;
+  return {
+    siteUrl,
+    clicks28d,
+    impr28d,
+    topQueries,
+    inIndex: latestCrawl?.InIndex ?? null,
+    crawledPages: latestCrawl?.CrawledPages ?? null,
+    crawlErrors: latestCrawl?.CrawlErrors ?? null,
+    crawlDate: latestCrawl ? parseMsJsonDate(latestCrawl.Date) : "",
+  };
 }
 
 function decodeBasicEntities(str) {
@@ -85,6 +184,7 @@ function decodeBasicEntities(str) {
     .replace(/&gt;/g, ">")
     .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
     .replace(/&#39;/g, "'")
     .replace(/&nbsp;/g, " ");
 }
@@ -302,9 +402,49 @@ async function main() {
       console.log(
         `\n📊 GSC (28d ${startDate}..${endDate}): ${totalClicks} Klicks | ${totalImpr} Impr. | Multimodal (Lens): ${mmClicks} Klicks / ${mmImpr} Impr. | @speisely IG: ${igClicks} Klicks / ${igImpr} Impr.`,
       );
+
+      const coreInspectUrls = [
+        "https://speisely.de/",
+        "https://speisely.de/catering/halal",
+        "https://speisely.de/catering/rechner",
+        "https://speisely.de/catering/ort/berlin",
+        "https://speisely.de/catering/ort/muenchen",
+        "https://speisely.de/blog/catering-meetings-seminare-berlin",
+      ];
+      const inspected = await Promise.all(coreInspectUrls.map((u) => inspectGscUrl(token, site, u)));
+      gscSummary.inspections = inspected;
+      const forbiddenCount = inspected.filter((r) => r.status === 403).length;
+      if (forbiddenCount === inspected.length) {
+        console.log(
+          `🔍 URL Inspection API: GSC Service Account aktuell auf 'Restricted' (HTTP 403) — für Index-Checks auf 'Full' hochstufen.`,
+        );
+      } else {
+        console.log(
+          `🔍 URL Inspection API: ${inspected.filter((r) => r.verdict === "PASS").length}/${inspected.length} Money Pages indexed PASS.`,
+        );
+      }
     } catch (err) {
       console.warn(`\n⚠️ GSC API Abfrage übersprungen: ${err.message}`);
     }
+  }
+
+  // 2b. Bing Webmaster JSON API (if BING_WEBMASTER_API_KEY configured)
+  const bingApiKey = readLocalEnvVar("BING_WEBMASTER_API_KEY");
+  let bingTelemetry = { configured: Boolean(bingApiKey), data: null, error: null };
+  if (bingApiKey) {
+    try {
+      bingTelemetry.data = await fetchBingWebmasterSummary(bingApiKey, "https://speisely.de/");
+      console.log(
+        `🟦 Bing Webmaster (28d): ${bingTelemetry.data.clicks28d} Klicks | ${bingTelemetry.data.impr28d} Impr. | Index: ${bingTelemetry.data.inIndex ?? "—"} Seiten`,
+      );
+    } catch (err) {
+      bingTelemetry.error = err.message;
+      console.warn(`⚠️ Bing Webmaster API Fehler: ${err.message}`);
+    }
+  } else {
+    console.log(
+      `🟦 Bing Webmaster API: Noch kein BING_WEBMASTER_API_KEY in .env.local hinterlegt (BingSiteAuth & IndexNow aktiv).`,
+    );
   }
 
   // 3. Live Technical Health Spot-Check on speisely.de
@@ -491,6 +631,42 @@ ${
           : "Noch nicht für diese Domain freigeschaltet (abwarten)"
       }`
     : "- ⚠️ Keine GSC API Daten geladen."
+}
+
+## 4b. Live Bing Webmaster Telemetry
+
+${
+  !bingTelemetry.configured
+    ? `- **Status:** Noch nicht gekoppelt — in Bing Webmaster Tools (*Settings → API Access*) Key erzeugen und als \`BING_WEBMASTER_API_KEY=...\` in \`.env.local\` speichern (REST JSON API aktiv; \`BingSiteAuth.xml\` & IndexNow laufen bereits).`
+    : bingTelemetry.error
+      ? `- ⚠️ **Bing API Fehler:** ${bingTelemetry.error}`
+      : `- **28d Traffic:** **${bingTelemetry.data.clicks28d} Klicks** | **${bingTelemetry.data.impr28d} Impressionen**
+- **Index & Crawl (${bingTelemetry.data.crawlDate || "aktuell"}):** ${bingTelemetry.data.inIndex ?? "—"} Seiten im Index · ${bingTelemetry.data.crawledPages ?? "—"} gecrawlt · ${bingTelemetry.data.crawlErrors ?? "—"} Crawl-Fehler
+- **Top Queries:** ${
+          bingTelemetry.data.topQueries.length > 0
+            ? bingTelemetry.data.topQueries
+                .map((q) => `\`${q.query}\` (${q.clicks}K / ${q.impressions}I)`)
+                .join(", ")
+            : "Noch keine Query-Daten im API-Fenster"
+        }`
+}
+
+## 4c. Google URL Inspection (Core Money Pages)
+
+${
+  gscSummary?.inspections?.length
+    ? gscSummary.inspections.every((i) => i.status === 403)
+      ? "- ℹ️ **Berechtigungshinweis:** Service Account hat aktuell `Restricted`-Zugriff in GSC (`HTTP 403` auf URL Inspection API). In Search Console *Einstellungen → Nutzer & Berechtigungen* auf `Full` setzen, um tägliche Index- & Canonical-Verdicts pro Money-Page automatisch zu loggen."
+      : `| URL | Verdict | Coverage State | Letzter Crawl | Canonical OK |
+| :--- | :---: | :--- | :---: | :---: |
+${gscSummary.inspections
+  .map((i) =>
+    i.status === 200
+      ? `| \`${i.url.replace("https://speisely.de", "") || "/"}\` | **${i.verdict}** | ${i.coverageState} | \`${i.lastCrawlTime}\` | ${i.canonicalMatch === true ? "✅" : i.canonicalMatch === false ? "⚠️ Mismatch" : "—"} |`
+      : `| \`${i.url.replace("https://speisely.de", "") || "/"}\` | **HTTP ${i.status}** | ${i.error || "Fehler"} | — | — |`,
+  )
+  .join("\n")}`
+    : "- ⚠️ Keine URL Inspection Daten geladen."
 }
 
 ---
