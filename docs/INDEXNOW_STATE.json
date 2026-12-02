@@ -1,8 +1,8 @@
 {
-  "lastRun": "2026-12-02T09:23:51.673Z",
+  "lastRun": "2026-12-02T11:41:39.216Z",
   "lastHttpStatus": 200,
-  "totalSitemapUrls": 83,
-  "lastSubmittedCount": 83,
+  "totalSitemapUrls": 104,
+  "lastSubmittedCount": 21,
   "urls": {
     "https://speisely.de": "",
     "https://speisely.de/restaurants": "",
@@ -86,6 +86,27 @@
     "https://speisely.de/blog/catering-firmenveranstaltungen-tipps": "2026-07-01",
     "https://speisely.de/blog/catering-preise-vergleichen-deutschland": "2026-11-30",
     "https://speisely.de/blog/alternativen-mealprep-food-de-catering": "2026-07-01",
-    "https://speisely.de/blog/catering-event-planung-deutschland": "2026-07-01"
+    "https://speisely.de/blog/catering-event-planung-deutschland": "2026-07-01",
+    "https://speisely.de/restaurant/ort/berlin": "",
+    "https://speisely.de/catering/ort/berlin": "",
+    "https://speisely.de/planner/ort/berlin": "",
+    "https://speisely.de/restaurant/ort/muenchen": "",
+    "https://speisely.de/catering/ort/muenchen": "",
+    "https://speisely.de/planner/ort/muenchen": "",
+    "https://speisely.de/restaurant/ort/hamburg": "",
+    "https://speisely.de/catering/ort/hamburg": "",
+    "https://speisely.de/planner/ort/hamburg": "",
+    "https://speisely.de/restaurant/ort/koeln": "",
+    "https://speisely.de/catering/ort/koeln": "",
+    "https://speisely.de/planner/ort/koeln": "",
+    "https://speisely.de/restaurant/ort/frankfurt": "",
+    "https://speisely.de/catering/ort/frankfurt": "",
+    "https://speisely.de/planner/ort/frankfurt": "",
+    "https://speisely.de/restaurant/ort/duesseldorf": "",
+    "https://speisely.de/catering/ort/duesseldorf": "",
+    "https://speisely.de/planner/ort/duesseldorf": "",
+    "https://speisely.de/restaurant/ort/moenchengladbach": "",
+    "https://speisely.de/catering/ort/moenchengladbach": "",
+    "https://speisely.de/planner/ort/moenchengladbach": ""
   }
 }

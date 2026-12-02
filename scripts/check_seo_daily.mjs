@@ -552,6 +552,24 @@ ${
       ].join("\n")
 }
 
+## 0b. Update-Entscheidungsmatrix (Benefit · Demerit · System-Alignment)
+
+${
+  newBlogs.length + newDocs.length + newIncidents.length + newBingPosts.length + newIndustryPosts.length === 0
+    ? "- ✅ Keine neuen Meldungen zu bewerten — bestehende Architektur & **7-Tage Anti-Churn Gate** laufen stabil."
+    : `> Pflichtprüfung vor jeder Umsetzung gemäß \`AGENTS.md\` §12 (kein blindes Kopieren von Trends):
+
+| Update | Nützlicher Benefit für Speisely? | Demerit / Risiko (Churn, Bloat, Spam)? | System-Alignment Urteil |
+| :--- | :--- | :--- | :---: |
+${[
+  ...newIncidents.map((i) => `| 🚨 Search Status: ${i.external_desc} | Ranking-Volatilität einordnen | Panik-Rewrites zerstören Attribution | **MONITOR (Anti-Churn)** |`),
+  ...newBlogs.map((b) => `| 📘 Google Blog: [${b.title}](${b.link}) | Prüfen: Bringt B2B-Leads / AI-Klicks? | Prüfen: Verletzt §2 Leichtgewicht oder §11 7-Tage-Gate? | **PRÜFEN (ADOPT / SKIP)** |`),
+  ...newDocs.map((d) => `| 📄 Google Docs: [${d.title}](${d.link}) | Technische Search-Central Regel prüfen | Soft-404 / Schema / Meta Regression vermeiden | **PRÜFEN (ADOPT / SKIP)** |`),
+  ...newBingPosts.map((b) => `| 🟦 ${b.source}: [${b.title}](${b.link}) | Copilot / Bing Citations / IndexNow Hebel prüfen | Keine Paid/Sponsored-Falle mit Organic verwechseln | **PRÜFEN (ADOPT / SKIP)** |`),
+  ...newIndustryPosts.map((p) => `| 📰 ${p.source}: [${p.title}](${p.link}) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |`),
+].join("\n")}`
+}
+
 ---
 
 ## 1. Google Search Status & Aktive Updates

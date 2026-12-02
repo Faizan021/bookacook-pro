@@ -9,6 +9,10 @@
 
 - ✅ Keine neuen Google-, Bing- oder Industry-Meldungen seit dem letzten Lauf.
 
+## 0b. Update-Entscheidungsmatrix (Benefit · Demerit · System-Alignment)
+
+- ✅ Keine neuen Meldungen zu bewerten — bestehende Architektur & **7-Tage Anti-Churn Gate** laufen stabil.
+
 ---
 
 ## 1. Google Search Status & Aktive Updates
@@ -110,7 +114,7 @@ Letzte abgeschlossene Updates:
 | `/order redirect check` | **HTTP 308** | ✅ OK | Ziel: `/restaurants` |
 | `Snippet Controls (AI Overviews)` | **Unrestricted** | ✅ OK | Kein `nosnippet` / enges `max-snippet` |
 | `Echte Änderungsdaten (No Fake Dates)` | **Statisch/Echt** | ✅ OK | Root Schema & `sitemap.xml` ohne `new Date()`-Churn |
-| `IndexNow Sitemap Sync (Bing/Copilot)` | **In Sync** | ✅ OK | 83 Sitemap-URLs aktuell (0 Spam) |
+| `IndexNow Sitemap Sync (Bing/Copilot)` | **HTTP 200** | ✅ OK | 21 neu/geändert von 104 URLs gepusht |
 
 ---
 
