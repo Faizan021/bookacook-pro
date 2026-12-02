@@ -34,6 +34,7 @@ import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as AuthenticatedCatererRouteImport } from './routes/_authenticated/caterer'
 import { Route as AuthenticatedCustomerRouteImport } from './routes/_authenticated/customer'
 import { Route as AuthenticatedRestaurantRouteImport } from './routes/_authenticated/restaurant'
+import { Route as ApiAskRouteImport } from './routes/api.ask'
 import { Route as ApiGeoRouteImport } from './routes/api.geo'
 import { Route as AuthIndexRouteImport } from './routes/auth.index'
 import { Route as AuthUpdatePasswordRouteImport } from './routes/auth.update-password'
@@ -230,6 +231,11 @@ const AuthenticatedRestaurantRoute = AuthenticatedRestaurantRouteImport.update({
   id: '/restaurant',
   path: '/restaurant',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiAskRoute = ApiAskRouteImport.update({
+  id: '/api/ask',
+  path: '/api/ask',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiGeoRoute = ApiGeoRouteImport.update({
   id: '/api/geo',
@@ -655,6 +661,7 @@ export interface FileRoutesByFullPath {
   '/caterer': typeof AuthenticatedCatererRouteWithChildren
   '/customer': typeof AuthenticatedCustomerRoute
   '/restaurant': typeof AuthenticatedRestaurantRouteWithChildren
+  '/api/ask': typeof ApiAskRoute
   '/api/geo': typeof ApiGeoRoute
   '/auth/update-password': typeof AuthUpdatePasswordRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -751,6 +758,7 @@ export interface FileRoutesByTo {
   '/caterer': typeof AuthenticatedCatererRouteWithChildren
   '/customer': typeof AuthenticatedCustomerRoute
   '/restaurant': typeof AuthenticatedRestaurantRouteWithChildren
+  '/api/ask': typeof ApiAskRoute
   '/api/geo': typeof ApiGeoRoute
   '/auth/update-password': typeof AuthUpdatePasswordRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -850,6 +858,7 @@ export interface FileRoutesById {
   '/_authenticated/caterer': typeof AuthenticatedCatererRouteWithChildren
   '/_authenticated/customer': typeof AuthenticatedCustomerRoute
   '/_authenticated/restaurant': typeof AuthenticatedRestaurantRouteWithChildren
+  '/api/ask': typeof ApiAskRoute
   '/api/geo': typeof ApiGeoRoute
   '/auth/update-password': typeof AuthUpdatePasswordRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -950,6 +959,7 @@ export interface FileRouteTypes {
     | '/caterer'
     | '/customer'
     | '/restaurant'
+    | '/api/ask'
     | '/api/geo'
     | '/auth/update-password'
     | '/blog/$slug'
@@ -1046,6 +1056,7 @@ export interface FileRouteTypes {
     | '/caterer'
     | '/customer'
     | '/restaurant'
+    | '/api/ask'
     | '/api/geo'
     | '/auth/update-password'
     | '/blog/$slug'
@@ -1144,6 +1155,7 @@ export interface FileRouteTypes {
     | '/_authenticated/caterer'
     | '/_authenticated/customer'
     | '/_authenticated/restaurant'
+    | '/api/ask'
     | '/api/geo'
     | '/auth/update-password'
     | '/blog/$slug'
@@ -1241,6 +1253,7 @@ export interface RootRouteChildren {
   SpeiselyRoute: typeof SpeiselyRoute
   UeberUnsRoute: typeof UeberUnsRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
+  ApiAskRoute: typeof ApiAskRoute
   ApiGeoRoute: typeof ApiGeoRoute
   AuthUpdatePasswordRoute: typeof AuthUpdatePasswordRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -1465,6 +1478,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/restaurant'
       preLoaderRoute: typeof AuthenticatedRestaurantRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/ask': {
+      id: '/api/ask'
+      path: '/api/ask'
+      fullPath: '/api/ask'
+      preLoaderRoute: typeof ApiAskRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/geo': {
       id: '/api/geo'
@@ -2161,6 +2181,7 @@ const rootRouteChildren: RootRouteChildren = {
   SpeiselyRoute: SpeiselyRoute,
   UeberUnsRoute: UeberUnsRoute,
   VerifyEmailRoute: VerifyEmailRoute,
+  ApiAskRoute: ApiAskRoute,
   ApiGeoRoute: ApiGeoRoute,
   AuthUpdatePasswordRoute: AuthUpdatePasswordRoute,
   BlogSlugRoute: BlogSlugRoute,

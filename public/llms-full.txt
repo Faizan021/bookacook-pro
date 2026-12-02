@@ -19,6 +19,7 @@ Deutsch: Speisely ist ein deutschlandweiter Marktplatz für Restaurants, Caterin
 - Flagship Case Study Schnitzel Schmiede: https://speisely.de/case-study/schnitzelschmiede
 - Terms of Service & Legal Framework: https://speisely.de/nutzungsbedingungen
 - Enterprise GEO API: https://speisely.de/api/geo
+- NLWeb Schema Discovery API (/ask): https://speisely.de/api/ask
 - GeoJSON Registry: https://speisely.de/geo.json
 - Blog: https://speisely.de/blog
 - Magazine Media Kit & Advertising: https://speisely.de/magazin/mediadaten

@@ -48,6 +48,7 @@ Caterers and Event Planners receive qualified briefs and pay a fair service fee 
 - [Case Study Schnitzel Schmiede](${BASE}/case-study/schnitzelschmiede): 0% Provision, 1-Klick WhatsApp-Bestellung & Partyservice MG
 - [Nutzungsbedingungen](${BASE}/nutzungsbedingungen): Rechtliche Rahmenbedingungen & Plattform-Konditionen
 - [Enterprise GEO API](${BASE}/api/geo): Strukturierte Geo-Daten und Städte-Mapping
+- [NLWeb Schema Discovery API](${BASE}/api/ask): Natürliche Sprachsuche & strukturierte Schema.org JSON-LD Katalogabfrage für Caterer, Restaurants & Event-Planer
 - [GeoJSON Registry](${BASE}/geo.json): Geografische Koordinaten & Service-Areas
 - [Blog Hub](${BASE}/blog): Ratgeber, Trends und Branchen-Einblicke
 - [Magazin Mediadaten](${BASE}/magazin/mediadaten): Mediadaten, Werbepakete & B2B-Spotlights für Gastronomie, POS-Systeme und HoReCa-Brands

@@ -70,6 +70,7 @@ export const Route = createFileRoute("/api/geo")({
             llms: "https://speisely.de/llms.txt",
             llmsFull: "https://speisely.de/llms-full.txt",
             geoIndex: "https://speisely.de/geo.json",
+            nlwebAsk: "https://speisely.de/api/ask",
           },
         };
 
