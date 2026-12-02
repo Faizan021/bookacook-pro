@@ -126,9 +126,11 @@ function parseMsJsonDate(raw) {
   return Number.isNaN(d.getTime()) ? "" : d.toISOString().split("T")[0];
 }
 
-async function fetchBingWebmasterSummary(apiKey, siteUrl = "https://speisely.de/") {
-  const callBing = async (method) => {
-    const endpoint = `https://ssl.bing.com/webmaster/api.svc/json/${method}?siteUrl=${encodeURIComponent(siteUrl)}&apikey=${encodeURIComponent(apiKey)}`;
+async function fetchBingWebmasterSummary(apiKey, fallbackSiteUrl = "https://speisely.de/") {
+  const callBing = async (method, targetSiteUrl = null) => {
+    const queryParts = [`apikey=${encodeURIComponent(apiKey)}`];
+    if (targetSiteUrl) queryParts.unshift(`siteUrl=${encodeURIComponent(targetSiteUrl)}`);
+    const endpoint = `https://ssl.bing.com/webmaster/api.svc/json/${method}?${queryParts.join("&")}`;
     const res = await fetch(endpoint, { signal: AbortSignal.timeout(12000) });
     if (!res.ok) {
       throw new Error(`Bing ${method} HTTP ${res.status}`);
@@ -137,10 +139,17 @@ async function fetchBingWebmasterSummary(apiKey, siteUrl = "https://speisely.de/
     return Array.isArray(json?.d) ? json.d : [];
   };
 
+  let resolvedSiteUrl = fallbackSiteUrl;
+  try {
+    const sites = await callBing("GetUserSites");
+    const matched = sites.find((s) => String(s?.Url || "").toLowerCase().includes("speisely.de"));
+    if (matched?.Url) resolvedSiteUrl = matched.Url;
+  } catch {}
+
   const [trafficRows, queryRows, crawlRows] = await Promise.all([
-    callBing("GetRankAndTrafficStats"),
-    callBing("GetQueryStats"),
-    callBing("GetCrawlStats"),
+    callBing("GetRankAndTrafficStats", resolvedSiteUrl),
+    callBing("GetQueryStats", resolvedSiteUrl),
+    callBing("GetCrawlStats", resolvedSiteUrl),
   ]);
 
   const cutoffMs = Date.now() - 28 * 86400000;
@@ -165,9 +174,12 @@ async function fetchBingWebmasterSummary(apiKey, siteUrl = "https://speisely.de/
     .sort((a, b) => b.impressions - a.impressions || b.clicks - a.clicks)
     .slice(0, 5);
 
-  const latestCrawl = crawlRows.length > 0 ? crawlRows[crawlRows.length - 1] : null;
+  const sortedCrawl = [...crawlRows].sort((a, b) =>
+    parseMsJsonDate(b.Date).localeCompare(parseMsJsonDate(a.Date)),
+  );
+  const latestCrawl = sortedCrawl.length > 0 ? sortedCrawl[0] : null;
   return {
-    siteUrl,
+    siteUrl: resolvedSiteUrl,
     clicks28d,
     impr28d,
     topQueries,

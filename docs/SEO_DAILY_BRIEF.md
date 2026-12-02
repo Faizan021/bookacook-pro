@@ -84,7 +84,9 @@ Letzte abgeschlossene Updates:
 
 ## 4b. Live Bing Webmaster Telemetry
 
-- **Status:** Noch nicht gekoppelt — in Bing Webmaster Tools (*Settings → API Access*) Key erzeugen und als `BING_WEBMASTER_API_KEY=...` in `.env.local` speichern (REST JSON API aktiv; `BingSiteAuth.xml` & IndexNow laufen bereits).
+- **28d Traffic:** **2 Klicks** | **121 Impressionen**
+- **Index & Crawl (2026-12-01):** 57 Seiten im Index · 146 gecrawlt · 12 Crawl-Fehler
+- **Top Queries:** `baba pirzola` (0K / 39I), `speisely` (2K / 20I), `haus spaas mönchengladbach` (0K / 13I), `lumara cafe berlin` (0K / 6I), `catering preise` (0K / 5I)
 
 ## 4c. Google URL Inspection (Core Money Pages)
 
@@ -114,7 +116,7 @@ Letzte abgeschlossene Updates:
 | `/order redirect check` | **HTTP 308** | ✅ OK | Ziel: `/restaurants` |
 | `Snippet Controls (AI Overviews)` | **Unrestricted** | ✅ OK | Kein `nosnippet` / enges `max-snippet` |
 | `Echte Änderungsdaten (No Fake Dates)` | **Statisch/Echt** | ✅ OK | Root Schema & `sitemap.xml` ohne `new Date()`-Churn |
-| `IndexNow Sitemap Sync (Bing/Copilot)` | **HTTP 200** | ✅ OK | 21 neu/geändert von 104 URLs gepusht |
+| `IndexNow Sitemap Sync (Bing/Copilot)` | **In Sync** | ✅ OK | 104 Sitemap-URLs aktuell (0 Spam) |
 
 ---
 
