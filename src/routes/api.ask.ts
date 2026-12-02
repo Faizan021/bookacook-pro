@@ -159,10 +159,44 @@ function parseQuerySignals(raw: AskParams): AskParams {
   };
 }
 
+const REGION_ALIASES: Record<string, string[]> = {
+  nrw: [
+    "koeln",
+    "duesseldorf",
+    "moenchengladbach",
+    "dortmund",
+    "essen",
+    "solingen",
+    "bonn",
+    "wuppertal",
+  ],
+  "nordrhein-westfalen": [
+    "koeln",
+    "duesseldorf",
+    "moenchengladbach",
+    "dortmund",
+    "essen",
+    "solingen",
+    "bonn",
+  ],
+  bayern: ["muenchen", "nuernberg", "augsburg"],
+  deutschlandweit: KNOWN_CITIES.map((c) => normalizeFolded(c)),
+};
+
+function matchesCityArea(foldedText: string, targetCity: string): boolean {
+  if (foldedText.includes(targetCity)) return true;
+  for (const [regionKey, coveredCities] of Object.entries(REGION_ALIASES)) {
+    if (foldedText.includes(regionKey) && coveredCities.includes(targetCity)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function scoreTextMatch(haystack: string, tokens: string[], city?: string, diet?: string): number {
   const folded = normalizeFolded(haystack);
   let score = 0.25;
-  if (city && folded.includes(city)) score += 0.35;
+  if (city && matchesCityArea(folded, city)) score += 0.35;
   if (diet && folded.includes(diet)) score += 0.25;
   if (tokens.length > 0) {
     let matched = 0;
@@ -195,10 +229,11 @@ function buildCatererItem(c: Caterer, tokens: string[], params: AskParams): NlWe
     ...c.tags,
     ...c.dietary,
   ].join(" ");
-  if (params.city && !normalizeFolded(combinedText).includes(params.city)) {
+  const foldedCombined = normalizeFolded(combinedText);
+  if (params.city && !matchesCityArea(foldedCombined, params.city)) {
     return null;
   }
-  if (params.diet && !normalizeFolded(combinedText).includes(params.diet)) {
+  if (params.diet && !foldedCombined.includes(params.diet)) {
     return null;
   }
 
@@ -263,8 +298,9 @@ function buildRestaurantItem(
   if (!slug || isGonePath(routePath)) return null;
 
   const combinedText = [r.name, r.area, r.address, r.about.de, r.about.en, ...r.tags].join(" ");
-  if (params.city && !normalizeFolded(combinedText).includes(params.city)) return null;
-  if (params.diet && !normalizeFolded(combinedText).includes(params.diet)) return null;
+  const foldedCombined = normalizeFolded(combinedText);
+  if (params.city && !matchesCityArea(foldedCombined, params.city)) return null;
+  if (params.diet && !foldedCombined.includes(params.diet)) return null;
 
   const canonicalUrl = `${BASE_URL}${routePath}`;
   const imgUrl = toAbsoluteUrl(r.img);
@@ -307,7 +343,7 @@ function buildPlannerItem(p: Planner, tokens: string[], params: AskParams): NlWe
     p.tagline.en,
     p.cat,
   ].join(" ");
-  if (params.city && !normalizeFolded(combinedText).includes(params.city)) return null;
+  if (params.city && !matchesCityArea(normalizeFolded(combinedText), params.city)) return null;
 
   const canonicalUrl = `${BASE_URL}${routePath}`;
   const imgUrl = toAbsoluteUrl(p.img);

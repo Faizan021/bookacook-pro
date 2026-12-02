@@ -40,19 +40,26 @@ if (fs.existsSync(robotsPath)) {
   const robots = fs.readFileSync(robotsPath, 'utf8');
   check('robots.txt allows GPTBot', robots.includes('User-agent: GPTBot') && robots.includes('Allow: /'), 'GPTBot missing or disallowed');
   check('robots.txt allows OAI-SearchBot', robots.includes('User-agent: OAI-SearchBot'), 'OAI-SearchBot missing');
-  check('robots.txt allows PerplexityBot', robots.includes('User-agent: PerplexityBot'), 'PerplexityBot missing');
-  check('robots.txt allows ClaudeBot', robots.includes('User-agent: ClaudeBot'), 'ClaudeBot missing');
+  check('robots.txt allows Bingbot', robots.includes('User-agent: Bingbot'), 'Bingbot missing');
+  check('robots.txt allows PerplexityBot & Perplexity-User', robots.includes('User-agent: PerplexityBot') && robots.includes('User-agent: Perplexity-User'), 'Perplexity crawlers incomplete');
+  check('robots.txt allows ClaudeBot, Claude-SearchBot & Claude-User', robots.includes('User-agent: ClaudeBot') && robots.includes('User-agent: Claude-SearchBot') && robots.includes('User-agent: Claude-User'), 'Claude crawlers incomplete');
   check('robots.txt allows Google-Extended', robots.includes('User-agent: Google-Extended'), 'Google-Extended missing');
   check('robots.txt links to llms.txt and llms-full.txt', robots.includes('llms.txt') && robots.includes('llms-full.txt'), 'llms resource links missing');
 } else {
   check('robots.txt exists', false, 'public/robots.txt not found');
 }
 
+// 1b. Bing Verification, IndexNow Key & NLWeb API Endpoint
+check('public/BingSiteAuth.xml exists', fs.existsSync(path.join(process.cwd(), 'public', 'BingSiteAuth.xml')), 'BingSiteAuth.xml missing');
+check('public IndexNow key file exists', fs.existsSync(path.join(process.cwd(), 'public', 'urq9kn2hg31y6jx3ahugbd466h393rv1.txt')), 'IndexNow key file missing');
+check('NLWeb /api/ask route exists', fs.existsSync(path.join(process.cwd(), 'src', 'routes', 'api.ask.ts')), 'src/routes/api.ask.ts missing');
+
 // 2. LLMs.txt & LLMs-Full.txt Verification
 const llmsPath = path.join(process.cwd(), 'public', 'llms.txt');
 const llmsFullPath = path.join(process.cwd(), 'public', 'llms-full.txt');
 
 check('public/llms.txt exists & has content', fs.existsSync(llmsPath) && fs.statSync(llmsPath).size > 1000, 'llms.txt missing or empty');
+check('public/llms.txt references /api/ask NLWeb endpoint', fs.existsSync(llmsPath) && fs.readFileSync(llmsPath, 'utf8').includes('/api/ask'), 'Missing /api/ask in public/llms.txt');
 check('public/llms.txt includes Editorial Guides', fs.existsSync(llmsPath) && fs.readFileSync(llmsPath, 'utf8').includes('## Editorial Guides & Blog Articles'), 'Missing blog section in llms.txt');
 check('public/llms-full.txt exists & has content', fs.existsSync(llmsFullPath) && fs.statSync(llmsFullPath).size > 5000, 'llms-full.txt missing or empty');
 
