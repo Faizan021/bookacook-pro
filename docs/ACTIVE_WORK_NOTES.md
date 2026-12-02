@@ -2,6 +2,19 @@
 
 _This document serves as the active working memory for ongoing tasks, context updates, and immediate implementation states. Permanent decisions are moved to core documentation once finalized._
 
+## Scheduled Discussion & Post-Gate Milestone — 2026-12-08 (After Core Update & 7-Day Anti-Churn Gate)
+
+- **Review Date:** `2026-12-08` (Tuesday morning briefing; also scheduled as a one-shot task reminder at `10:00`).
+- **Background from `2026-12-02` Founder Session:**
+  1. **Google AI Mode Positioning Feedback:** Searching Speisely in Google AI Mode returned positive sentiment, **but flagged that `speisely.de` is slightly confusing** because it markets daily restaurant ordering, caterers, and event management all at once on the homepage (`Speisely — Catering, Restaurants & Eventplanung`).
+  2. **Telemetry & Economics Context:** GSC & Bing demand is heavily weighted toward high-intent Catering queries (`berlin catering`, `caterer münchen`, `businesscatering`, `catering preise`, `/catering/halal`, `/blog/catering-meetings-seminare-berlin`), and B2B/Event Catering (€500–€3,500+ baskets) avoids capital-intensive daily food delivery competition.
+  3. **Strategic Plan to Decide on `2026-12-08` (Reposition, Do NOT Delete):**
+     - **Keep intact:** Do NOT delete `/restaurants`, `/planner`, or `/magazin` (preserves active rankings like `beste restaurants friedenau` Pos. 3, partner 0%-commission storefronts, and 11 live SSR backlinks across `partyservicekuepper.de`, `haus-spaas.de`, `schnitzelschmiede-mg.de`, `techglanz.de`, `ateliertextiles.com`).
+     - **Option to execute on `2026-12-08`:** Refocus Homepage `/` Hero, `<title>`, meta `description`, `Organization` Schema description, and `llms.txt` opening copy around **1 unmistakable primary identity (Germany’s B2B & Event Catering Platform)** while keeping Restaurants & Event Planners cleanly framed as supporting partner channels.
+  4. **Ready-to-Activate Tier 2 Schema Upgrade:** Wire pre-built [`src/lib/seo/catering-schema.ts`](../src/lib/seo/catering-schema.ts) (`OfferCatalog` + Halal `FAQPage` / EUR `UnitPriceSpecification`) into `src/routes/catering.$slug.tsx` and `src/routes/catering.halal.tsx` once `SEO_DAILY_BRIEF.md` confirms Core Update stability and post-Nov-30 recrawl telemetry.
+
+---
+
 ## Post-Traction Product Backlog (Gated by Real Traction — Do NOT Pre-Build, Added 2026-12-01)
 
 *Unlock rule: Do NOT build these until Berlin Wave 1 + active partner pipeline validates real inquiry volume (3–5+ active paying caterers & consistent monthly B2B leads).*
