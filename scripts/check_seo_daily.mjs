@@ -78,14 +78,27 @@ async function queryGsc(token, site, payload) {
   return res.json();
 }
 
+function decodeBasicEntities(str) {
+  return str
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, " ");
+}
+
 function parseRssItems(xml, limit = 5) {
   const tag = xml.includes("<entry>") ? "entry" : "item";
   const regex = new RegExp(`<${tag}>([\\s\\S]*?)<\\/${tag}>`, "gi");
   return [...xml.matchAll(regex)].slice(0, limit).map((m) => {
     const block = m[1];
-    const title = ((block.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "")
-      .replace(/<!\[CDATA\[|\]\]>/g, "")
-      .replace(/<[^>]+>/g, "")
+    const title = decodeBasicEntities(
+      ((block.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "")
+        .replace(/<!\[CDATA\[|\]\]>/g, "")
+        .replace(/<[^>]+>/g, ""),
+    )
+      .replace(/\s+/g, " ")
       .trim();
     const linkMatch =
       block.match(/<link[^>]+href="([^"]+)"/i) || block.match(/<link>([\s\S]*?)<\/link>/i);
@@ -94,8 +107,17 @@ function parseRssItems(xml, limit = 5) {
       (block.match(/<(?:pubDate|updated|published)[^>]*>([\s\S]*?)<\/(?:pubDate|updated|published)>/i) ||
         [])[1] || ""
     ).trim();
-    const dateShort = pubDate ? new Date(pubDate).toISOString().split("T")[0] : "";
-    return { title, link, date: dateShort || pubDate };
+    const parsedDate = pubDate ? new Date(pubDate) : null;
+    const dateShort = parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate.toISOString().split("T")[0] : "";
+    const descRaw = (
+      (block.match(/<(?:description|summary)[^>]*>([\s\S]*?)<\/(?:description|summary)>/i) || [])[1] || ""
+    ).replace(/<!\[CDATA\[|\]\]>/g, "");
+    const summaryClean = decodeBasicEntities(descRaw)
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const summary = summaryClean.length > 350 ? `${summaryClean.slice(0, 347)}...` : summaryClean;
+    return { title, link, date: dateShort || pubDate, summary };
   });
 }
 
@@ -137,17 +159,36 @@ async function main() {
   console.log(`║   SPEISELY — Daily Search Central & GSC Action Brief (${today}) ║`);
   console.log(`╚══════════════════════════════════════════════════════════════╝\n`);
 
-  // 1. Live Google Feeds
-  const [incidentsRes, docUpdatesRes, blogFeedRes] = await Promise.allSettled([
-    safeFetchText("https://status.search.google.com/incidents.json").then((t) => JSON.parse(t)),
-    safeFetchText("https://developers.google.com/search/updates/search_docs_updates.rss"),
-    safeFetchText("https://developers.google.com/search/blog/feed.xml"),
-  ]);
+  // 1. Live Google, Bing & Industry Feeds
+  const [incidentsRes, docUpdatesRes, blogFeedRes, bingWebmasterRes, bingSearchRes, seRoundtableRes] =
+    await Promise.allSettled([
+      safeFetchText("https://status.search.google.com/incidents.json").then((t) => JSON.parse(t)),
+      safeFetchText("https://developers.google.com/search/updates/search_docs_updates.rss"),
+      safeFetchText("https://developers.google.com/search/blog/feed.xml"),
+      safeFetchText("https://blogs.bing.com/webmaster/feed/"),
+      safeFetchText("https://blogs.bing.com/search/feed/"),
+      safeFetchText("http://feeds.seroundtable.com/SearchEngineRoundtable1"),
+    ]);
 
   const incidents = incidentsRes.status === "fulfilled" ? incidentsRes.value.slice(0, 4) : [];
   const activeUpdates = incidents.filter((i) => !i.end);
   const docUpdates = docUpdatesRes.status === "fulfilled" ? parseRssItems(docUpdatesRes.value, 5) : [];
   const blogPosts = blogFeedRes.status === "fulfilled" ? parseRssItems(blogFeedRes.value, 5) : [];
+  const bingWebmasterPosts =
+    bingWebmasterRes.status === "fulfilled"
+      ? parseRssItems(bingWebmasterRes.value, 3).map((p) => ({ ...p, source: "Bing Webmaster Blog" }))
+      : [];
+  const bingSearchPosts =
+    bingSearchRes.status === "fulfilled"
+      ? parseRssItems(bingSearchRes.value, 3).map((p) => ({ ...p, source: "Bing Search Blog" }))
+      : [];
+  const bingPosts = [...bingWebmasterPosts, ...bingSearchPosts].sort((a, b) =>
+    (b.date || "").localeCompare(a.date || ""),
+  );
+  const industryPosts =
+    seRoundtableRes.status === "fulfilled"
+      ? parseRssItems(seRoundtableRes.value, 5).map((p) => ({ ...p, source: "Search Engine Roundtable" }))
+      : [];
 
   // Fetch clean excerpts of the 2 newest Google Search Central Blog posts so we read them daily
   await Promise.all(
@@ -160,7 +201,7 @@ async function main() {
   const docsDir = path.join(process.cwd(), "docs");
   if (!fs.existsSync(docsDir)) fs.mkdirSync(docsDir, { recursive: true });
   const statePath = path.join(docsDir, "SEO_DAILY_STATE.json");
-  let prevState = { seenBlogs: [], seenDocs: [], seenIncidents: [] };
+  let prevState = { seenBlogs: [], seenDocs: [], seenIncidents: [], seenBingPosts: [], seenIndustryPosts: [] };
   if (fs.existsSync(statePath)) {
     try {
       prevState = JSON.parse(fs.readFileSync(statePath, "utf8"));
@@ -169,6 +210,8 @@ async function main() {
   const newBlogs = blogPosts.filter((b) => b.link && !prevState.seenBlogs?.includes(b.link));
   const newDocs = docUpdates.filter((d) => !prevState.seenDocs?.includes(`${d.date}|${d.title}`));
   const newIncidents = incidents.filter((i) => i.id && !prevState.seenIncidents?.includes(i.id));
+  const newBingPosts = bingPosts.filter((b) => b.link && !prevState.seenBingPosts?.includes(b.link));
+  const newIndustryPosts = industryPosts.filter((i) => i.link && !prevState.seenIndustryPosts?.includes(i.link));
 
   fs.writeFileSync(
     statePath,
@@ -178,6 +221,8 @@ async function main() {
         seenBlogs: Array.from(new Set([...(prevState.seenBlogs || []), ...blogPosts.map((b) => b.link).filter(Boolean)])).slice(-50),
         seenDocs: Array.from(new Set([...(prevState.seenDocs || []), ...docUpdates.map((d) => `${d.date}|${d.title}`)])).slice(-50),
         seenIncidents: Array.from(new Set([...(prevState.seenIncidents || []), ...incidents.map((i) => i.id).filter(Boolean)])).slice(-30),
+        seenBingPosts: Array.from(new Set([...(prevState.seenBingPosts || []), ...bingPosts.map((b) => b.link).filter(Boolean)])).slice(-50),
+        seenIndustryPosts: Array.from(new Set([...(prevState.seenIndustryPosts || []), ...industryPosts.map((i) => i.link).filter(Boolean)])).slice(-50),
       },
       null,
       2,
@@ -265,6 +310,8 @@ async function main() {
   const spotChecks = [
     { url: "https://speisely.de/robots.txt", label: "robots.txt", expected: 200 },
     { url: "https://speisely.de/sitemap.xml", label: "sitemap.xml", expected: 200 },
+    { url: "https://speisely.de/BingSiteAuth.xml", label: "BingSiteAuth.xml", expected: 200 },
+    { url: "https://speisely.de/urq9kn2hg31y6jx3ahugbd466h393rv1.txt", label: "IndexNow Key File", expected: 200 },
     { url: "https://speisely.de/catering/non-existent-health-check", label: "catering slug 404 check", expected: 404 },
     { url: "https://speisely.de/catering/ort/non-existent-city-xyz", label: "catering city 404 check", expected: 404 },
     { url: "https://speisely.de/planner/non-existent-health-check", label: "planner slug 404 check", expected: 404 },
@@ -339,12 +386,14 @@ async function main() {
 ## 0. Neu seit letztem Check
 
 ${
-  newBlogs.length + newDocs.length + newIncidents.length === 0
-    ? "- ✅ Keine neuen Google Search Blog-, Doku- oder Algorithmus-Meldungen seit dem letzten Lauf."
+  newBlogs.length + newDocs.length + newIncidents.length + newBingPosts.length + newIndustryPosts.length === 0
+    ? "- ✅ Keine neuen Google-, Bing- oder Industry-Meldungen seit dem letzten Lauf."
     : [
         ...newIncidents.map((i) => `- 🚨 **Neuer Search Status:** ${i.external_desc} (\`${i.begin?.split("T")[0]}\`)`),
         ...newBlogs.map((b) => `- 🆕 **Neuer Google Blog-Post:** [${b.title}](${b.link}) (\`${b.date}\`)`),
-        ...newDocs.map((d) => `- 🆕 **Neues Doku-Update:** [${d.title}](${d.link}) (\`${d.date}\`)`),
+        ...newDocs.map((d) => `- 🆕 **Neues Google Doku-Update:** [${d.title}](${d.link}) (\`${d.date}\`)`),
+        ...newBingPosts.map((b) => `- 🆕 **${b.source}:** [${b.title}](${b.link}) (\`${b.date}\`)`),
+        ...newIndustryPosts.map((p) => `- 🆕 **${p.source}:** [${p.title}](${p.link}) (\`${p.date}\`)`),
       ].join("\n")
 }
 
@@ -381,6 +430,29 @@ ${docUpdates.map((d) => `- \`${d.date}\` — [${d.title}](${d.link})`).join("\n"
 ${blogPosts
   .map((b) => `- \`${b.date}\` — [${b.title}](${b.link})${b.excerpt ? `\n  > ${b.excerpt}` : ""}`)
   .join("\n")}
+
+## 3b. Bing Webmaster & Bing Search Updates (Copilot / IndexNow)
+
+${
+  bingPosts.length > 0
+    ? bingPosts
+        .map(
+          (b) =>
+            `- \`${b.date}\` (**${b.source}**) — [${b.title}](${b.link})${b.summary ? `\n  > ${b.summary}` : ""}`,
+        )
+        .join("\n")
+    : "- ⚠️ Keine Bing RSS-Einträge geladen."
+}
+
+## 3c. AI Search & Industry News (Search Engine Roundtable)
+
+${
+  industryPosts.length > 0
+    ? industryPosts
+        .map((p) => `- \`${p.date}\` — [${p.title}](${p.link})${p.summary ? `\n  > ${p.summary}` : ""}`)
+        .join("\n")
+    : "- ⚠️ Keine Search Engine Roundtable RSS-Einträge geladen."
+}
 
 ---
 
@@ -433,7 +505,7 @@ ${liveChecks
 2. **Echte Updates statt Datum-Kosmetik:** \`dateModified\` / \`lastmod\` nur nach substanziellen inhaltlichen Erweiterungen anpassen.
 3. **Breiteres Prompt-Tracking (AI Personalization):** Bei AI Overviews & ChatGPT mehrere B2B-Prompt-Varianten im Multi-Sample (3x–5x) testen statt einzelner Abfragen.
 4. **Neuen Original-Content liefern:** Nächsten verifizierten *Speisely Visits* Restaurant-/Caterer-Bericht mit echten Preisen & Video-Reel vorbereiten (das stärkste Signal für Google Generative AI).
-5. **Manuelle UI-Kontrollen (alle 2–3 Tage):** In Search Console *Generative AI features (Beta)* und \`@speisely\` Instagram Platform Property prüfen.
+5. **Manuelle UI-Kontrollen (alle 2–3 Tage):** In Google Search Console *Generative AI features (Beta)* & \`@speisely\` Instagram Platform Property prüfen; in Bing Webmaster Tools *AI Performance / Topics Portfolio* prüfen und bei Bing AI Overviews **Sponsored vs. Organic** (Favicon + *Sponsored*-Label ohne Box) strikt trennen.
 `;
 
   fs.writeFileSync(path.join(docsDir, "SEO_DAILY_BRIEF.md"), md, "utf8");

@@ -170,19 +170,24 @@ To ensure Speisely achieves compounding organic and AI search dominance without 
 
 ---
 
-## 12. Mandatory Google Search Central Preflight Gate (`developers.google.com/search/docs`)
+## 12. Mandatory Google Search Central & Multi-Engine AI Search Preflight Gate
 
-Before modifying **any** public route, metadata, sitemap, redirect, HTTP status code, structured data, image/video presentation, multilingual URL, ecommerce pricing, or AI-search behavior:
+Before modifying **any** public route, metadata, sitemap, redirect, HTTP status code, structured data, image/video presentation, multilingual URL, ecommerce pricing, crawler rule, or AI-search behavior:
 
 1. **Preflight Documentation Check:**
-   - You MUST consult the relevant section(s) of [`docs/GOOGLE_SEARCH_CENTRAL_PREFLIGHT.md`](docs/GOOGLE_SEARCH_CENTRAL_PREFLIGHT.md) and verify alignment against official Google Search Central docs (`https://developers.google.com/search/docs`) covering:
-     - **Fundamentals & AI:** Introduction, Search Essentials (incl. Spam & Site Reputation Policies), SEO Starter Guide, Optimizing for Generative AI Search (`ai-optimization-guide`), Gen AI Attribution & Factuality, Gen AI Controls (`gen-ai-controls`), Helpful Content & Using Gen AI Content, How Google Search Works, Do You Need an SEO?
-     - **Crawling & Indexing:** Sitemaps (incl. Image Sitemaps), `robots.txt`, Meta tags, Crawler management, Removals (`404`/`410`), Canonicalization, Redirects (`301`), Outbound Link Qualification (`rel="sponsored"`), JavaScript SEO.
-     - **Search Appearance:** Visual Elements gallery, Site names, Publication dates, Title links, Snippets, Images, Videos (`VideoObject`), Structured data gallery (`LocalBusiness`, `FoodService`), Favicons (`48px` multiples), Core Web Vitals & Reviews system.
-     - **Specialty & Monitoring:** Ecommerce, International/Multilingual (`hreflang`), Identify Google Search traffic, Debug traffic drops, Search Console + Analytics, Analyze social and video platform content (`@speisely`).
-2. **Mandatory Daily Search Central & Growth Check (`npm run check:seo:daily`):**
-   - Every day, check Google's live official feeds (`status.search.google.com/incidents.json`, `developers.google.com/search/updates/search_docs_updates.rss`, `developers.google.com/search/blog/feed.xml`) **and read the newest Google Search Central Blog articles in full** alongside live Search Console metrics (`npm run report:gsc`, `webMultimodal`, AI Features Beta, `@speisely` Instagram, Property Groups).
-   - Evaluate whether an active Google Core/Spam Update or new Search Central feature requires immediate technical/content action—while strictly respecting the **7-Day Anti-Churn Gate** on recently modified URLs.
+   - You MUST consult the relevant section(s) of [`docs/GOOGLE_SEARCH_CENTRAL_PREFLIGHT.md`](docs/GOOGLE_SEARCH_CENTRAL_PREFLIGHT.md) and [`docs/MULTI_ENGINE_AI_SEARCH_PREFLIGHT.md`](docs/MULTI_ENGINE_AI_SEARCH_PREFLIGHT.md) and verify alignment against:
+     - **Google Search Central (`https://developers.google.com/search/docs`):**
+       - *Fundamentals & AI:* Introduction, Search Essentials (incl. Spam & Site Reputation Policies), SEO Starter Guide, Optimizing for Generative AI Search (`ai-optimization-guide`), Gen AI Attribution & Factuality, Gen AI Controls (`gen-ai-controls`), Helpful Content & Using Gen AI Content, How Google Search Works, Do You Need an SEO?
+       - *Crawling & Indexing:* Sitemaps (incl. Image Sitemaps), `robots.txt`, Meta tags, Crawler management, Removals (`404`/`410`), Canonicalization, Redirects (`301`), Outbound Link Qualification (`rel="sponsored"`), JavaScript SEO.
+       - *Search Appearance:* Visual Elements gallery, Site names, Publication dates, Title links, Snippets, Images, Videos (`VideoObject`), Structured data gallery (`LocalBusiness`, `FoodService`), Favicons (`48px` multiples), Core Web Vitals & Reviews system.
+       - *Specialty & Monitoring:* Ecommerce, International/Multilingual (`hreflang`), Identify Google Search traffic, Debug traffic drops, Search Console + Analytics, Analyze social and video platform content (`@speisely`).
+     - **Microsoft Bing, IndexNow & Generative AI Search (`OAI-SearchBot`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`):**
+       - *Bing Webmaster Guidelines & Blogs:* `bing.com/webmasters/help/webmaster-guidelines-30fba23a`, `blogs.bing.com/webmaster/feed/`, `blogs.bing.com/search/feed/`, IndexNow key verification (`npm run ping:indexnow` only on genuine new/updated canonical URLs), `BingSiteAuth.xml`, and Bing Webmaster Tools *AI Performance / Topics Portfolio*.
+       - *Crawler Explicit Access:* Keep `Bingbot`, `OAI-SearchBot`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, and `Perplexity-User` explicitly allowed in `public/robots.txt`.
+       - *Bing AI Overviews "Sponsored vs. Organic" Rule:* Bing AI Overviews blend sponsored ads next to favicons with a `Sponsored` label and no border box—never log `Sponsored` results as organic AI citations.
+2. **Mandatory Daily Multi-Engine Check (`npm run check:seo:daily`):**
+   - Every day, check Google's live official feeds (`status.search.google.com/incidents.json`, `developers.google.com/search/updates/search_docs_updates.rss`, `developers.google.com/search/blog/feed.xml`), **Microsoft Bing Webmaster & Search Blogs** (`blogs.bing.com/webmaster/feed/`, `blogs.bing.com/search/feed/`), and **Search Engine Roundtable** (`feeds.seroundtable.com/SearchEngineRoundtable1`) alongside live Search Console metrics (`npm run report:gsc`, `webMultimodal`, AI Features Beta, `@speisely` Instagram, Property Groups) and live Bing verification/IndexNow endpoints.
+   - Evaluate whether an active Google Core/Spam Update, Bing Copilot/Webmaster update, or AI-search shift requires immediate technical/content action—while strictly respecting the **7-Day Anti-Churn Gate** on recently modified URLs.
 3. **Strict Anti-Penalty Guardrails:**
    - Never redirect retired pages to `/` (Soft 404); return `404` or `410` (and exclude from `sitemap.xml`, keep crawlable in `robots.txt`).
    - Never add empty/duplicate `/ort/` fallback cities to `sitemap.xml` or put bot-facing "GEO hack" jargon in user-visible UI.

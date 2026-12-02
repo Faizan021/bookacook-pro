@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-01T16:38:11.163Z",
+  "lastRun": "2026-12-02T08:48:52.141Z",
   "seenBlogs": [
     "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation",
     "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
@@ -19,5 +19,20 @@
     "WLxcJyC6jMWMfryxsKMc",
     "XhUDXP7A67iHCD2kmbVu",
     "LEubPCm2octf2uMqCFKE"
+  ],
+  "seenBingPosts": [
+    "https://blogs.bing.com/search/2026/11/your-choice-turn-ai-answers-on-or-off-in-bing/",
+    "https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/",
+    "https://blogs.bing.com/webmaster/2026/10/introducing-topics-portfolio-beta-in-ai-performance/",
+    "https://blogs.bing.com/search/2026/6/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare/",
+    "https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/",
+    "https://blogs.bing.com/webmaster/2025/12/Does-Duplicate-Content-Hurt-SEO-and-AI-Search-Visibility/"
+  ],
+  "seenIndustryPosts": [
+    "https://www.seroundtable.com/recap-12-01-2026-42653.html",
+    "https://www.seroundtable.com/google-search-console-generative-ai-data-42650.html",
+    "https://www.seroundtable.com/google-search-console-cross-property-dashboard-42649.html",
+    "https://www.seroundtable.com/google-search-profiles-goes-global-with-insights-42648.html",
+    "https://www.seroundtable.com/google-favorites-combines-preferred-sources-and-follow-42647.html"
   ]
 }
