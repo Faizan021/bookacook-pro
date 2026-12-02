@@ -7,17 +7,7 @@
 
 ## 0. Neu seit letztem Check
 
-- 🆕 **Bing Search Blog:** [Your choice: Turn AI answers on or off in Bing](https://blogs.bing.com/search/2026/11/your-choice-turn-ai-answers-on-or-off-in-bing/) (`2026-11-11`)
-- 🆕 **Bing Search Blog:** [Your content, your choice: clearer preferences for training and grounding](https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/) (`2026-10-30`)
-- 🆕 **Bing Webmaster Blog:** [Introducing Topics Portfolio (Beta) in AI Performance](https://blogs.bing.com/webmaster/2026/10/introducing-topics-portfolio-beta-in-ai-performance/) (`2026-10-13`)
-- 🆕 **Bing Search Blog:** [New AI Visibility Insights in Bing Webmaster Tools: Intents, Topics, Citation Share, Compare](https://blogs.bing.com/search/2026/6/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare/) (`2026-06-16`)
-- 🆕 **Bing Webmaster Blog:** [Introducing AI Performance in Bing Webmaster Tools Public Preview](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) (`2026-02-11`)
-- 🆕 **Bing Webmaster Blog:** [Does Duplicate Content Hurt SEO and AI Search Visibility?](https://blogs.bing.com/webmaster/2025/12/Does-Duplicate-Content-Hurt-SEO-and-AI-Search-Visibility/) (`2025-12-20`)
-- 🆕 **Search Engine Roundtable:** [Daily Search Forum Recap: December 1, 2026](https://www.seroundtable.com/recap-12-01-2026-42653.html) (`2026-12-01`)
-- 🆕 **Search Engine Roundtable:** [Google Search Console Generative Al Click, Query & Impression Share Data](https://www.seroundtable.com/google-search-console-generative-ai-data-42650.html) (`2026-12-01`)
-- 🆕 **Search Engine Roundtable:** [Google Search Console Cross Property Dashboard For Web, Social & Video](https://www.seroundtable.com/google-search-console-cross-property-dashboard-42649.html) (`2026-12-01`)
-- 🆕 **Search Engine Roundtable:** [Google Search Profiles Goes Global With Insights](https://www.seroundtable.com/google-search-profiles-goes-global-with-insights-42648.html) (`2026-12-01`)
-- 🆕 **Search Engine Roundtable:** [Google Favorites Combines Preferred Sources & Follow Features](https://www.seroundtable.com/google-favorites-combines-preferred-sources-and-follow-42647.html) (`2026-12-01`)
+- ✅ Keine neuen Google-, Bing- oder Industry-Meldungen seit dem letzten Lauf.
 
 ---
 
@@ -105,6 +95,7 @@ Letzte abgeschlossene Updates:
 | `/order redirect check` | **HTTP 308** | ✅ OK | Ziel: `/restaurants` |
 | `Snippet Controls (AI Overviews)` | **Unrestricted** | ✅ OK | Kein `nosnippet` / enges `max-snippet` |
 | `Echte Änderungsdaten (No Fake Dates)` | **Statisch/Echt** | ✅ OK | Root Schema & `sitemap.xml` ohne `new Date()`-Churn |
+| `IndexNow Sitemap Sync (Bing/Copilot)` | **HTTP 200** | ✅ OK | 83 neu/geändert von 83 URLs gepusht |
 
 ---
 

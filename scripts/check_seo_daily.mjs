@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";
+import { runIndexNowSync } from "./ping_indexnow.mjs";
 
 // =============================================================================
 // SPEISELY — Daily Google Search Central, Status & GSC Action Monitor
@@ -375,6 +376,20 @@ async function main() {
     `   • Keine Fake-Dates in Root-Schema / Sitemap: ${!hasFakeRootDate && !hasFakeSitemapToday ? "✅ OK" : "⚠️ Runtime new Date() gefunden"}`,
   );
 
+  // 3c. Automatic IndexNow Delta Sync (only new/updated sitemap.xml URLs; zero unchanged spam)
+  let indexNowResult = null;
+  try {
+    indexNowResult = await runIndexNowSync({ silent: true });
+    console.log(
+      indexNowResult.submitted > 0
+        ? `\n🚀 IndexNow Delta Sync: ${indexNowResult.submitted} neue/aktualisierte URL(s) von ${indexNowResult.totalSitemapUrls} Sitemap-URLs gepusht (HTTP ${indexNowResult.httpStatus}).`
+        : `\n🚀 IndexNow Delta Sync: ${indexNowResult.totalSitemapUrls} Sitemap-URLs aktuell (0 unveränderte URLs gespammt).`,
+    );
+  } catch (e) {
+    indexNowResult = { status: "error", error: e.message };
+    console.warn(`\n⚠️ IndexNow Delta Sync übersprungen: ${e.message}`);
+  }
+
   // 4. Write Daily Brief Markdown
   let md = `# Speisely — Daily Search Central & Growth Action Brief (${today})
 
@@ -492,6 +507,7 @@ ${liveChecks
   .join("\n")}
 | \`Snippet Controls (AI Overviews)\` | **${snippetBlockedFiles.length === 0 ? "Unrestricted" : "Restricted"}** | ${snippetBlockedFiles.length === 0 ? "✅ OK" : "⚠️ Prüfen"} | ${snippetBlockedFiles.length === 0 ? "Kein `nosnippet` / enges `max-snippet`" : snippetBlockedFiles.join(", ")} |
 | \`Echte Änderungsdaten (No Fake Dates)\` | **${!hasFakeRootDate && !hasFakeSitemapToday ? "Statisch/Echt" : "Dynamisch"}** | ${!hasFakeRootDate && !hasFakeSitemapToday ? "✅ OK" : "⚠️ Fake-Date"} | Root Schema & \`sitemap.xml\` ohne \`new Date()\`-Churn |
+| \`IndexNow Sitemap Sync (Bing/Copilot)\` | **${indexNowResult?.status === "error" ? "ERR" : indexNowResult?.submitted > 0 ? `HTTP ${indexNowResult.httpStatus}` : "In Sync"}** | ${indexNowResult?.status === "error" ? "⚠️ Fehler" : "✅ OK"} | ${indexNowResult?.status === "error" ? indexNowResult.error : indexNowResult?.submitted > 0 ? `${indexNowResult.submitted} neu/geändert von ${indexNowResult.totalSitemapUrls} URLs gepusht` : `${indexNowResult?.totalSitemapUrls || 0} Sitemap-URLs aktuell (0 Spam)`} |
 
 ---
 
