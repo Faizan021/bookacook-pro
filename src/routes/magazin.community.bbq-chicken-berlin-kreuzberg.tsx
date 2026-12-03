@@ -111,6 +111,8 @@ export const Route = createFileRoute("/magazin/community/bbq-chicken-berlin-kreu
               "@id":
                 "https://speisely.de/magazin/community/bbq-chicken-berlin-kreuzberg#restaurant",
               name: "BBQ Chicken Berlin-Kreuzberg (bb.q Chicken)",
+              image:
+                "https://speisely.de/magazin/bbq-chicken-berlin/01_golden_fried_chicken_hero.jpg?v=2",
               servesCuisine: ["Korean", "Korean Fried Chicken", "Asian Street Food"],
               address: {
                 "@type": "PostalAddress",
