@@ -849,8 +849,14 @@ export async function getRestaurants(): Promise<Restaurant[]> {
   return result;
 }
 
+const singleRestaurantCache = new Map<string, { data: Restaurant; timestamp: number }>();
+
 export async function getRestaurant(slugOrId: string): Promise<Restaurant | undefined> {
   const clean = (slugOrId || "").toLowerCase().trim();
+  const cached = singleRestaurantCache.get(clean);
+  if (cached && Date.now() - cached.timestamp < RESTAURANT_CACHE_TTL_MS) {
+    return cached.data;
+  }
 
   try {
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slugOrId);
@@ -865,7 +871,7 @@ export async function getRestaurant(slugOrId: string): Promise<Restaurant | unde
     ).maybeSingle();
 
     const timeoutPromise = new Promise<{ data: null; error: null }>((resolve) =>
-      setTimeout(() => resolve({ data: null, error: null }), 2500),
+      setTimeout(() => resolve({ data: null, error: null }), 6000),
     );
 
     const { data, error } = await Promise.race([fetchPromise, timeoutPromise]);
@@ -882,10 +888,16 @@ export async function getRestaurant(slugOrId: string): Promise<Restaurant | unde
           return undefined;
         }
       }
-      return mapRestaurant(data);
+      const mapped = mapRestaurant(data);
+      singleRestaurantCache.set(clean, { data: mapped, timestamp: Date.now() });
+      return mapped;
     }
   } catch (e) {
     console.error("Error in getRestaurant:", e);
+  }
+
+  if (cached) {
+    return cached.data;
   }
 
   const fallbackAfter = fallbackRestaurants.find(

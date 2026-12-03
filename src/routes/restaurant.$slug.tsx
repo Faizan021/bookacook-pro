@@ -206,25 +206,34 @@ export const Route = createFileRoute("/restaurant/$slug")({
 
     let dbRestaurant = null;
     let reviewsData = null;
-    try {
-      const timeoutPromise = new Promise<null>((res) => setTimeout(() => res(null), 2500));
-      const res = await Promise.race([
-        getRestaurantBySlug({ data: { slug: params.slug } }),
-        timeoutPromise,
-      ]);
-      dbRestaurant = res?.restaurant ?? null;
-      if (dbRestaurant) {
-        const revTimeout = new Promise<null>((res) => setTimeout(() => res(null), 1500));
-        reviewsData = await Promise.race([
-          getPublicRestaurantReviews({ data: { restaurantId: dbRestaurant.id } }),
-          revTimeout,
+    const dbPromise = (async () => {
+      try {
+        const timeoutPromise = new Promise<null>((res) => setTimeout(() => res(null), 5000));
+        const res = await Promise.race([
+          getRestaurantBySlug({ data: { slug: params.slug } }),
+          timeoutPromise,
         ]);
+        const rest = res?.restaurant ?? null;
+        let rev = null;
+        if (rest) {
+          const revTimeout = new Promise<null>((res) => setTimeout(() => res(null), 1500));
+          rev = await Promise.race([
+            getPublicRestaurantReviews({ data: { restaurantId: rest.id } }),
+            revTimeout,
+          ]);
+        }
+        return { rest, rev };
+      } catch (e) {
+        console.error("Error loading restaurant db record", e);
+        return { rest: null, rev: null };
       }
-    } catch (e) {
-      console.error("Error loading restaurant db record", e);
-    }
+    })();
 
-    if (!dbRestaurant) {
+    const [dbResult, fullRestaurant] = await Promise.all([dbPromise, getRestaurant(params.slug)]);
+    dbRestaurant = dbResult.rest;
+    reviewsData = dbResult.rev;
+
+    if (!dbRestaurant && !fullRestaurant) {
       const fallback = fallbackRestaurants.find(
         (r) =>
           (r.slug && r.slug.toLowerCase() === cleanSlug) ||
@@ -240,7 +249,6 @@ export const Route = createFileRoute("/restaurant/$slug")({
       }
     }
 
-    const fullRestaurant = await getRestaurant(params.slug);
     if (!fullRestaurant) {
       throw notFound();
     }
