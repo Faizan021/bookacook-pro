@@ -2,8 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   MapPin,
   Clock,
-  Globe,
-  Instagram,
   Utensils,
   Users,
   Camera,
@@ -145,10 +143,10 @@ export const Route = createFileRoute("/magazin/community/osmans-toechter-berlin"
                 },
                 {
                   "@type": "Question",
-                  name: "Was kostet ein Abendessen bei Osmans Töchter und wie reserviert man?",
+                  name: "Was kostet ein Abendessen bei Osmans Töchter und welche Catering-Alternativen gibt es in Berlin?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Kalte und warme Meze starten ca. bei 5 € bis 8 €, Hauptgerichte liegen meist zwischen 15 € und 22 €. Das typische Gesamtbudget liegt je nach Getränken bei 20 € bis 50 € pro Person. Tische bis 10 Personen sind online über OpenTable auf osmanstoechter.de buchbar.",
+                    text: "Kalte und warme Meze starten ca. bei 5 € bis 8 €, Hauptgerichte liegen meist zwischen 15 € und 22 €. Das typische Gesamtbudget liegt bei 20 € bis 50 € pro Person. Für größere Gruppen, Büro-Events oder Halal-Catering nahe Alexanderplatz lassen sich passende Berliner Anbieter direkt über Speisely vergleichen.",
                   },
                 },
                 {
@@ -632,53 +630,47 @@ function OsmansToechterBerlinCommunityArticle() {
             </div>
           </section>
 
-          {/* SECTION 5: VISITOR GUIDE & RESERVATION BOX */}
+          {/* SECTION 5: KIEZ OVERVIEW & SPEISELY DIRECT BOOKING CONVERSION */}
           <section className="bg-gradient-to-br from-[#EBF4EC] to-[#FAF7F0] rounded-3xl p-6 sm:p-8 border border-[#7FA46B]/25 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-forest/60">
-                  {isDe ? "Alle Fakten auf einen Blick" : "Visitor Details"}
+                  {isDe ? "Standort & Gruppen-Anfrage" : "Neighborhood & Group Dining"}
                 </span>
                 <h2 className="font-display text-xl sm:text-2xl font-bold text-forest mt-1">
                   {isDe
-                    ? "Osmans Töchter Berlin besuchen & reservieren"
-                    : "Visit & Reserve Osmans Töchter"}
+                    ? "Bötzow-Areal im Überblick & Events über Speisely"
+                    : "Bötzow-Areal Overview & Group Events via Speisely"}
                 </h2>
               </div>
-              <a
-                href="https://osmanstoechter.de/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/catering/ort/$city"
+                params={{ city: "berlin" }}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-forest text-white px-5 py-2.5 text-xs font-bold hover:bg-forest/90 transition shadow-md shrink-0"
               >
-                <Globe className="h-4 w-4" />
-                <span>{isDe ? "Website & OpenTable-Buchung" : "Website & Table Booking"}</span>
-              </a>
+                <span>
+                  {isDe ? "Gruppen & Catering in Berlin buchen" : "Book Group Dining & Catering"}
+                </span>
+                <ArrowRight className="h-4 w-4 text-[#E6B84A]" />
+              </Link>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
               <div className="bg-white/80 backdrop-blur-xs p-4 rounded-2xl border border-forest/10">
-                <span className="font-bold text-forest block mb-1">📍 Adresse</span>
+                <span className="font-bold text-forest block mb-1">📍 Kiez & Lage</span>
                 <p className="text-forest/75 leading-relaxed">
                   Prenzlauer Allee 247 (Bötzow-Areal)
                   <br />
-                  10405 Berlin-Prenzlauer Berg
+                  10405 Berlin · Nähe Alexanderplatz
                 </p>
               </div>
 
               <div className="bg-white/80 backdrop-blur-xs p-4 rounded-2xl border border-forest/10">
-                <span className="font-bold text-forest block mb-1">📞 Telefon & E-Mail</span>
+                <span className="font-bold text-forest block mb-1">🍽️ Küche & Preisniveau</span>
                 <p className="text-forest/75 leading-relaxed">
-                  <a href="tel:+491722744662" className="hover:underline">
-                    +49 172 274 46 62
-                  </a>
+                  Halal Certified Food Kitchen
                   <br />
-                  <a
-                    href="mailto:info@osmanstoechter.de"
-                    className="hover:underline truncate block"
-                  >
-                    info@osmanstoechter.de
-                  </a>
+                  Meze & Sharing · ca. 20–50 € p. P.
                 </p>
               </div>
 
@@ -694,20 +686,11 @@ function OsmansToechterBerlinCommunityArticle() {
               </div>
 
               <div className="bg-white/80 backdrop-blur-xs p-4 rounded-2xl border border-forest/10">
-                <span className="font-bold text-forest block mb-1">📱 Instagram & Presse</span>
+                <span className="font-bold text-forest block mb-1">✨ Berliner Echo</span>
                 <p className="text-forest/75 leading-relaxed">
-                  <a
-                    href="https://www.instagram.com/osmanstoechter/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:underline inline-flex items-center gap-1 text-forest font-semibold"
-                  >
-                    <Instagram className="h-3.5 w-3.5 text-[#E6B84A]" />
-                    @osmanstoechter
-                  </a>
-                  <span className="block text-forest/60 text-[11px] mt-0.5">
-                    Tagesspiegel · Falstaff · Creme Guides
-                  </span>
+                  Tagesspiegel · Falstaff
+                  <br />
+                  Creme Guides · @osmanstoechter
                 </p>
               </div>
             </div>
@@ -716,17 +699,17 @@ function OsmansToechterBerlinCommunityArticle() {
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
                 {isDe
-                  ? "Tische bis 10 Personen online reservierbar — Gruppen ab 10 Personen via E-Mail."
-                  : "Tables up to 10 guests via OpenTable — larger groups via email inquiry."}
+                  ? "Planst du ein Gruppen-Event oder Business Lunch nahe Alexanderplatz?"
+                  : "Planning a team dinner or corporate lunch near Alexanderplatz?"}
               </span>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Osmans+T%C3%B6chter,+Prenzlauer+Allee+247,+10405+Berlin"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/restaurants"
                 className="font-bold text-forest hover:text-[#7FA46B] underline"
               >
-                {isDe ? "Route in Google Maps aufrufen →" : "Open route in Google Maps →"}
-              </a>
+                {isDe
+                  ? "Alle Berliner Partner-Restaurants auf Speisely entdecken →"
+                  : "Explore bookable Berlin restaurants on Speisely →"}
+              </Link>
             </div>
           </section>
 

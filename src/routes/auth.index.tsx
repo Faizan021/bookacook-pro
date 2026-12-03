@@ -29,11 +29,15 @@ export const Route = createFileRoute("/auth/")({
     message?: string;
     logout?: string;
     redirect?: string;
+    claim?: string;
+    city?: string;
   } => ({
     signup: typeof s.signup === "string" ? (s.signup as string) : undefined,
     message: typeof s.message === "string" ? (s.message as string) : undefined,
     logout: typeof s.logout === "string" ? (s.logout as string) : undefined,
     redirect: typeof s.redirect === "string" ? (s.redirect as string) : undefined,
+    claim: typeof s.claim === "string" ? (s.claim as string) : undefined,
+    city: typeof s.city === "string" ? (s.city as string) : undefined,
   }),
   head: () => ({ meta: [{ title: "Login — Speisely" }, { name: "robots", content: "noindex" }] }),
   component: AuthPage,
@@ -50,12 +54,13 @@ function AuthPage() {
   const navigate = useNavigate();
   const checkEmailRoleFn = useServerFn(checkEmailRole);
   const upsertConsentRecordFn = useServerFn(upsertConsentRecord);
-  const { signup, message, logout, redirect } = Route.useSearch();
+  const { signup, message, logout, redirect, claim, city } = Route.useSearch();
   const { lang } = useI18n();
   const tt = (de: string, en: string) => (lang === "de" ? de : en);
 
-  const initialMode = signup ? "signup" : "signin";
+  const initialMode = signup || claim ? "signup" : "signin";
   const initialRole: Role =
+    claim ||
     signup === "caterer" ||
     signup === "partner" ||
     signup === "restaurant_owner" ||
@@ -206,12 +211,12 @@ function AuthPage() {
       fullName: "",
       termsAccepted: false,
       marketingOptIn: false,
-      business_name: "",
+      business_name: claim || "",
       contact_person: "",
       phone: "",
       license_number: "",
       business_address: "",
-      service_city: "",
+      service_city: city || "",
       service_area: "",
     },
   });
@@ -469,25 +474,46 @@ function AuthPage() {
         )}
 
         <h1 className="mt-4 text-3xl font-display text-forest">
-          {mode === "signup"
-            ? tt("Konto erstellen", "Create an account")
-            : mode === "forgot-password"
-              ? tt("Passwort zurücksetzen", "Reset Password")
-              : tt("Willkommen zurück", "Welcome back")}
+          {claim
+            ? tt(`Profil für ${claim} beanspruchen`, `Claim Official Profile: ${claim}`)
+            : mode === "signup"
+              ? tt("Konto erstellen", "Create an account")
+              : mode === "forgot-password"
+                ? tt("Passwort zurücksetzen", "Reset Password")
+                : tt("Willkommen zurück", "Welcome back")}
         </h1>
         <p className="mt-1 text-sm text-forest/70 mb-6">
-          {mode === "signup"
+          {claim
             ? tt(
-                "Bestelle Essen oder verwalte dein Geschäft.",
-                "Start ordering or manage your storefront.",
+                `Verifiziere deinen Betrieb in ${city || "Deutschland"} und erhalte Direktbestellungen sowie Gruppen- & Catering-Anfragen ohne Portalprovisionen.`,
+                `Verify your venue in ${city || "Germany"} to manage direct orders, group bookings, and catering inquiries with 0% commission.`,
               )
-            : mode === "forgot-password"
+            : mode === "signup"
               ? tt(
-                  "Gib deine E-Mail ein, um dein Passwort zurückzusetzen.",
-                  "Enter your email to reset your password.",
+                  "Bestelle Essen oder verwalte dein Geschäft.",
+                  "Start ordering or manage your storefront.",
                 )
-              : tt("Melde dich in deinem Dashboard an.", "Sign in to your dashboard.")}
+              : mode === "forgot-password"
+                ? tt(
+                    "Gib deine E-Mail ein, um dein Passwort zurückzusetzen.",
+                    "Enter your email to reset your password.",
+                  )
+                : tt("Melde dich in deinem Dashboard an.", "Sign in to your dashboard.")}
         </p>
+
+        {claim && (
+          <div className="mb-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900">
+            <strong className="block font-semibold">
+              {tt(`Fast-Track Profil-Übernahme: ${claim}`, `Fast-Track Venue Claim: ${claim}`)}
+            </strong>
+            <span className="text-emerald-800/80">
+              {tt(
+                "Wir haben deinen Betriebsstandort bereits vorausgefüllt. Konto erstellen, um deine Community-Story direkt zu verwalten.",
+                "We have pre-filled your business details below. Create your partner account to claim your profile immediately.",
+              )}
+            </span>
+          </div>
+        )}
 
         {message && (
           <div className="mb-4 p-3 rounded-md bg-amber-50 border border-amber-200 text-sm text-amber-700">

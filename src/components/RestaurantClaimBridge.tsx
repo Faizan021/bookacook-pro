@@ -51,10 +51,10 @@ export function RestaurantClaimBridge({
             </p>
           </div>
           <a
-            href={`/partners?claim=${encodeURIComponent(restaurantName)}&city=${encodeURIComponent(city)}`}
+            href={`/auth?signup=partner&claim=${encodeURIComponent(restaurantName)}&city=${encodeURIComponent(city)}`}
             className="inline-flex items-center justify-center gap-2 w-full rounded-full bg-[#173C32] text-white px-5 py-3 text-xs sm:text-sm font-bold shadow hover:bg-[#0c1813] transition"
           >
-            <span>{isDe ? "Profil sichern" : "Claim Profile"}</span>
+            <span>{isDe ? "Profil sichern & starten" : "Claim & Manage Profile"}</span>
             <ArrowRight className="w-4 h-4" />
           </a>
         </div>

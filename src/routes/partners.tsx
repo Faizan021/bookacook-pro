@@ -18,6 +18,15 @@ import capacity from "@/assets/capacity-diorama.jpg";
 import { Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/partners")({
+  validateSearch: (
+    s: Record<string, unknown>,
+  ): {
+    claim?: string;
+    city?: string;
+  } => ({
+    claim: typeof s.claim === "string" ? (s.claim as string) : undefined,
+    city: typeof s.city === "string" ? (s.city as string) : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Catering Plattform & Software für Caterer | Speisely" },
@@ -141,6 +150,7 @@ export const Route = createFileRoute("/partners")({
 
 function Partners() {
   const { t, lang } = useI18n();
+  const { claim, city } = Route.useSearch();
 
   return (
     <SiteShell>
@@ -163,6 +173,22 @@ function Partners() {
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
+            {claim && (
+              <div className="mb-6 rounded-2xl bg-emerald-950/85 border border-[#E6B84A]/50 p-4 text-white shadow-lg backdrop-blur-md">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#E6B84A]">
+                  {lang === "de" ? "Profil-Übernahme" : "Official Profile Claim"}
+                </div>
+                <div className="font-display text-lg font-bold mt-0.5">
+                  {claim} {city ? `(${city})` : ""}
+                </div>
+                <p className="text-xs text-white/80 mt-1">
+                  {lang === "de"
+                    ? "Starte jetzt die Registrierung und verwalte Direktbestellungen sowie Gruppen- & Catering-Anfragen ohne Portalprovision."
+                    : "Complete onboarding now to manage direct orders, group dining, and catering inquiries with 0% commission."}
+                </p>
+              </div>
+            )}
+
             <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#f2d896] mb-3 drop-shadow-md">
               {t("p.eyebrow")}
             </div>
@@ -186,7 +212,13 @@ function Partners() {
             <Link
               to="/auth"
 
-              search={{ signup: "partner", message: undefined, logout: undefined }}
+              search={{
+                signup: "partner",
+                message: undefined,
+                logout: undefined,
+                claim,
+                city,
+              }}
 
               onClick={() =>
                 trackEvent("partner_cta_clicked", {
@@ -430,7 +462,13 @@ function Partners() {
             <div className="p-8 bg-cream/30 border-t border-[#eadfce]/30">
               <Link
                 to="/auth"
-                search={{ signup: "partner", message: undefined, logout: undefined }}
+                search={{
+                  signup: "partner",
+                  message: undefined,
+                  logout: undefined,
+                  claim,
+                  city,
+                }}
                 onClick={() =>
                   trackEvent("partner_cta_clicked", {
                     location: "partners_restaurant_starter_card",
@@ -547,7 +585,13 @@ function Partners() {
             <div className="p-8 bg-[#b28a3c]/10 border-t border-[#b28a3c]/20">
               <Link
                 to="/auth"
-                search={{ signup: "partner", message: undefined, logout: undefined }}
+                search={{
+                  signup: "partner",
+                  message: undefined,
+                  logout: undefined,
+                  claim,
+                  city,
+                }}
                 onClick={() =>
                   trackEvent("partner_cta_clicked", {
                     location: "partners_restaurant_pro_card",
