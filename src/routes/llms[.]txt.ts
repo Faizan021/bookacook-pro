@@ -64,7 +64,7 @@ Caterers and Event Planners receive qualified briefs and pay a fair service fee 
 - [Fingerfood & Flying Buffet](${BASE}/catering/fingerfood): Exklusives Fingerfood Catering für Firmenfeiern, Messen & Empfänge
 
 - [Kampala Rolex Germany](${BASE}/catering/kampala-rolex-germany): Authentisches ugandisches & ostafrikanisches Catering München
-- [RuStiko Sizilianisches Street Food](${BASE}/catering/rustiko): Authentisches sizilianisches Street Food, Arancinette & Event-Catering 12347 Berlin
+- [RuStiko – Sicilian Food Studio](${BASE}/catering/rustiko): Sizilianische & italienische Küche ab 20 € p.P. (10–300 Gäste, Berlin & Brandenburg): Arancine, Bruschette Gourmet, Pizza alla pala, Menü Classico/Festa & optionale Espresso-Bar (Britzer Damm 121, 12347 Berlin)
 - [Daily Catering Subscriptions](${BASE}/catering/daily-catering-subscriptions): Regelmäßige Mitarbeiterverpflegung und Büro-Catering
 - [Institutional Catering](${BASE}/catering/institutional-catering): Großküchen, Bildungseinrichtungen & Betriebsgastronomie
 - [Events Catering](${BASE}/catering/events): Hochzeits- & Firmen-Catering mit Full-Service

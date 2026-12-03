@@ -207,9 +207,9 @@ export const Route = createFileRoute("/catering/$slug")({
       description =
         "Handwerkliches BBQ & Event-Catering von Partyservice Küpper: Spanferkel, Grillbuffets & Firmenfeiern in ganz NRW ab 22 € p.P. Jetzt anfragen!";
     } else if (params.slug === "rustiko") {
-      title = "RuStiko Berlin: Sizilianisches Fingerfood ab 16,50 €";
+      title = "RuStiko Berlin: Sizilianisches Catering ab 20 €";
       description =
-        "Sizilianisches Street Food & Fingerfood Catering von RuStiko Berlin: Arancinette, Pinsa & Buffets ab 16,50 € p.P. für Empfänge & Events.";
+        "Sizilianische & italienische Küche von RuStiko Berlin: Arancine, Pizza alla pala, Fingerfood & Buffets ab 20 € p.P. für 10–300 Gäste.";
     } else if (params.slug === "kampala-rolex-germany") {
       title = "Kampala Rolex: Ugandisches Catering München ab 15 €";
       description =

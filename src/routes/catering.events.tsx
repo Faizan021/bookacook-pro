@@ -321,9 +321,12 @@ function EventsCatering() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#b28a3c]">
                   Sommerfest &amp; BBQ
                 </span>
-                <h3 className="font-display text-base font-bold text-forest">Partyservice Küpper</h3>
+                <h3 className="font-display text-base font-bold text-forest">
+                  Partyservice Küpper
+                </h3>
                 <p className="text-xs text-forest/75 leading-relaxed">
-                  Spanferkel vom Grill, rustikale BBQ-Platten, Salate &amp; Grillstationen ab 22,00 € p.P.
+                  Spanferkel vom Grill, rustikale BBQ-Platten, Salate &amp; Grillstationen ab 22,00
+                  € p.P.
                 </p>
               </div>
               <Link
@@ -341,9 +344,12 @@ function EventsCatering() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#b28a3c]">
                   Live-Cooking &amp; Street Food
                 </span>
-                <h3 className="font-display text-base font-bold text-forest">Kampala Rolex Germany</h3>
+                <h3 className="font-display text-base font-bold text-forest">
+                  Kampala Rolex Germany
+                </h3>
                 <p className="text-xs text-forest/75 leading-relaxed">
-                  Frisch gerollte Rolex-Wraps vor den Augen der Gäste &amp; ostafrikanische Buffets ab 250 €.
+                  Frisch gerollte Rolex-Wraps vor den Augen der Gäste &amp; ostafrikanische Buffets
+                  ab 250 €.
                 </p>
               </div>
               <Link
@@ -363,7 +369,8 @@ function EventsCatering() {
                 </span>
                 <h3 className="font-display text-base font-bold text-forest">Khan Baba Berlin</h3>
                 <p className="text-xs text-forest/75 leading-relaxed">
-                  Karachi Biryani Degs, Tandoori-Spezialitäten &amp; 100% Halal Buffets ab 18,50 € p.P.
+                  Karachi Biryani Degs, Tandoori-Spezialitäten &amp; 100% Halal Buffets ab 18,50 €
+                  p.P.
                 </p>
               </div>
               <Link
@@ -383,7 +390,8 @@ function EventsCatering() {
                 </span>
                 <h3 className="font-display text-base font-bold text-forest">RuStiko Berlin</h3>
                 <p className="text-xs text-forest/75 leading-relaxed">
-                  Sizilianische Festmenüs, Pinsa-Platten &amp; Flying Buffets für bis zu 500 Gäste ab 16,50 € p.P.
+                  Sizilianische Festmenüs, Pizza alla pala &amp; Fingerfood für 10 bis 300 Gäste ab
+                  20 € p.P.
                 </p>
               </div>
               <Link

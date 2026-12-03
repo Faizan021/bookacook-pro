@@ -332,8 +332,8 @@ function FingerfoodCateringPage() {
                 </span>
                 <h3 className="font-display text-lg font-bold text-forest">RuStiko Berlin</h3>
                 <p className="text-xs text-forest/75 leading-relaxed">
-                  Knusprige Arancinette mit Safran, Caponata-Crostini, Mini-Pinsa-Bites und feine
-                  sizilianische Cannoli ab 16,50 € p.P.
+                  Knusprige Arancine, Bruschette Gourmet, Pizza alla pala, Tiramisù im Glas &amp;
+                  optionale Espresso-Bar ab 20 € p.P.
                 </p>
               </div>
               <Link

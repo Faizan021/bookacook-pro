@@ -1376,12 +1376,12 @@ function CateringRechnerPage() {
                   </h3>
                   <p className="text-xs text-forest/75 leading-relaxed mb-4">
                     {isDe
-                      ? "Handgemachte sizilianische Arancinette, Cannoli, Pinsa & mediterranes Fingerfood für stilvolle Empfänge & Messen."
-                      : "Handmade Sicilian arancini, cannoli, pinsa and Mediterranean finger food for receptions and trade fairs."}
+                      ? "Handgemachte sizilianische Arancine, Pizza alla pala, Pasta-Trio & Desserts im Glas für 10–300 Gäste – optional mit Espresso-Bar."
+                      : "Handmade Sicilian arancine, pizza alla pala, pasta trio & glass-jar desserts for 10–300 guests – optional on-site espresso bar."}
                   </p>
                   <div className="p-3 rounded-2xl bg-[#FAF7F0] border border-forest/10 text-xs flex justify-between items-center mb-4">
                     <span className="text-forest/70">{isDe ? "Richtpreis:" : "Price guide:"}</span>
-                    <span className="font-bold text-forest">ab 16,50 € p.P.</span>
+                    <span className="font-bold text-forest">ab 20 € p.P.</span>
                   </div>
                 </div>
                 <Link

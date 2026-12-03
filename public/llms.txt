@@ -45,7 +45,7 @@ English: Speisely is a Germany-wide marketplace for restaurants, catering, and e
 - [Catering Kosten & Mengen Rechner](https://speisely.de/catering/rechner): Interaktiver Event-Rechner für Speisemengen (kg), Getränkebedarf (Liter) und Budgetrahmen pro Person
 
 - [Kampala Rolex Germany](https://speisely.de/catering/kampala-rolex-germany): Authentisches ugandisches & ostafrikanisches Catering München
-- [RuStiko Sizilianisches Street Food](https://speisely.de/catering/rustiko): Authentisches sizilianisches Street Food, Arancinette & Event-Catering 12347 Berlin
+- [RuStiko – Sicilian Food Studio](https://speisely.de/catering/rustiko): Sizilianische & italienische Küche ab 20 € p.P. (10–300 Gäste, Berlin & Brandenburg): Arancine, Bruschette Gourmet, Pizza alla pala, Menü Classico/Festa & optionale Espresso-Bar (Britzer Damm 121, 12347 Berlin)
 - [Daily Catering Subscriptions](https://speisely.de/catering/daily-catering-subscriptions): Regelmäßige Mitarbeiterverpflegung, Coworking & Business Lunch Catering ab 12,50 € p.P. mit konsolidierter Monatsabrechnung
 - [Institutional Catering](https://speisely.de/catering/institutional-catering): Großküchen, Bildungseinrichtungen & Betriebsgastronomie
 - [Events Catering](https://speisely.de/catering/events): Hochzeits- & Firmenevent Catering ab 18,50 € p.P. für Firmenfeiern, Sommerfeste, Weihnachtsfeiern & Galas mit Live-Cooking & BBQ Buffets
