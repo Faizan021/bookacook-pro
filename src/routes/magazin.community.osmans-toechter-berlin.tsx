@@ -47,6 +47,8 @@ export const Route = createFileRoute("/magazin/community/osmans-toechter-berlin"
         content: "https://speisely.de/magazin/osmans-toechter/hero-chicken-freekeh.webp?v=1",
       },
       { property: "og:type", content: "article" },
+      { property: "article:published_time", content: "2026-12-03T12:00:00+01:00" },
+      { property: "article:modified_time", content: "2026-12-03T12:00:00+01:00" },
       { property: "og:locale", content: "de_DE" },
       {
         property: "og:url",
@@ -54,12 +56,6 @@ export const Route = createFileRoute("/magazin/community/osmans-toechter-berlin"
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
-    ],
-    links: [
-      {
-        rel: "canonical",
-        href: "https://speisely.de/magazin/community/osmans-toechter-berlin",
-      },
     ],
     scripts: [
       {
@@ -84,8 +80,8 @@ export const Route = createFileRoute("/magazin/community/osmans-toechter-berlin"
                 width: 1200,
                 height: 900,
               },
-              datePublished: "2026-12-03",
-              dateModified: "2026-12-03",
+              datePublished: "2026-12-03T12:00:00+01:00",
+              dateModified: "2026-12-03T12:00:00+01:00",
               author: {
                 "@type": "Organization",
                 name: "Speisely Community",
@@ -131,7 +127,7 @@ export const Route = createFileRoute("/magazin/community/osmans-toechter-berlin"
                   name: "Wo liegt Osmans Töchter in Berlin und wie weit ist es vom Alexanderplatz?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Osmans Töchter befindet sich seit Frühjahr 2026 im historischen Bötzow-Areal an der Prenzlauer Allee 247 (10405 Berlin) — nur ca. 8 Gehminuten bzw. 2 Tram-Stationen mit der Linie M2 (Haltestelle Metzer Straße) vom Alexanderplatz entfernt.",
+                    text: "Osmans Töchter befindet sich seit Frühjahr 2026 im historischen Bötzow-Areal an der Prenzlauer Allee 247 (10405 Berlin), nur ca. 8 Gehminuten bzw. 2 Tram-Stationen mit der Linie M2 (Haltestelle Metzer Straße) vom Alexanderplatz entfernt.",
                   },
                 },
                 {
@@ -139,7 +135,7 @@ export const Route = createFileRoute("/magazin/community/osmans-toechter-berlin"
                   name: "Ist das Essen bei Osmans Töchter Halal?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Ja — auf der offiziellen Speisekarte (osmanstoechter.de/menu/) trägt die Küche das Siegel ‚Halal Certified Food / Unsere Küche ist Halal‘, begleitet von einer kuratierten Wein-, Cocktail- und Bar-Karte für den Abend.",
+                    text: "Ja: Auf der offiziellen Speisekarte (osmanstoechter.de/menu/) trägt die Küche das Siegel ‚Halal Certified Food / Unsere Küche ist Halal‘, begleitet von einer kuratierten Wein-, Cocktail- und Bar-Karte für den Abend.",
                   },
                 },
                 {
@@ -261,8 +257,8 @@ function OsmansToechterBerlinCommunityArticle() {
 
           <p className="mt-4 text-base sm:text-lg text-forest/80 leading-relaxed font-normal">
             {isDe
-              ? "Seit Frühjahr 2026 empfängt Osmans Töchter seine Gäste an neuer Adresse im historischen Bötzow-Areal (Prenzlauer Allee 247, 10405 Berlin) — nur zwei Tram-Stationen mit der M2 vom Alexanderplatz entfernt. Ein moderner Mix aus Halal-zertifizierter türkischer Küche, sonniger Fernsehturm-Terrasse und entspanntem Altbau-Salon."
-              : "Since spring 2026, pioneering Turkish-Mediterranean restaurant Osmans Töchter has welcomed guests at its new home inside Berlin's historic Bötzow-Areal (Prenzlauer Allee 247)—just two M2 tram stops from Alexanderplatz. Enjoy Halal-certified Anatolian sharing dishes, an apartment-like dining room, and views of the TV Tower."}
+              ? "Seit Frühjahr 2026 empfängt Osmans Töchter seine Gäste an neuer Adresse im historischen Bötzow-Areal (Prenzlauer Allee 247, 10405 Berlin), nur zwei Tram-Stationen mit der M2 vom Alexanderplatz entfernt. Ein moderner Mix aus Halal-zertifizierter türkischer Küche, sonniger Fernsehturm-Terrasse und entspanntem Altbau-Salon."
+              : "Since spring 2026, pioneering Turkish-Mediterranean restaurant Osmans Töchter has welcomed guests at its new home inside Berlin's historic Bötzow-Areal (Prenzlauer Allee 247), just two M2 tram stops from Alexanderplatz. Enjoy Halal-certified Anatolian sharing dishes, an apartment-like dining room, and views of the TV Tower."}
           </p>
 
           {/* Community Visit Meta Bar */}
@@ -273,6 +269,10 @@ function OsmansToechterBerlinCommunityArticle() {
                 ? "Unabhängiger Community-Redaktionsbesuch"
                 : "Independent Community Editorial Feature"}
             </span>
+            <span className="text-forest/30">•</span>
+            <time dateTime="2026-12-03" className="font-medium text-forest/80">
+              {isDe ? "3. Dezember 2026" : "December 3, 2026"}
+            </time>
             <span className="text-forest/30">•</span>
             <span>
               {isDe
@@ -359,6 +359,8 @@ function OsmansToechterBerlinCommunityArticle() {
                     }
                     className="h-full w-full object-cover"
                     loading="eager"
+                    decoding="sync"
+                    fetchPriority="high"
                     width={1200}
                     height={900}
                   />
@@ -441,8 +443,8 @@ function OsmansToechterBerlinCommunityArticle() {
                 </h3>
                 <p className="text-sm text-forest/75 leading-relaxed">
                   {isDe
-                    ? "Durch die leichte Hanglage an der Prenzlauer Allee — nur zwei Stationen mit der M2 oder knapp zehn Gehminuten vom Alexanderplatz — blickt man von der erhöhten Terrasse direkt über die Dächer auf das Park Inn und den Berliner Fernsehturm. Mit Negroni, Spritz und gelben Wiesenblumen auf dem Holztisch fühlt sich das Areal fast an wie ein sonniger Berliner Apartment-Balkon."
-                    : "Positioned slightly up the historic Bötzow ridge—barely two tram stops or a brisk walk from Alexanderplatz—the raised deck looks straight across the treetops toward Park Inn and the Berliner Fernsehturm. With a cold Spritz, crystal-glass Negroni, and wildflowers, it reads like a friend's sunny terrace apartment overlooking central Berlin."}
+                    ? "Durch die leichte Hanglage an der Prenzlauer Allee, nur zwei Stationen mit der M2 oder knapp zehn Gehminuten vom Alexanderplatz, blickt man von der erhöhten Terrasse direkt über die Dächer auf das Park Inn und den Berliner Fernsehturm. Mit Negroni, Spritz und gelben Wiesenblumen auf dem Holztisch fühlt sich das Areal fast an wie ein sonniger Berliner Apartment-Balkon."
+                    : "Positioned slightly up the historic Bötzow ridge, barely two tram stops or a brisk walk from Alexanderplatz, the raised deck looks straight across the treetops toward Park Inn and the Berliner Fernsehturm. With a cold Spritz, crystal-glass Negroni, and wildflowers, it reads like a friend's sunny terrace apartment overlooking central Berlin."}
                 </p>
               </div>
 
@@ -504,7 +506,7 @@ function OsmansToechterBerlinCommunityArticle() {
                         : "Two-Tone Beetroot Salad & Pan Sear"}
                     </strong>
                     {isDe
-                      ? "Zweierlei Rote Bete mit hauchdünnen Radieschen, Brotwürfeln und Pistazien — ideal als leichter Kontrast am Sharing-Tisch."
+                      ? "Zweierlei Rote Bete mit hauchdünnen Radieschen, Brotwürfeln und Pistazien, ideal als leichter Kontrast am Sharing-Tisch."
                       : "Roasted crimson and golden beets layered with paper-thin radishes, toasted pita croutons, and crushed pistachios."}
                   </div>
                 </div>
