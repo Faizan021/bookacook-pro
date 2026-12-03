@@ -7,23 +7,11 @@
 
 ## 0. Neu seit letztem Check
 
-- 🆕 **Search Engine Roundtable:** [Gemini 4 Powers Google Search Live](https://www.seroundtable.com/google-search-live-gemini-4-42668.html) (`2026-12-02`)
-- 🆕 **Search Engine Roundtable:** [Google Search Consolidated Some Of Its AI Documentation](https://www.seroundtable.com/google-search-consolidated-ai-documentation-42667.html) (`2026-12-02`)
-- 🆕 **Search Engine Roundtable:** [Daily Search Forum Recap: December 2, 2026](https://www.seroundtable.com/recap-12-02-2026-42659.html) (`2026-12-02`)
-- 🆕 **Search Engine Roundtable:** [23 Years Covering The Search Industry](https://www.seroundtable.com/23-years-old-42529.html) (`2026-12-02`)
-- 🆕 **Search Engine Roundtable:** [Google AI Overviews For Brands & Its Reputation Management Concerns](https://www.seroundtable.com/google-ai-overviews-reputation-management-42635.html) (`2026-12-02`)
+- ✅ Keine neuen Google-, Bing- oder Industry-Meldungen seit dem letzten Lauf.
 
 ## 0b. Update-Entscheidungsmatrix (Benefit · Demerit · System-Alignment)
 
-> Pflichtprüfung vor jeder Umsetzung gemäß `AGENTS.md` §12 (kein blindes Kopieren von Trends):
-
-| Update | Nützlicher Benefit für Speisely? | Demerit / Risiko (Churn, Bloat, Spam)? | System-Alignment Urteil |
-| :--- | :--- | :--- | :---: |
-| 📰 Search Engine Roundtable: [Gemini 4 Powers Google Search Live](https://www.seroundtable.com/google-search-live-gemini-4-42668.html) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |
-| 📰 Search Engine Roundtable: [Google Search Consolidated Some Of Its AI Documentation](https://www.seroundtable.com/google-search-consolidated-ai-documentation-42667.html) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |
-| 📰 Search Engine Roundtable: [Daily Search Forum Recap: December 2, 2026](https://www.seroundtable.com/recap-12-02-2026-42659.html) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |
-| 📰 Search Engine Roundtable: [23 Years Covering The Search Industry](https://www.seroundtable.com/23-years-old-42529.html) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |
-| 📰 Search Engine Roundtable: [Google AI Overviews For Brands & Its Reputation Management Concerns](https://www.seroundtable.com/google-ai-overviews-reputation-management-42635.html) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |
+- ✅ Keine neuen Meldungen zu bewerten — bestehende Architektur & **7-Tage Anti-Churn Gate** laufen stabil.
 
 ---
 
@@ -51,7 +39,7 @@ Letzte abgeschlossene Updates:
 - `2026-12-01` — [How to be heard within the AI search conversation](https://developers.google.com/search/blog/2026/12/the-ai-search-conversation)
   > As the way people are searching changes, we know website owners, businesses, creators and others are wondering what new things they should be doing to succeed in Google Search and its AI features. Our generative AI search features (such as AI Overviews and AI Mode) are built on our core Search ranking and quality systems, so the SEO guidance we've given over the years remains valid. But there is a unique aspect to AI responses that differs from the "10 blue links" that SEO has been built around. There's a conversation happening within them. In this post, we'll provide actionable tips about having your voice heard in those conversations and show how our new Search Console reporting gives you the insights to measure it. Our generative AI Search features enable people to be conversational in how they search and ask more of what's on their mind. People talk to our systems in the way they would talk with a real person, using entire sentences or paragraphs. The average AI Mode search is triple the length of a traditional Search query! With generative AI features in Search, people are asking more questions than ever, and they're asking questions that are more nuanced and specific.
 - `2026-12-01` — [Deeper insights into your Search generative AI and property group performance in Search Console](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights)
-  > With AI in Search, people are bringing more nuanced and specific questions to Google, while increasingly seeking out content across a range of media formats and from sources they trust. To help publishers, brands, and creators get discovered, we have been building new reporting tools in Search Console that provide clearer visibility into how people find their content on Google Search. Earlier this year, we introduced dedicated Search generative AI performance reports in Search Console to help you understand how often your content appears in generative AI features on Search and Discover. We also launched platform properties so you can measure your social and video content performance on Google Search. Today, we're expanding on these capabilities with four Search Console updates. Our goal is to give you a more complete view of how your audiences discover and engage with your content across Google's generative AI experiences and across your broader web presence:
+  > Grâce à l'IA dans la recherche, les internautes posent des questions plus nuancées et spécifiques à Google, tout en recherchant de plus en plus de contenus dans différents formats multimédias et auprès de sources de confiance. Pour aider les éditeurs, les marques et les créateurs à se faire connaître, nous avons développé de nouveaux outils de reporting dans la Search Console. Ils permettent de mieux comprendre comment les internautes trouvent leur contenu dans la recherche Google. Plus tôt cette année, nous avons lancé des rapports sur les performances dans l'IA générative dans la Recherche dédiés dans la Search Console. Ils vous aident à comprendre à quelle fréquence vos contenus apparaissent dans les fonctionnalités d'IA générative dans la Recherche et Discover. Nous avons également lancé les propriétés de plate-forme pour vous permettre de mesurer les performances de vos contenus vidéo et sur les réseaux sociaux dans la recherche Google. Aujourd'hui, nous étendons ces fonctionnalités avec quatre mises à jour de la Search Console. Notre objectif est de vous donner une vue plus complète de la façon dont vos audiences découvrent vos contenus et interagissent avec eux dans les expériences d'IA générative de Google et sur l'ensemble de votre présence sur le Web :
 - `2026-11-16` — [New filtering and reporting capabilities in the Search Analytics API](https://developers.google.com/search/blog/2026/11/search-analytics-api-update)
 - `2026-11-11` — [Moving to a CDN without overwhelming your origin (or blocking Googlebot)](https://developers.google.com/search/blog/2026/11/crawling-cdn)
 - `2026-11-04` — [Search Central Live in Zurich is back!](https://developers.google.com/search/blog/2026/11/search-central-live-zurich-2026)
@@ -126,6 +114,14 @@ Letzte abgeschlossene Updates:
 | `planner slug 404 check` | **HTTP 404** | ✅ OK | Direkte Antwort |
 | `restaurant slug 404 check` | **HTTP 404** | ✅ OK | Direkte Antwort |
 | `/order redirect check` | **HTTP 308** | ✅ OK | Ziel: `/restaurants` |
+| `Subdomain home HTTP check` | **HTTP 200** | ✅ OK | Direkte Antwort |
+| `Subdomain off-tenant 301 check` | **HTTP 301** | ✅ OK | Ziel: `https://speisely.de/impressum` |
+| `Fallback subdomain HTTP check` | **HTTP 200** | ✅ OK | Direkte Antwort |
+| `Magazin edition.html HTTP check` | **HTTP 200** | ✅ OK | Direkte Antwort |
+| `City hub Berlin HTTP check` | **HTTP 200** | ✅ OK | Direkte Antwort |
+| `Subdomain Relative-Link Guard` | **0 bad rel links** | ✅ OK | Alle Marketplace-Links auf https://speisely.de/... |
+| `edition.html Internal Links` | **10/10 HTTP 200** | ✅ OK | Keine 404/3xx Hotspots in edition.html |
+| `City Hub Relative-Img Guard` | **0 bare keys** | ✅ OK | Alle Vendor-Bilder mit absolutem Pfad/URL |
 | `Snippet Controls (AI Overviews)` | **Unrestricted** | ✅ OK | Kein `nosnippet` / enges `max-snippet` |
 | `Echte Änderungsdaten (No Fake Dates)` | **Statisch/Echt** | ✅ OK | Root Schema & `sitemap.xml` ohne `new Date()`-Churn |
 | `IndexNow Sitemap Sync (Bing/Copilot)` | **In Sync** | ✅ OK | 104 Sitemap-URLs aktuell (0 Spam) |

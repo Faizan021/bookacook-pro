@@ -470,6 +470,11 @@ async function main() {
     { url: "https://speisely.de/planner/non-existent-health-check", label: "planner slug 404 check", expected: 404 },
     { url: "https://speisely.de/restaurants/non-existent-health-check", label: "restaurant slug 404 check", expected: 404 },
     { url: "https://speisely.de/order", label: "/order redirect check", expected: 308 },
+    { url: "https://haus-spaas.speisely.de/", label: "Subdomain home HTTP check", expected: 200 },
+    { url: "https://haus-spaas.speisely.de/impressum", label: "Subdomain off-tenant 301 check", expected: 301 },
+    { url: "https://osteria-del-sole.speisely.de/", label: "Fallback subdomain HTTP check", expected: 200 },
+    { url: "https://speisely.de/magazin/edition.html", label: "Magazin edition.html HTTP check", expected: 200 },
+    { url: "https://speisely.de/restaurant/ort/berlin", label: "City hub Berlin HTTP check", expected: 200 },
   ];
   const liveChecks = [];
   for (const check of spotChecks) {
@@ -500,6 +505,77 @@ async function main() {
     console.log(
       `   • ${c.label}: HTTP ${c.status} ${badge}${c.location ? ` -> ${c.location}` : ""}`,
     );
+  });
+
+  // 3a. Deep Live Guards: Subdomain relative-link check, edition.html links, city hub relative <img> check
+  const deepChecks = [];
+  try {
+    const subRes = await fetch("https://haus-spaas.speisely.de/", { signal: AbortSignal.timeout(10000) });
+    if (subRes.ok) {
+      const subHtml = await subRes.text();
+      const badRelHrefs = [];
+      for (const m of subHtml.matchAll(/<a\b[^>]*?\bhref=["'](\/[^"']*)["']/gi)) {
+        const p = m[1].split(/[?#]/)[0];
+        if (p !== "/" && p !== "/links" && p !== "/links/" && !p.startsWith("/assets/")) {
+          badRelHrefs.push(m[1]);
+        }
+      }
+      deepChecks.push({
+        label: "Subdomain Relative-Link Guard",
+        status: badRelHrefs.length === 0 ? "0 bad rel links" : `${badRelHrefs.length} rel links`,
+        ok: badRelHrefs.length === 0,
+        detail: badRelHrefs.length === 0 ? "Alle Marketplace-Links auf https://speisely.de/..." : `Beispiele: ${[...new Set(badRelHrefs)].slice(0, 3).join(", ")}`,
+      });
+    }
+  } catch (e) {
+    deepChecks.push({ label: "Subdomain Relative-Link Guard", status: "ERR", ok: false, detail: e.message });
+  }
+
+  try {
+    const edRes = await fetch("https://speisely.de/magazin/edition.html", { signal: AbortSignal.timeout(10000) });
+    if (edRes.ok) {
+      const edHtml = await edRes.text();
+      const internalLinks = [...new Set([...edHtml.matchAll(/href=["'](https:\/\/speisely\.de[^"'#]+)["']/gi)].map((m) => m[1]))];
+      const badEdLinks = [];
+      for (const link of internalLinks) {
+        try {
+          const lr = await fetch(link, { method: "GET", redirect: "manual", signal: AbortSignal.timeout(8000) });
+          if (lr.status !== 200) badEdLinks.push(`${lr.status} ${link}`);
+        } catch {
+          badEdLinks.push(`ERR ${link}`);
+        }
+      }
+      deepChecks.push({
+        label: "edition.html Internal Links",
+        status: badEdLinks.length === 0 ? `${internalLinks.length}/${internalLinks.length} HTTP 200` : `${badEdLinks.length} broken/3xx`,
+        ok: badEdLinks.length === 0,
+        detail: badEdLinks.length === 0 ? "Keine 404/3xx Hotspots in edition.html" : badEdLinks.slice(0, 3).join(" | "),
+      });
+    }
+  } catch (e) {
+    deepChecks.push({ label: "edition.html Internal Links", status: "ERR", ok: false, detail: e.message });
+  }
+
+  try {
+    const cityRes = await fetch("https://speisely.de/restaurant/ort/berlin", { signal: AbortSignal.timeout(10000) });
+    if (cityRes.ok) {
+      const cityHtml = await cityRes.text();
+      const bareImgs = [...cityHtml.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)]
+        .map((m) => m[1].trim())
+        .filter((s) => s && !s.startsWith("/") && !s.startsWith("http://") && !s.startsWith("https://") && !s.startsWith("data:"));
+      deepChecks.push({
+        label: "City Hub Relative-Img Guard",
+        status: bareImgs.length === 0 ? "0 bare keys" : `${bareImgs.length} bare img src`,
+        ok: bareImgs.length === 0,
+        detail: bareImgs.length === 0 ? "Alle Vendor-Bilder mit absolutem Pfad/URL" : bareImgs.slice(0, 2).join(", "),
+      });
+    }
+  } catch (e) {
+    deepChecks.push({ label: "City Hub Relative-Img Guard", status: "ERR", ok: false, detail: e.message });
+  }
+
+  deepChecks.forEach((c) => {
+    console.log(`   • ${c.label}: ${c.status} ${c.ok ? "✅" : "⚠️"} (${c.detail})`);
   });
 
   // 3b. AI Overviews Eligibility & Date-Integrity Code Audit
@@ -709,6 +785,12 @@ ${liveChecks
   .map(
     (c) =>
       `| \`${c.label}\` | **HTTP ${c.status}** | ${c.ok ? "✅ OK" : `⚠️ Erwartet HTTP ${c.expected}`} | ${c.location ? `Ziel: \`${c.location}\`` : "Direkte Antwort"} |`,
+  )
+  .join("\n")}
+${deepChecks
+  .map(
+    (c) =>
+      `| \`${c.label}\` | **${c.status}** | ${c.ok ? "✅ OK" : "⚠️ Prüfen"} | ${c.detail} |`,
   )
   .join("\n")}
 | \`Snippet Controls (AI Overviews)\` | **${snippetBlockedFiles.length === 0 ? "Unrestricted" : "Restricted"}** | ${snippetBlockedFiles.length === 0 ? "✅ OK" : "⚠️ Prüfen"} | ${snippetBlockedFiles.length === 0 ? "Kein `nosnippet` / enges `max-snippet`" : snippetBlockedFiles.join(", ")} |

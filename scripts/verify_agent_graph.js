@@ -721,6 +721,70 @@ function rule17_MobileErgonomicsAndZeroClip() {
   }
 }
 
+// =============================================================================
+// RULE 18 — Static Magazine HTML & Internal Redirect Hygiene
+// =============================================================================
+function rule18_StaticHtmlAndRedirectHygiene() {
+  const editionFile = path.join('public', 'magazin', 'edition.html');
+  let issues = 0;
+
+  if (fs.existsSync(editionFile)) {
+    const html = fs.readFileSync(editionFile, 'utf8');
+    for (const m of html.matchAll(/<img[^>]+src=["'](\/[^"'?]+)(?:\?[^"']*)?["']/gi)) {
+      const diskPath = path.join('public', m[1].replace(/^\//, ''));
+      if (!fs.existsSync(diskPath)) {
+        fail('18', editionFile, `Broken local image src in edition.html: "${m[1]}"`);
+        issues++;
+      }
+    }
+    const bannedExactLinks = new Set([
+      'https://speisely.de/partner/',
+      'https://speisely.de/partner',
+      '/partner/',
+      '/partner',
+      'https://speisely.de/instant-order',
+      '/instant-order',
+      'https://speisely.de/magazin/wiesn-hendl-oktoberfest',
+      '/magazin/wiesn-hendl-oktoberfest',
+      'https://speisely.de/magazin/thronburger-berlin',
+      '/magazin/thronburger-berlin',
+      'https://speisely.de/magazin/alzaeem-restaurant-berlin',
+      '/magazin/alzaeem-restaurant-berlin',
+      'https://speisely.de/magazin/restaurant-mandy-berlin',
+      '/magazin/restaurant-mandy-berlin',
+      'https://speisely.de/magazin/techglanz-geo-ki-gastronomie',
+      '/magazin/techglanz-geo-ki-gastronomie',
+    ]);
+    for (const m of html.matchAll(/<a\b[^>]*\bhref=["']([^"'#]+)(?:#[^"']*)?["']/gi)) {
+      const href = m[1].trim();
+      if (bannedExactLinks.has(href)) {
+        fail('18', editionFile, `Broken or redirecting internal <a href> detected in edition.html: "${href}"`);
+        issues++;
+      }
+    }
+  }
+
+  const publicTargets = [
+    ...collectFiles(ROUTES_DIR).filter((f) => !f.includes(`${path.sep}_authenticated${path.sep}`)),
+    ...collectFiles(path.join(SRC_DIR, 'components')),
+    path.join(SRC_DIR, 'data', 'blog.ts'),
+  ].filter((f) => fs.existsSync(f));
+
+  for (const filePath of publicTargets) {
+    const base = path.basename(filePath);
+    if (base === 'instant-order.tsx' || base === 'index.tsx') continue;
+    const content = fs.readFileSync(filePath, 'utf8');
+    if (/(?:to|href)=["'][^"']*\/instant-order["']/.test(content)) {
+      fail('18', path.relative('.', filePath), 'Internal link points to 307 redirect "/instant-order". Use "/restaurants" instead.');
+      issues++;
+    }
+  }
+
+  if (issues === 0) {
+    pass('18', 'Static edition.html assets/links & public redirect hygiene clean (zero legacy /instant-order links)');
+  }
+}
+
 // RUN ALL RULES
 // =============================================================================
 console.log();
@@ -746,6 +810,7 @@ rule14_DatabaseSecuritySafeguards();
 rule15_EditorialAndVisualIntegrity();
 rule16_PerformanceAndAccessibilityGuardrails();
 rule17_MobileErgonomicsAndZeroClip();
+rule18_StaticHtmlAndRedirectHygiene();
 
 console.log();
 console.log('──────────────────────────────────────────────────────');
