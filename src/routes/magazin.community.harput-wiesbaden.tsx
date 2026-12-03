@@ -123,6 +123,7 @@ export const Route = createFileRoute("/magazin/community/harput-wiesbaden")({
               contentLocation: {
                 "@type": "Restaurant",
                 name: "Harput Restaurant",
+                image: "https://speisely.de/magazin/harput-wiesbaden/harput-fisch.webp",
                 address: {
                   "@type": "PostalAddress",
                   streetAddress: "Schwalbacher Straße 49",

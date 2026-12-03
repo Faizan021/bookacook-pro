@@ -150,12 +150,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@type": "Country",
               name: "Germany",
             },
-            serviceType: [
-              "Instant Food Ordering",
-              "Catering Marketplace",
-              "Event Planning Platform",
-              "Restaurant Digital Storefront",
-            ],
             contactPoint: {
               "@type": "ContactPoint",
               contactType: "customer support",

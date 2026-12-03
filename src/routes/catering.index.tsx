@@ -398,6 +398,16 @@ function Catering() {
             name: c.name,
 
             url: `https://speisely.de/catering/${c.id}`,
+
+            image: c.img?.startsWith("http")
+              ? c.img
+              : `https://speisely.de${c.img?.startsWith("/") ? c.img : "/images/office_catering_hero.webp"}`,
+
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: c.area || "Berlin",
+              addressCountry: "DE",
+            },
           },
         })),
       },

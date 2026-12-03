@@ -195,7 +195,8 @@ export const Route = createFileRoute("/catering/$slug")({
 
     // High-CTR tailored SERP hooks per partner
     let title = "Catering – Speisely";
-    let description = "Catering für Events, Firmen & Hochzeiten auf Speisely vergleichen & anfragen.";
+    let description =
+      "Catering für Events, Firmen & Hochzeiten auf Speisely vergleichen & anfragen.";
 
     if (params.slug === "khan-baba") {
       title = "Khan Baba Berlin: Halal Catering & Degs ab 16,50 €";
@@ -249,12 +250,13 @@ export const Route = createFileRoute("/catering/$slug")({
               type: "application/ld+json",
               children: JSON.stringify({
                 "@context": "https://schema.org",
-                "@type": "FoodService",
+                "@type": ["FoodEstablishment", "FoodService"],
                 name: c.name,
                 image: c.img,
                 address: {
                   "@type": "PostalAddress",
-                  streetAddress: c.address || (params.slug === "khan-baba" ? "Amsterdamer Str. 12" : undefined),
+                  streetAddress:
+                    c.address || (params.slug === "khan-baba" ? "Amsterdamer Str. 12" : undefined),
                   addressLocality: city,
                   postalCode: params.slug === "khan-baba" ? "13347" : undefined,
                   addressCountry: "DE",

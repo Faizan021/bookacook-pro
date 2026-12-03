@@ -81,7 +81,7 @@ export function buildCatererFoodServiceJsonLd(input: CatererSchemaInput): Record
 
   return {
     "@context": "https://schema.org",
-    "@type": "FoodService",
+    "@type": ["FoodEstablishment", "FoodService"],
     "@id": `${input.canonicalUrl}#foodservice`,
     name: input.name,
     url: input.canonicalUrl,
@@ -96,7 +96,6 @@ export function buildCatererFoodServiceJsonLd(input: CatererSchemaInput): Record
     priceRange: basePerPerson,
     currenciesAccepted: "EUR",
     ...(input.phone ? { telephone: input.phone } : {}),
-    ...(dietUris.length > 0 ? { suitableForDiet: dietUris } : {}),
     areaServed: [
       { "@type": "City", name: input.city },
       {

@@ -29,6 +29,8 @@ English: Speisely is a Germany-wide marketplace for restaurants, catering, and e
 - [NLWeb Schema Discovery API](https://speisely.de/api/ask): Natürliche Sprachsuche & strukturierte Schema.org JSON-LD Katalogabfrage für Caterer, Restaurants & Event-Planer
 - [GeoJSON Registry](https://speisely.de/geo.json): Geografische Koordinaten & Service-Areas
 - [Blog Hub](https://speisely.de/blog): Ratgeber, Trends und Branchen-Einblicke
+- [Magazin Digital Reader](https://speisely.de/magazin/reader): Vollbild-E-Paper Reader der Erstausgabe des Speisely Journals
+- [Magazin Ausgabe 01 (HTML)](https://speisely.de/magazin/edition.html): Interaktive Erstausgabe des digitalen Speisely Magazins
 - [Magazin Mediadaten](https://speisely.de/magazin/mediadaten): Mediadaten, Werbepakete & B2B-Spotlights für Gastronomie, POS-Systeme und HoReCa-Brands
 - [Catering für Meetings & Seminare Berlin](https://speisely.de/blog/catering-meetings-seminare-berlin): Mengenplanung, Fingerfood & Zero-Waste B2B-Catering Leitfaden (Impact Sprint Lab '26)
 - [Google for Startups Immersion EMEA](https://speisely.de/blog/speisely-google-for-startups-immersion-emea): Speisely Announcement & Google-Förderung

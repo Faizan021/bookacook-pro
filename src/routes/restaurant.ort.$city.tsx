@@ -49,6 +49,7 @@ export const Route = createFileRoute("/restaurant/ort/$city")({
           property: "og:description",
           content: seoData?.meta_description || `Finde die besten Restaurants in ${location.name}.`,
         },
+        { property: "og:url", content: canonicalUrl },
       ],
       links: [{ rel: "canonical", href: canonicalUrl }],
       scripts: [
@@ -94,6 +95,8 @@ export const Route = createFileRoute("/restaurant/ort/$city")({
                     "@type": "Restaurant",
                     name: v.business_name || v.name,
                     url: `https://speisely.de/restaurant/${v.slug || v.id}`,
+                    image:
+                      v.banner_image_url || v.logo_url || "https://speisely.de/hero-cinematic.webp",
                     address: {
                       "@type": "PostalAddress",
                       addressLocality: location.name,
@@ -431,7 +434,16 @@ function GeoRestaurantsPage() {
                 key={v.id}
                 to="/restaurant/$slug"
                 params={{ slug: v.slug || v.id }}
-                search={{ ref: "speisely_marketplace" } as any}
+                onClick={() => {
+                  try {
+                    window.sessionStorage?.setItem(
+                      `speisely_ref_${v.slug || v.id}`,
+                      "speisely_marketplace",
+                    );
+                  } catch {
+                    // ignore storage unavailable
+                  }
+                }}
                 className="group flex flex-col surface-card p-3 transition hover:shadow-md hover:ring-[#b28a3c]/30 rounded-2xl"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-forest/5 rounded-xl">

@@ -533,7 +533,16 @@ function RestaurantsDirectory() {
                     key={rest.id}
                     to="/restaurant/$slug"
                     params={{ slug: rest.slug || rest.id }}
-                    search={{ ref: "speisely_marketplace" } as any}
+                    onClick={() => {
+                      try {
+                        window.sessionStorage?.setItem(
+                          `speisely_ref_${rest.slug || rest.id}`,
+                          "speisely_marketplace",
+                        );
+                      } catch {
+                        // ignore storage unavailable
+                      }
+                    }}
                     className="group flex flex-col surface-card p-3 transition hover:shadow-md hover:ring-[#b28a3c]/30 rounded-2xl bg-white"
                   >
                     {/* Banner / Cover */}

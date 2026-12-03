@@ -991,6 +991,14 @@ function PlannerDirectory({
         "@type": "LocalBusiness",
         name: p.name,
         url: `https://speisely.de/planner/${p.id}`,
+        image: p.img?.startsWith("http")
+          ? p.img
+          : `https://speisely.de${p.img?.startsWith("/") ? p.img : "/images/event_catering_hero.webp"}`,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: p.area || "Deutschland",
+          addressCountry: "DE",
+        },
       },
     })),
   };

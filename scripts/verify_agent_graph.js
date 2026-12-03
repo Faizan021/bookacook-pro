@@ -762,6 +762,23 @@ function rule18_StaticHtmlAndRedirectHygiene() {
         issues++;
       }
     }
+    if (!/<link\s+rel=["']canonical["']/.test(html)) {
+      fail('18', editionFile, 'edition.html missing <link rel="canonical">.');
+      issues++;
+    }
+    if (!/<meta\s+name=["']description["']/.test(html)) {
+      fail('18', editionFile, 'edition.html missing <meta name="description">.');
+      issues++;
+    }
+    const h1Count = [...html.matchAll(/<h1[\s>]/gi)].length;
+    if (h1Count !== 1) {
+      fail('18', editionFile, `edition.html must have exactly 1 <h1> (found ${h1Count}).`);
+      issues++;
+    }
+    if (/src=["']https:\/\/cdn\.tailwindcss\.com["']|src=["']https:\/\/unpkg\.com\/lucide@latest["']/.test(html)) {
+      fail('18', editionFile, 'edition.html has unpinned redirecting CDN <script src> URL.');
+      issues++;
+    }
   }
 
   const publicTargets = [
@@ -776,6 +793,10 @@ function rule18_StaticHtmlAndRedirectHygiene() {
     const content = fs.readFileSync(filePath, 'utf8');
     if (/(?:to|href)=["'][^"']*\/instant-order["']/.test(content)) {
       fail('18', path.relative('.', filePath), 'Internal link points to 307 redirect "/instant-order". Use "/restaurants" instead.');
+      issues++;
+    }
+    if (/"@type":\s*"CateringService"/.test(content)) {
+      fail('18', path.relative('.', filePath), 'Invalid Schema.org type "CateringService". Use ["FoodEstablishment", "FoodService"].');
       issues++;
     }
   }

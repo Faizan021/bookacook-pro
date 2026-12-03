@@ -44,8 +44,43 @@ export const Route = createFileRoute("/case-study/haus-spaas")({
       },
       { property: "og:image", content: "https://speisely.de/haus_spaas_desktop_hero.webp" },
       { property: "og:url", content: "https://speisely.de/case-study/haus-spaas" },
+      { property: "og:type", content: "article" },
     ],
     links: [{ rel: "canonical", href: "https://speisely.de/case-study/haus-spaas" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "@id": "https://speisely.de/case-study/haus-spaas#article",
+          headline: "Case Study: Haus Spaas — Wie moderne Wirtshäuser digital Gäste gewinnen",
+          description:
+            "Erfolgsgeschichte Haus Spaas Mönchengladbach: Wie Speisely mit dualer Speisekarte, High-End Food-Optik und <0.5s Ladezeit für 44 neue Gäste in 24h sorgte.",
+          image: "https://speisely.de/haus_spaas_desktop_hero.webp",
+          datePublished: "2026-09-10T10:00:00+02:00",
+          dateModified: "2026-10-25T10:00:00+02:00",
+          mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": "https://speisely.de/case-study/haus-spaas",
+          },
+          author: {
+            "@type": "Organization",
+            name: "Speisely Redaktion",
+            url: "https://speisely.de/about",
+          },
+          publisher: {
+            "@type": "Organization",
+            name: "Speisely",
+            url: "https://speisely.de",
+            logo: {
+              "@type": "ImageObject",
+              url: "https://speisely.de/speisely_logo.png",
+            },
+          },
+        }),
+      },
+    ],
   }),
   component: HausSpaasCaseStudyPage,
 });

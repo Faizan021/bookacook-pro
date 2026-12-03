@@ -22,6 +22,8 @@ Deutsch: Speisely ist ein deutschlandweiter Marktplatz für Restaurants, Caterin
 - NLWeb Schema Discovery API (/ask): https://speisely.de/api/ask
 - GeoJSON Registry: https://speisely.de/geo.json
 - Blog: https://speisely.de/blog
+- Magazine Digital Reader: https://speisely.de/magazin/reader
+- Magazine Edition 01 (HTML): https://speisely.de/magazin/edition.html
 - Magazine Media Kit & Advertising: https://speisely.de/magazin/mediadaten
 - Meeting & Seminar Catering Berlin: https://speisely.de/blog/catering-meetings-seminare-berlin
 - Official Announcement (Google for Startups Immersion EMEA): https://speisely.de/blog/speisely-google-for-startups-immersion-emea

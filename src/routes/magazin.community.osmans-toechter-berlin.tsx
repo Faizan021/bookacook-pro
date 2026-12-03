@@ -104,6 +104,7 @@ export const Route = createFileRoute("/magazin/community/osmans-toechter-berlin"
               contentLocation: {
                 "@type": "Restaurant",
                 name: "Osmans Töchter",
+                image: "https://speisely.de/magazin/osmans-toechter/hero-chicken-freekeh.webp?v=1",
                 priceRange: "€€-€€€",
                 servesCuisine: "Modern Anatolian & Turkish-Mediterranean",
                 address: {

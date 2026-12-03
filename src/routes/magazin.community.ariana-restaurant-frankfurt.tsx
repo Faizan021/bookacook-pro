@@ -112,6 +112,7 @@ export const Route = createFileRoute("/magazin/community/ariana-restaurant-frank
               contentLocation: {
                 "@type": "Restaurant",
                 name: "Ariana Restaurant",
+                image: "https://speisely.de/magazin/ariana-frankfurt/qabili-palau.webp",
                 address: {
                   "@type": "PostalAddress",
                   streetAddress: "Münchener Straße 48",

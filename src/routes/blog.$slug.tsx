@@ -62,26 +62,30 @@ export const Route = createFileRoute("/blog/$slug")({
             image: ogImage,
             datePublished: loaderData.date,
             dateModified: loaderData.dateModified || loaderData.date,
+            mainEntityOfPage: {
+              "@type": "WebPage",
+              "@id": canonicalUrl,
+              ...(loaderData.reviewedBy
+                ? {
+                    reviewedBy: {
+                      "@type": "Organization",
+                      name: loaderData.reviewedBy.name,
+                      url: loaderData.reviewedBy.url || "https://speisely.de/partners",
+                    },
+                  }
+                : {}),
+            },
             author: {
               "@type": "Organization",
               name: loaderData.author || "Speisely B2B Redaktion",
               url: "https://speisely.de/about",
             },
-            ...(loaderData.reviewedBy
-              ? {
-                  reviewedBy: {
-                    "@type": "Organization",
-                    name: loaderData.reviewedBy.name,
-                    url: loaderData.reviewedBy.url || "https://speisely.de/partners",
-                  },
-                }
-              : {}),
             publisher: {
               "@type": "Organization",
               name: "Speisely",
               logo: {
                 "@type": "ImageObject",
-                url: "https://speisely.de/favicon.svg",
+                url: "https://speisely.de/speisely_logo.png",
               },
             },
             url: canonicalUrl,

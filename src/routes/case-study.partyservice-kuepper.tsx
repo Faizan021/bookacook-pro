@@ -45,8 +45,43 @@ export const Route = createFileRoute("/case-study/partyservice-kuepper")({
       },
       { property: "og:image", content: "https://speisely.de/showcase-kuepper.webp" },
       { property: "og:url", content: "https://speisely.de/case-study/partyservice-kuepper" },
+      { property: "og:type", content: "article" },
     ],
     links: [{ rel: "canonical", href: "https://speisely.de/case-study/partyservice-kuepper" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "@id": "https://speisely.de/case-study/partyservice-kuepper#article",
+          headline: "Case Study: Partyservice Küpper — BBQ & Event-Catering NRW",
+          description:
+            "Case Study Partyservice Küpper: Wie Speisely mit All-Inclusive BBQ-Paketen, Event-Kalkulator und Google AI-SEO für +120% mehr Cateringanfragen sorgte.",
+          image: "https://speisely.de/showcase-kuepper.webp",
+          datePublished: "2026-09-20T10:00:00+02:00",
+          dateModified: "2026-10-25T16:00:00+02:00",
+          mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": "https://speisely.de/case-study/partyservice-kuepper",
+          },
+          author: {
+            "@type": "Organization",
+            name: "Speisely Redaktion",
+            url: "https://speisely.de/about",
+          },
+          publisher: {
+            "@type": "Organization",
+            name: "Speisely",
+            url: "https://speisely.de",
+            logo: {
+              "@type": "ImageObject",
+              url: "https://speisely.de/speisely_logo.png",
+            },
+          },
+        }),
+      },
+    ],
   }),
   component: PartyserviceKuepperCaseStudyPage,
 });

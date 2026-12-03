@@ -111,7 +111,7 @@ export const fallbackPlanners: Planner[] = [
     img: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=1200&h=900&fit=crop",
     gallery: [
       "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&fit=crop",
-      "https://images.unsplash.com/photo-1556761175-5973dc0f32b7?w=800&fit=crop",
+      "/images/event_catering_hero.webp",
     ],
     area: "DACH Region",
     address: "Friedrichstraße 200, 10117 Berlin",

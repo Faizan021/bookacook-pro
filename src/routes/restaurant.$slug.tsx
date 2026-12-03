@@ -295,7 +295,9 @@ export const Route = createFileRoute("/restaurant/$slug")({
             postalCode: dbR?.postal_code || undefined,
             addressCountry: "DE",
           },
-          servesCuisine: dbR?.seo_cuisine_target || r.tags?.[0] || "",
+          ...(dbR?.seo_cuisine_target || r.tags?.[0]
+            ? { servesCuisine: dbR?.seo_cuisine_target || r.tags?.[0] }
+            : {}),
           hasMenu: `${canonicalUrl}#menu`,
           ...(dbR?.seo_signature_dishes?.length
             ? {
@@ -304,7 +306,7 @@ export const Route = createFileRoute("/restaurant/$slug")({
                   name: "Signature Dishes",
                   itemListElement: dbR.seo_signature_dishes.map((dish: string) => ({
                     "@type": "Offer",
-                    itemOffered: { "@type": "Product", name: dish },
+                    itemOffered: { "@type": "MenuItem", name: dish },
                   })),
                 },
               }
@@ -314,7 +316,6 @@ export const Route = createFileRoute("/restaurant/$slug")({
             target: {
               "@type": "EntryPoint",
               urlTemplate: `${canonicalUrl}`,
-              inLanguage: "de-DE",
               actionPlatform: [
                 "http://schema.org/DesktopWebPlatform",
                 "http://schema.org/MobileWebPlatform",
@@ -1462,8 +1463,15 @@ function RestaurantPage() {
         surplusOfferId: i.isSurplus && activeSurplusOffer ? activeSurplusOffer.id : undefined,
       }));
       let cleanRef = "direct";
-      if (ref) {
-        const raw = ref.trim().toLowerCase();
+      let storedRef: string | null = null;
+      try {
+        storedRef = window.sessionStorage?.getItem(`speisely_ref_${slug}`) || null;
+      } catch {
+        storedRef = null;
+      }
+      const effectiveRef = ref || storedRef;
+      if (effectiveRef) {
+        const raw = effectiveRef.trim().toLowerCase();
         const sanitized = raw.replace(/[^a-z0-9\-_]/g, "").slice(0, 50);
         if (sanitized) {
           cleanRef = sanitized === "marketplace" ? "speisely_marketplace" : sanitized;

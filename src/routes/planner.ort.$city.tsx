@@ -53,6 +53,7 @@ export const Route = createFileRoute("/planner/ort/$city")({
           content:
             seoData?.meta_description || `Finde die besten Event-Planer in ${location.name}.`,
         },
+        { property: "og:url", content: canonicalUrl },
       ],
       links: [{ rel: "canonical", href: canonicalUrl }],
     };
@@ -108,10 +109,14 @@ function GeoPlannerPage() {
         item: {
           "@type": "ProfessionalService",
           name: v.name,
-          image: v.logo_url || v.banner_image_url,
+          image:
+            v.logo_url ||
+            v.banner_image_url ||
+            "https://speisely.de/images/event_catering_hero.webp",
           address: {
             "@type": "PostalAddress",
             addressLocality: location.name,
+            addressCountry: "DE",
           },
         },
       })),

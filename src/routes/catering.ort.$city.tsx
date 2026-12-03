@@ -70,6 +70,7 @@ export const Route = createFileRoute("/catering/ort/$city")({
           property: "og:description",
           content: seoData?.meta_description || defaultDesc,
         },
+        { property: "og:url", content: canonicalUrl },
       ],
       links: [{ rel: "canonical", href: canonicalUrl }],
       scripts: [
@@ -116,6 +117,10 @@ export const Route = createFileRoute("/catering/ort/$city")({
                     "@type": "FoodEstablishment",
                     name: v.business_name || v.name,
                     url: `https://speisely.de/catering/${v.slug || v.id}`,
+                    image:
+                      v.banner_image_url ||
+                      v.logo_url ||
+                      "https://speisely.de/images/office_catering_hero.webp",
                     address: {
                       "@type": "PostalAddress",
                       addressLocality: location.name,

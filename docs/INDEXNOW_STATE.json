@@ -1,8 +1,8 @@
 {
-  "lastRun": "2026-12-02T11:41:39.216Z",
+  "lastRun": "2026-12-03T11:35:22.812Z",
   "lastHttpStatus": 200,
   "totalSitemapUrls": 104,
-  "lastSubmittedCount": 21,
+  "lastSubmittedCount": 1,
   "urls": {
     "https://speisely.de": "",
     "https://speisely.de/restaurants": "",
@@ -107,6 +107,7 @@
     "https://speisely.de/planner/ort/duesseldorf": "",
     "https://speisely.de/restaurant/ort/moenchengladbach": "",
     "https://speisely.de/catering/ort/moenchengladbach": "",
-    "https://speisely.de/planner/ort/moenchengladbach": ""
+    "https://speisely.de/planner/ort/moenchengladbach": "",
+    "https://speisely.de/magazin/community/osmans-toechter-berlin": ""
   }
 }

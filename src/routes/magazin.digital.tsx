@@ -55,17 +55,49 @@ export const Route = createFileRoute("/magazin/digital")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Periodical",
-          "@id": "https://speisely.de/magazin/digital#periodical",
-          name: "Speisely Digital Magazine",
-          issn: "SPEISELY-DIGITAL-JOURNAL-2026",
-          publisher: {
-            "@type": "Organization",
-            name: "Speisely Marketplace",
-            url: "https://speisely.de",
-          },
-          description:
-            "Das führende deutsche Digital-Magazin für kuratierte Gastronomie, FoodTech und authentische Genusskultur.",
+          "@graph": [
+            {
+              "@type": "Periodical",
+              "@id": "https://speisely.de/magazin/digital#periodical",
+              name: "Speisely Digital Magazine",
+              issn: "SPEISELY-DIGITAL-JOURNAL-2026",
+              publisher: {
+                "@type": "Organization",
+                name: "Speisely Marketplace",
+                url: "https://speisely.de",
+              },
+              description:
+                "Das führende deutsche Digital-Magazin für kuratierte Gastronomie, FoodTech und authentische Genusskultur.",
+            },
+            {
+              "@type": "Article",
+              "@id": "https://speisely.de/magazin/digital#article",
+              headline: "Speisely Digital Magazine — Interaktives E-Paper & Ausgaben-Archiv",
+              description:
+                "Das offizielle E-Paper-Archiv von Speisely: Food-Dossiers, Restaurant-Reportagen und Genusskultur im responsiven 3D Digital-Magazin.",
+              image: "https://speisely.de/magazin/oktoberfest/oktoberfest_hendl_feast.jpg",
+              datePublished: "2026-08-16T10:00:00+02:00",
+              dateModified: "2026-10-26T12:00:00+01:00",
+              mainEntityOfPage: {
+                "@type": "WebPage",
+                "@id": "https://speisely.de/magazin/digital",
+              },
+              author: {
+                "@type": "Organization",
+                name: "Speisely Redaktion",
+                url: "https://speisely.de/magazin",
+              },
+              publisher: {
+                "@type": "Organization",
+                name: "Speisely",
+                url: "https://speisely.de",
+                logo: {
+                  "@type": "ImageObject",
+                  url: "https://speisely.de/speisely_logo.png",
+                },
+              },
+            },
+          ],
         }),
       },
     ],

@@ -96,6 +96,7 @@ export const Route = createFileRoute("/magazin/speisely-visits/shawarma-albaik-b
               contentLocation: {
                 "@type": "Restaurant",
                 name: "Shawarma Albaik",
+                image: "https://speisely.de/magazin/albaik/albaik-shawarma-rice-hero.webp",
                 address: {
                   "@type": "PostalAddress",
                   streetAddress: "Sonnenallee 24",

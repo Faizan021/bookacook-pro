@@ -51,6 +51,8 @@ Caterers and Event Planners receive qualified briefs and pay a fair service fee 
 - [NLWeb Schema Discovery API](${BASE}/api/ask): Natürliche Sprachsuche & strukturierte Schema.org JSON-LD Katalogabfrage für Caterer, Restaurants & Event-Planer
 - [GeoJSON Registry](${BASE}/geo.json): Geografische Koordinaten & Service-Areas
 - [Blog Hub](${BASE}/blog): Ratgeber, Trends und Branchen-Einblicke
+- [Magazin Digital Reader](${BASE}/magazin/reader): Vollbild-E-Paper Reader der Erstausgabe des Speisely Journals
+- [Magazin Ausgabe 01 (HTML)](${BASE}/magazin/edition.html): Interaktive Erstausgabe des digitalen Speisely Magazins
 - [Magazin Mediadaten](${BASE}/magazin/mediadaten): Mediadaten, Werbepakete & B2B-Spotlights für Gastronomie, POS-Systeme und HoReCa-Brands
 - [Über uns](${BASE}/about): Vision, Werte und Team hinter Speisely
 

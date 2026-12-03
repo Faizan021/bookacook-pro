@@ -121,6 +121,8 @@ export const Route = createFileRoute("/magazin/community/baba-pirzola-berlin")({
               contentLocation: {
                 "@type": "Restaurant",
                 name: "Baba Pirzola Meze & Grill",
+                image:
+                  "https://speisely.de/magazin/baba-pirzola-berlin/01_baba_pirzola_feast_table_hd.jpg?v=4",
                 address: {
                   "@type": "PostalAddress",
                   streetAddress: "Bayreuther Str. 35",
@@ -250,12 +252,18 @@ function BabaPirzolaBerlinCommunityArticle() {
                 ? "6 kuratierte Community-Aufnahmen (4:3 Studio-Grading)"
                 : "6 Curated Community Captures (4:3 Studio-Graded)"}
             </span>
-            <span className="text-forest/30" aria-hidden="true">•</span>
+            <span className="text-forest/30" aria-hidden="true">
+              •
+            </span>
             <span>Wittenbergplatz · Berlin-Schöneberg</span>
-            <span className="text-forest/30" aria-hidden="true">•</span>
+            <span className="text-forest/30" aria-hidden="true">
+              •
+            </span>
             <span className="inline-flex items-center gap-1 font-semibold text-[#A85C36]">
               <Flame className="h-3.5 w-3.5" aria-hidden="true" />
-              {isDe ? "Holzkohlegrill, Meze & Türkische Weine" : "Charcoal Grill, Meze & Turkish Wines"}
+              {isDe
+                ? "Holzkohlegrill, Meze & Türkische Weine"
+                : "Charcoal Grill, Meze & Turkish Wines"}
             </span>
           </div>
 
@@ -412,7 +420,9 @@ function BabaPirzolaBerlinCommunityArticle() {
               </div>
               <span className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full bg-[#EBF4EC] px-3.5 py-1 text-xs font-bold text-forest border border-[#7FA46B]/25">
                 <span>★</span>
-                <span>{isDe ? "Community-Favorit in Schöneberg" : "Community Favorite in Schöneberg"}</span>
+                <span>
+                  {isDe ? "Community-Favorit in Schöneberg" : "Community Favorite in Schöneberg"}
+                </span>
               </span>
             </div>
 
@@ -551,9 +561,7 @@ function BabaPirzolaBerlinCommunityArticle() {
           <section className="space-y-5">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#A85C36] block mb-1">
-                {isDe
-                  ? "Selections & Babalar Grill Spezial"
-                  : "Selections & Babalar Grill Spezial"}
+                {isDe ? "Selections & Babalar Grill Spezial" : "Selections & Babalar Grill Spezial"}
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-forest">
                 {isDe
@@ -609,7 +617,9 @@ function BabaPirzolaBerlinCommunityArticle() {
                     </p>
                   </div>
                   <span className="mt-3 block text-[10px] italic text-forest/45">
-                    {isDe ? "Aufnahme 3/6 · Selections-Holzbrett" : "Capture 3/6 · Selections Oak Board"}
+                    {isDe
+                      ? "Aufnahme 3/6 · Selections-Holzbrett"
+                      : "Capture 3/6 · Selections Oak Board"}
                   </span>
                 </figcaption>
               </figure>
@@ -634,7 +644,9 @@ function BabaPirzolaBerlinCommunityArticle() {
                     <span className="inline-flex items-center gap-1 rounded-full bg-forest/90 backdrop-blur-md text-white px-3 py-1 text-[11px] font-bold shadow-md">
                       <span>🥩</span>
                       <span>
-                        {isDe ? "Babalar Grill Spezial: Antrikot" : "Babalar Grill Spezial: Antrikot"}
+                        {isDe
+                          ? "Babalar Grill Spezial: Antrikot"
+                          : "Babalar Grill Spezial: Antrikot"}
                       </span>
                     </span>
                   </div>
@@ -665,11 +677,7 @@ function BabaPirzolaBerlinCommunityArticle() {
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E6B84A]">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
-                <span>
-                  {isDe
-                    ? "Tatlılar – Das süße Finale"
-                    : "Tatlılar – The Sweet Finale"}
-                </span>
+                <span>{isDe ? "Tatlılar – Das süße Finale" : "Tatlılar – The Sweet Finale"}</span>
               </div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-forest">
                 {isDe
@@ -720,7 +728,9 @@ function BabaPirzolaBerlinCommunityArticle() {
                     </p>
                   </div>
                   <span className="mt-3 block text-[10px] italic text-forest/45">
-                    {isDe ? "Aufnahme 5/6 · Katmer mit Pistazien" : "Capture 5/6 · Pistachio Katmer"}
+                    {isDe
+                      ? "Aufnahme 5/6 · Katmer mit Pistazien"
+                      : "Capture 5/6 · Pistachio Katmer"}
                   </span>
                 </figcaption>
               </figure>
@@ -761,7 +771,9 @@ function BabaPirzolaBerlinCommunityArticle() {
                     </p>
                   </div>
                   <span className="mt-3 block text-[10px] italic text-forest/45">
-                    {isDe ? "Aufnahme 6/6 · Fırında Sütlaç Dondurmalı" : "Capture 6/6 · Fırında Sütlaç Dondurmalı"}
+                    {isDe
+                      ? "Aufnahme 6/6 · Fırında Sütlaç Dondurmalı"
+                      : "Capture 6/6 · Fırında Sütlaç Dondurmalı"}
                   </span>
                 </figcaption>
               </figure>

@@ -86,12 +86,21 @@ export function PageHero({
             <div className="mt-8 flex flex-wrap gap-4">
               {primaryCta &&
                 (primaryCta.href ? (
-                  <Link
-                    to={primaryCta.href as any}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#b28a3c] text-white px-7 py-3.5 text-sm font-bold shadow-xl shadow-[#b28a3c]/20 transition-all hover:bg-[#9a7633] hover:scale-105"
-                  >
-                    {primaryCta.label} <ArrowRight className="h-4 w-4" />
-                  </Link>
+                  primaryCta.href.startsWith("#") ? (
+                    <a
+                      href={primaryCta.href}
+                      className="inline-flex items-center gap-2 rounded-full bg-[#b28a3c] text-white px-7 py-3.5 text-sm font-bold shadow-xl shadow-[#b28a3c]/20 transition-all hover:bg-[#9a7633] hover:scale-105"
+                    >
+                      {primaryCta.label} <ArrowRight className="h-4 w-4" />
+                    </a>
+                  ) : (
+                    <Link
+                      to={primaryCta.href as any}
+                      className="inline-flex items-center gap-2 rounded-full bg-[#b28a3c] text-white px-7 py-3.5 text-sm font-bold shadow-xl shadow-[#b28a3c]/20 transition-all hover:bg-[#9a7633] hover:scale-105"
+                    >
+                      {primaryCta.label} <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  )
                 ) : (
                   <button
                     onClick={primaryCta.onClick}
@@ -102,12 +111,21 @@ export function PageHero({
                 ))}
               {secondaryCta &&
                 (secondaryCta.href ? (
-                  <Link
-                    to={secondaryCta.href as any}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-white px-7 py-3.5 text-sm font-semibold transition-all hover:bg-white/20"
-                  >
-                    {secondaryCta.label}
-                  </Link>
+                  secondaryCta.href.startsWith("#") ? (
+                    <a
+                      href={secondaryCta.href}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-white px-7 py-3.5 text-sm font-semibold transition-all hover:bg-white/20"
+                    >
+                      {secondaryCta.label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={secondaryCta.href as any}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-white px-7 py-3.5 text-sm font-semibold transition-all hover:bg-white/20"
+                    >
+                      {secondaryCta.label}
+                    </Link>
+                  )
                 ) : (
                   <button
                     onClick={secondaryCta.onClick}

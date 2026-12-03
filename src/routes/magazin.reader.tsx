@@ -31,6 +31,7 @@ export const Route = createFileRoute("/magazin/reader")({
 function MagazineReaderPage() {
   return (
     <div className="fixed inset-0 w-screen h-screen overflow-hidden bg-[#EDEAE3] z-50 flex flex-col">
+      <h1 className="sr-only">Speisely Journal — Digital Reader (Ausgabe 01)</h1>
       <nav
         aria-label="Magazin Reader Navigation"
         className="flex items-center justify-between gap-3 px-4 py-2 bg-[#14281D] text-[#FAF8F5] text-xs font-medium border-b border-white/10 shrink-0"

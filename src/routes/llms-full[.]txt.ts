@@ -79,6 +79,9 @@ Caterers and Event Planners receive qualified briefs and pay a success-based ser
 - Event Planner Directory: ${BASE}/planner
 - Partner / Pricing Page: ${BASE}/partners
 - Blog: ${BASE}/blog
+- Magazine Digital Reader: ${BASE}/magazin/reader
+- Magazine Edition 01 (HTML): ${BASE}/magazin/edition.html
+- Magazine Media Kit: ${BASE}/magazin/mediadaten
 - About Us: ${BASE}/about
 
 ## Restaurant Storefronts

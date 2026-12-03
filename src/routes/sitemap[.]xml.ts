@@ -149,6 +149,8 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/contact", changefreq: "monthly", priority: "0.5" },
           { path: "/magazin", changefreq: "weekly", priority: "0.8" },
           { path: "/magazin/digital", changefreq: "weekly", priority: "0.9" },
+          { path: "/magazin/reader", changefreq: "monthly", priority: "0.7" },
+          { path: "/magazin/edition.html", changefreq: "monthly", priority: "0.7" },
           { path: "/magazin/mediadaten", changefreq: "weekly", priority: "0.8" },
           {
             path: "/magazin/schnitzel-schmiede",

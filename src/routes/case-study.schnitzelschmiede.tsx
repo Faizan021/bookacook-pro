@@ -42,8 +42,43 @@ export const Route = createFileRoute("/case-study/schnitzelschmiede")({
       },
       { property: "og:image", content: "https://speisely.de/slide1_schnitzel_hero.webp" },
       { property: "og:url", content: "https://speisely.de/case-study/schnitzelschmiede" },
+      { property: "og:type", content: "article" },
     ],
     links: [{ rel: "canonical", href: "https://speisely.de/case-study/schnitzelschmiede" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "@id": "https://speisely.de/case-study/schnitzelschmiede#article",
+          headline: "Case Study: Schnitzel Schmiede — 0% Provision & WhatsApp-Bestellung",
+          description:
+            "Case Study Schnitzel Schmiede MG: 1-Klick WhatsApp Bestellung, Butterschmalz-Handwerk & 0% Provision an Lieferportale.",
+          image: "https://speisely.de/slide1_schnitzel_hero.webp",
+          datePublished: "2026-08-22T10:00:00+02:00",
+          dateModified: "2026-10-15T10:00:00+02:00",
+          mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": "https://speisely.de/case-study/schnitzelschmiede",
+          },
+          author: {
+            "@type": "Organization",
+            name: "Speisely Redaktion",
+            url: "https://speisely.de/about",
+          },
+          publisher: {
+            "@type": "Organization",
+            name: "Speisely",
+            url: "https://speisely.de",
+            logo: {
+              "@type": "ImageObject",
+              url: "https://speisely.de/speisely_logo.png",
+            },
+          },
+        }),
+      },
+    ],
   }),
   component: SchnitzelschmiedeCaseStudyPage,
 });

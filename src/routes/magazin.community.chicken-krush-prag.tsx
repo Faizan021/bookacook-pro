@@ -92,6 +92,8 @@ export const Route = createFileRoute("/magazin/community/chicken-krush-prag")({
               contentLocation: {
                 "@type": "Restaurant",
                 name: "Chicken Krush",
+                image:
+                  "https://speisely.de/magazin/chicken-krush-prag/ck-hd-01-neon-emblem.webp?v=2",
                 address: {
                   "@type": "PostalAddress",
                   streetAddress: "Příčná 1632/9",

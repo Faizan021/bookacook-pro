@@ -14,6 +14,13 @@ export const Route = createFileRoute("/nutzungsbedingungen")({
           "Allgemeine Nutzungsbedingungen, Plattformhinweise und rechtliche Rahmenbedingungen für die Nutzung des Speisely Marktplatzes und Magazins.",
       },
       { name: "robots", content: "index, follow" },
+      { property: "og:title", content: "Nutzungsbedingungen & Rechtliche Hinweise — Speisely" },
+      {
+        property: "og:description",
+        content:
+          "Allgemeine Nutzungsbedingungen, Plattformhinweise und rechtliche Rahmenbedingungen für die Nutzung des Speisely Marktplatzes und Magazins.",
+      },
+      { property: "og:url", content: "https://speisely.de/nutzungsbedingungen" },
     ],
     links: [{ rel: "canonical", href: "https://speisely.de/nutzungsbedingungen" }],
   }),
