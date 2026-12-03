@@ -1091,7 +1091,7 @@ function CatererPage() {
                 <img
                   src={catererProfile.logo}
                   alt={catererProfile.name}
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-contain rounded-full"
                 />
               </div>
             )}
@@ -1130,19 +1130,19 @@ function CatererPage() {
             {/* Direct inquiry focus */}
 
             {/* Mobile Only Clean Action Buttons Bar */}
-            <div className="grid grid-cols-2 gap-2 md:hidden pt-3 border-t border-white/15 w-full max-w-md mx-auto">
+            <div className="flex flex-col min-[420px]:grid min-[420px]:grid-cols-2 gap-2.5 md:hidden pt-3 border-t border-white/15 w-full max-w-md mx-auto">
               <button
                 onClick={() => setInquiryModalOpen(true)}
-                className="w-full flex items-center justify-center gap-1.5 rounded-full bg-[#10b981] active:bg-[#10b981]/90 py-2.5 text-xs font-bold text-white shadow-md transition-all cursor-pointer"
+                className="w-full min-h-[44px] flex items-center justify-center gap-1.5 rounded-full bg-[#10b981] active:bg-[#10b981]/90 px-4 py-2.5 text-xs font-bold text-white shadow-md transition-all cursor-pointer"
               >
-                <CheckCircle2 className="h-4 w-4" />
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
                 {t("Anfrage senden", "Send request")}
               </button>
               <Dialog open={b2bOpen} onOpenChange={handleB2bOpenChange}>
                 <DialogTrigger asChild>
-                  <button className="w-full flex items-center justify-center gap-1.5 rounded-full border border-white bg-white/20 active:bg-white/30 backdrop-blur-md py-2.5 text-xs font-bold text-white shadow-md transition-all cursor-pointer">
+                  <button className="w-full min-h-[44px] flex items-center justify-center gap-1.5 rounded-full border border-white bg-white/20 active:bg-white/30 backdrop-blur-md px-4 py-2.5 text-xs font-bold text-white shadow-md transition-all cursor-pointer">
                     {t("B2B Firmen-Catering", "B2B catering")}
-                    <ChevronRight className="h-4 w-4" />
+                    <ChevronRight className="h-4 w-4 shrink-0" />
                   </button>
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-[500px] bg-[#fdfaf5] text-forest border-[#eadfce]">
