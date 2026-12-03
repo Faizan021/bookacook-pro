@@ -1651,99 +1651,72 @@ function CatererPage() {
               return (
                 <div
                   key={pkg.id || pkg.title}
-                  className={`group relative flex flex-col justify-between rounded-2xl bg-white border ${
+                  className={`group relative flex flex-col justify-between rounded-3xl bg-white border-2 ${
                     isBestseller
-                      ? "border-[#E6B84A] shadow-lg ring-2 ring-[#E6B84A]/30"
-                      : "border-[#eadfce] shadow-sm"
-                  } overflow-hidden hover:shadow-xl hover:border-forest/40 transition-all duration-300`}
+                      ? "border-[#E6B84A] shadow-xl ring-2 ring-[#E6B84A]/20"
+                      : "border-forest/10 shadow-sm"
+                  } overflow-hidden hover:shadow-xl hover:border-[#E6B84A] transition-all duration-300`}
                 >
-                  {/* Package Image Header if available */}
+                  {/* Luxury Unobstructed 4:3 Passe-Partout Food Showcase */}
                   {pkg.image_url && (
-                    <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-forest/5">
-                      <img
-                        src={pkg.image_url}
-                        alt={pkg.title}
-                        title={t(
-                          "Serviervorschlag (Symbolfoto)",
-                          "Serving suggestion (Illustrative photo)",
-                        )}
-                        className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-
-                      {/* Floating Badge on Top Left of Image */}
-                      <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                        {isBestseller ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#E6B84A] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-forest shadow-md">
-                            <Sparkles className="h-3 w-3" />
-                            {t("🔥 Bestseller", "🔥 Best Seller")}
-                          </span>
-                        ) : pkg.badge ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-black/60 backdrop-blur-md px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white border border-white/20">
-                            {pkg.badge}
-                          </span>
-                        ) : null}
-                      </div>
-
-                      {/* Guest Count Pill on Top Right */}
-                      {pkg.min_guests && (
-                        <div className="absolute top-3 right-3 rounded-full bg-white/90 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-forest shadow-sm">
-                          {t(`Ab ${pkg.min_guests} Personen`, `Min. ${pkg.min_guests} guests`)}
-                        </div>
-                      )}
-
-                      {/* Dual variety highlight pill if Live Rolex */}
-                      {pkg.id === "live-rolex-streetfood-experience" && (
-                        <div className="absolute bottom-3 left-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white text-[11px] font-semibold shadow-sm">
-                          <span>🌱 Veggie & 🍗 Chicken Rolex</span>
-                        </div>
-                      )}
-
-                      {/* Price Tag Overlay on Bottom Right of Image */}
-                      <div className="absolute bottom-3 right-3 text-right text-white">
-                        <div className="text-2xl font-bold font-display drop-shadow-md">
-                          {pkg.price_amount > 0
-                            ? `€${pkg.price_amount}`
-                            : t("Auf Anfrage", "On Request")}
-                        </div>
-                        <div className="text-[11px] text-white/90 font-medium drop-shadow-sm">
-                          {pkg.price_amount > 0
-                            ? pkg.price_type === "per_person"
-                              ? t("pro Gast", "per guest")
-                              : t("Pauschal", "flat rate")
-                            : t("Individuelles Angebot", "Custom quote")}
-                        </div>
+                    <div className="p-2.5 pb-0 bg-white">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-forest/5 border border-forest/10">
+                        <img
+                          src={pkg.image_url}
+                          alt={pkg.title}
+                          title={t(
+                            "Serviervorschlag (Symbolfoto)",
+                            "Serving suggestion (Illustrative photo)",
+                          )}
+                          className="h-full w-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                          loading="lazy"
+                        />
                       </div>
                     </div>
                   )}
 
                   <div className="p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      {!pkg.image_url && (
-                        <div className="flex items-start justify-between gap-3 mb-3">
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fdfaf5] border border-[#eadfce] text-[11px] font-bold uppercase tracking-wide text-forest/80">
+                      <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {isBestseller && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#E6B84A] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-forest shadow-xs">
+                              <Sparkles className="h-3 w-3" />
+                              {t("Bestseller", "Best Seller")}
+                            </span>
+                          )}
+                          {!isBestseller && pkg.badge && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-forest/5 border border-forest/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-forest/80">
+                              {pkg.badge}
+                            </span>
+                          )}
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fdfaf5] border border-[#eadfce] text-[11px] font-bold uppercase tracking-wide text-forest/80">
                             <ChefHat className="h-3.5 w-3.5 text-[#10b981]" />
                             {pkg.min_guests
                               ? t(`Ab ${pkg.min_guests} Personen`, `Min. ${pkg.min_guests} guests`)
                               : t("Event-Paket", "Event Package")}
                           </span>
-                          <div className="text-right">
-                            <div className="text-2xl font-bold font-display text-forest">
-                              {(pkg.price_amount ?? pkg.price) > 0
-                                ? `€${pkg.price_amount ?? pkg.price}`
-                                : t("Auf Anfrage", "On Request")}
-                            </div>
-                            <div className="text-[11px] text-forest/60 font-medium">
-                              {(pkg.price_amount ?? pkg.price) > 0
-                                ? (pkg.price_type ?? pkg.priceType) === "per_person"
-                                  ? t("pro Gast", "per guest")
-                                  : t("Pauschal", "flat rate")
-                                : t("Individuelles Angebot", "Custom quote")}
-                            </div>
+                          {pkg.id === "live-rolex-streetfood-experience" && (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-900">
+                              🌱 Veggie &amp; 🍗 Chicken Rolex
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-right shrink-0 ml-auto">
+                          <div className="text-2xl font-bold font-display text-forest">
+                            {(pkg.price_amount ?? pkg.price) > 0
+                              ? `€${pkg.price_amount ?? pkg.price}`
+                              : t("Auf Anfrage", "On Request")}
+                          </div>
+                          <div className="text-[11px] text-forest/60 font-medium">
+                            {(pkg.price_amount ?? pkg.price) > 0
+                              ? (pkg.price_type ?? pkg.priceType) === "per_person"
+                                ? t("pro Gast", "per guest")
+                                : t("Pauschal", "flat rate")
+                              : t("Individuelles Angebot", "Custom quote")}
                           </div>
                         </div>
-                      )}
+                      </div>
 
                       <h3 className="text-xl font-display font-bold text-forest group-hover:text-emerald-800 transition-colors">
                         {pkg.title}
@@ -1861,24 +1834,21 @@ function CatererPage() {
                     caption: imgItem.caption?.[lang] || imgItem.caption?.de || "",
                   })
                 }
-                className="group relative overflow-hidden rounded-2xl border border-[#eadfce] bg-white shadow-sm hover:shadow-lg transition-all duration-300 aspect-[4/3] cursor-pointer"
+                className="group relative overflow-hidden rounded-3xl border-2 border-forest/10 bg-white p-1.5 shadow-sm hover:border-[#E6B84A] hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col"
               >
-                <img
-                  src={imgItem.url}
-                  alt={imgItem.caption?.[lang] || "Catering Impression"}
-                  className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-between p-3">
-                  <div className="flex justify-end">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-black/50 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-white border border-white/30">
-                      🔍 {t("Vergrößern", "Zoom")}
-                    </span>
-                  </div>
-                  <p className="text-white text-xs font-semibold leading-snug drop-shadow-md">
-                    {imgItem.caption?.[lang] || imgItem.caption?.de || ""}
-                  </p>
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-forest/5">
+                  <img
+                    src={imgItem.url}
+                    alt={imgItem.caption?.[lang] || "Catering Impression"}
+                    className="h-full w-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                    loading="lazy"
+                  />
                 </div>
+                {(imgItem.caption?.[lang] || imgItem.caption?.de) && (
+                  <p className="px-2 pt-2 pb-1 text-[11px] sm:text-xs font-medium text-forest/80 line-clamp-2 leading-snug">
+                    {imgItem.caption?.[lang] || imgItem.caption?.de}
+                  </p>
+                )}
               </div>
             ))}
           </div>
@@ -2009,7 +1979,7 @@ function CatererPage() {
                                     "Serviervorschlag (Symbolfoto)",
                                     "Serving suggestion (Illustrative photo)",
                                   )}
-                                  className="h-20 w-20 sm:h-28 sm:w-28 object-cover rounded-lg border border-[#eadfce]/50"
+                                  className="w-24 sm:w-32 aspect-[4/3] object-cover rounded-xl border border-[#eadfce] bg-white p-0.5 shadow-xs"
                                 />
                               </div>
                             )}

@@ -61,7 +61,7 @@ export const fallbackCaterers: Caterer[] = [
       "10–300 Gäste",
     ],
     serviceCategories: ["events", "corporate", "private", "wedding"],
-    img: "/caterers/rustiko/01_pizza_parmigiana_hero.webp",
+    img: "/caterers/rustiko/01_hero_sicilian_buffet_hd.webp",
     logo: "/caterers/rustiko/logo.webp",
     status: "available",
     area: "Berlin & Brandenburg",
@@ -87,50 +87,57 @@ export const fallbackCaterers: Caterer[] = [
       {
         url: "/caterers/rustiko/01_hero_sicilian_buffet_hd.webp",
         caption: {
-          de: "Buffet-Theke voller sizilianischer Spezialitäten: Pizzette, Brioche, Lasagne, Pizza alla pala und Arancine",
-          en: "Sicilian specialty buffet counter: Pizzette, Brioche, Lasagne, Pizza alla pala, and Arancine",
+          de: "Sizilianisches Event-Buffet: Arancine, Pizza alla pala, Bruschette und handgemachte Pasta",
+          en: "Sicilian Event Buffet: Arancine, Pizza alla pala, Bruschette and Artisan Pasta",
         },
       },
       {
-        url: "/caterers/rustiko/09_fingerfood_bruschette_platte.webp",
+        url: "/caterers/rustiko/05_bruschetta_gourmet.webp",
         caption: {
-          de: "Fingerfood-Platten mit Bruschette Gourmet und frisch gefüllten Häppchen",
-          en: "Artisanal Fingerfood Platters with Gourmet Bruschette and Savory Bites",
+          de: "Bruschette Gourmet auf Marmor: Kürbis & Stracciatella, Pesto & Burrata, Mortadella & Pistazie",
+          en: "Gourmet Bruschette on Marble: Pumpkin & Stracciatella, Pesto & Burrata, Mortadella & Pistachio",
+        },
+      },
+      {
+        url: "/caterers/rustiko/02_arancinette_fingerfood_showcase.webp",
+        caption: {
+          de: "Knusprige Arancine, ofenfrische Pizzette alla Siciliana & Brioche Ravazzate",
+          en: "Crispy Arancine, Oven-Fresh Pizzette alla Siciliana & Brioche Ravazzate",
         },
       },
       {
         url: "/caterers/rustiko/01_pizza_parmigiana_hero.webp",
         caption: {
-          de: "Pizza alla pala mit gerösteten Auberginen & Kochschinken sowie Pizzette Margherita",
-          en: "Pizza alla pala with roasted eggplant & prosciutto, paired with Pizzette Margherita",
+          de: "Handwerkliche Pizza mit San-Marzano-Tomaten, Fior di Latte & frischem Basilikum",
+          en: "Artisanal Pizza with San Marzano Tomatoes, Fior di Latte & Fresh Basil",
         },
       },
       {
-        url: "/caterers/rustiko/10_fingerfood_arancine_spiesse.webp",
+        url: "/caterers/rustiko/08_tiramisu_glas.webp",
         caption: {
-          de: "Knusprige Arancine und sizilianische Fingerfood-Kreationen für Empfänge",
-          en: "Crispy Arancine and Sicilian reception fingerfood selection",
+          de: "Tiramisù im Glas mit edlem Kakao & sizilianische Ricotta-Cannoli mit Bronte-Pistazien",
+          en: "Tiramisù in Glass Jars & Sicilian Ricotta Cannoli with Bronte Pistachios",
+        },
+      },
+      {
+        url: "/caterers/rustiko/03_pizzette_siciliana.webp",
+        caption: {
+          de: "Ofenfrische Pizza-Spezialitäten mit Kirschtomaten und Rosmarin",
+          en: "Oven-fresh pizza specialties with cherry tomatoes and fresh rosemary",
         },
       },
       {
         url: "/caterers/rustiko/11_buffet_auswahl_salate.webp",
         caption: {
-          de: "Abwechslungsreiche Buffet-Auswahl mit Antipasti, Salaten und Street Food",
-          en: "Curated buffet spread with antipasti, fresh salads, and street food",
+          de: "Warmhalte-Buffet für Firmenfeiern, Tagungen und Hochzeiten bis 300 Gäste",
+          en: "Hot chafing dish buffet setup for corporate events and weddings up to 300 guests",
         },
       },
       {
-        url: "/caterers/rustiko/12_dolci_im_glas_desserts.webp",
+        url: "/caterers/rustiko/13_espresso_bar_barista.webp",
         caption: {
-          de: "Hausgemachte italienische Desserts im Glas – Tiramisù und Panna Cotta",
-          en: "Homemade Italian desserts served in glass jars – Tiramisù and Panna Cotta",
-        },
-      },
-      {
-        url: "/caterers/rustiko/04_pizza_alla_pala.webp",
-        caption: {
-          de: "Ofenfrische Pizza alla pala mit Auberginen, Mozzarella und Basilikum",
-          en: "Oven-fresh Pizza alla pala with eggplant, mozzarella, and fresh basil",
+          de: "Optional auf Wunsch: Live Espresso-Bar mit Barista vor Ort (Fiat 500)",
+          en: "Optional Live Upgrade: On-site Fiat 500 Espresso Bar with dedicated Barista",
         },
       },
     ],
@@ -142,7 +149,7 @@ export const fallbackCaterers: Caterer[] = [
         price_amount: 20,
         price_type: "per_person",
         min_guests: 10,
-        image_url: "/caterers/rustiko/09_fingerfood_bruschette_platte.webp",
+        image_url: "/caterers/rustiko/05_bruschetta_gourmet.webp",
         short_summary:
           "3–4 Sorten Häppchen nach Wahl + The Sicilian Dip Bar & Dessert (10–300 Gäste)",
         description:
@@ -162,7 +169,7 @@ export const fallbackCaterers: Caterer[] = [
         price_amount: 0,
         price_type: "on_request",
         min_guests: 10,
-        image_url: "/caterers/rustiko/11_buffet_auswahl_salate.webp",
+        image_url: "/caterers/rustiko/02_arancinette_fingerfood_showcase.webp",
         short_summary: "4–6 Sorten Häppchen + Primi, Sicilian Dips & hausgemachtes Gelato",
         description:
           "Unser beliebtestes Arrangement für Firmenevents, Hochzeiten und Sommerfeste (10–300 Gäste). Z. B. Antipasti: Arancine Ragù & Erbsen, Bruschette Gourmet · Primo: Pasta rosa · Dessert: Panna cotta und hausgemachtes Gelato – dazu Dips.",
@@ -196,7 +203,7 @@ export const fallbackCaterers: Caterer[] = [
       {
         id: "pizza-alla-pala-paket",
         title: "Pizza alla pala Paket",
-        badge: "Einzeln oder Add-on",
+        badge: "Ofenfrisch",
         price_amount: 0,
         price_type: "on_request",
         min_guests: 10,
@@ -239,7 +246,7 @@ export const fallbackCaterers: Caterer[] = [
         price_cents: 0,
         unit: "Auf Anfrage",
         serves: 1,
-        image_url: "/caterers/rustiko/10_fingerfood_arancine_spiesse.webp",
+        image_url: "/caterers/rustiko/02_arancinette_fingerfood_showcase.webp",
       },
       {
         category: "Bruschette Gourmet & Dips",
@@ -257,7 +264,7 @@ export const fallbackCaterers: Caterer[] = [
         price_cents: 0,
         unit: "Im Menü ab 20 € p.P.",
         serves: 1,
-        image_url: "/caterers/rustiko/09_fingerfood_bruschette_platte.webp",
+        image_url: "/caterers/rustiko/05_bruschetta_gourmet.webp",
       },
       {
         category: "Bruschette Gourmet & Dips",
@@ -266,7 +273,7 @@ export const fallbackCaterers: Caterer[] = [
         price_cents: 0,
         unit: "Im Paket enthalten",
         serves: 1,
-        image_url: "/caterers/rustiko/11_buffet_auswahl_salate.webp",
+        image_url: "/caterers/rustiko/01_hero_sicilian_buffet_hd.webp",
       },
       {
         category: "Pasta & Primi",
@@ -293,7 +300,7 @@ export const fallbackCaterers: Caterer[] = [
         price_cents: 0,
         unit: "Auf Anfrage",
         serves: 1,
-        image_url: "/caterers/rustiko/01_hero_sicilian_buffet_hd.webp",
+        image_url: "/caterers/rustiko/07_pasta_rosa.webp",
       },
       {
         category: "Pizza alla pala & Secondi",
@@ -302,7 +309,7 @@ export const fallbackCaterers: Caterer[] = [
         price_cents: 0,
         unit: "Auf Anfrage",
         serves: 6,
-        image_url: "/caterers/rustiko/04_pizza_alla_pala.webp",
+        image_url: "/caterers/rustiko/01_pizza_parmigiana_hero.webp",
       },
       {
         category: "Pizza alla pala & Secondi",
@@ -311,7 +318,7 @@ export const fallbackCaterers: Caterer[] = [
         price_cents: 0,
         unit: "Auf Anfrage",
         serves: 1,
-        image_url: "/caterers/rustiko/01_pizza_parmigiana_hero.webp",
+        image_url: "/caterers/rustiko/11_buffet_auswahl_salate.webp",
       },
       {
         category: "Dolci & Desserts",
@@ -329,7 +336,7 @@ export const fallbackCaterers: Caterer[] = [
         price_cents: 0,
         unit: "Auf Anfrage",
         serves: 1,
-        image_url: "/caterers/rustiko/12_dolci_im_glas_desserts.webp",
+        image_url: "/caterers/rustiko/08_tiramisu_glas.webp",
       },
       {
         category: "Live-Services & Barista-Extras",
@@ -338,7 +345,7 @@ export const fallbackCaterers: Caterer[] = [
         price_cents: 0,
         unit: "Live-Extra auf Anfrage",
         serves: 1,
-        image_url: "/caterers/rustiko/01_hero_sicilian_buffet_hd.webp",
+        image_url: "/caterers/rustiko/13_espresso_bar_barista.webp",
       },
       {
         category: "Live-Services & Barista-Extras",
@@ -347,7 +354,7 @@ export const fallbackCaterers: Caterer[] = [
         price_cents: 0,
         unit: "Live-Extra auf Anfrage",
         serves: 1,
-        image_url: "/caterers/rustiko/01_pizza_parmigiana_hero.webp",
+        image_url: "/caterers/rustiko/03_pizzette_siciliana.webp",
       },
     ],
   },
