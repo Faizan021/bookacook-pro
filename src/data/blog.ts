@@ -520,7 +520,7 @@ export const blogPosts: BlogPost[] = [
         <p><a href="/planner">Event-Planer</a> koennen ihre Dienstleistungen auf Speisely listen und direkte Anfragen von Kunden erhalten.</p>
         <h3>5. Instant Order - Lokal bestellen ohne App</h3>
         <p>Kunden entdecken lokale Restaurants ueber das <strong>Instant Order Verzeichnis</strong>.</p>
-        <p><a href="/instant-order">Jetzt entdecken auf speisely.de/instant-order</a></p>
+        <p><a href="/restaurants">Jetzt entdecken auf speisely.de/restaurants</a></p>
       `,
       en: `
         <h2>Speisely: The Food &amp; Event Marketplace for Germany</h2>
@@ -534,8 +534,8 @@ export const blogPosts: BlogPost[] = [
         <h3>4. Event Planners - Inquiries &amp; Bookings</h3>
         <p>Event planners can list their services on Speisely and receive direct inquiries from customers.</p>
         <h3>5. Instant Order - Order Locally Without an App</h3>
-        <p>Customers discover local restaurants via the <strong>Instant Order directory</strong> at speisely.de/instant-order.</p>
-        <p><a href="https://speisely.de/instant-order">Discover now at speisely.de/instant-order</a></p>
+        <p>Customers discover local restaurants via the <strong>Instant Order directory</strong> at speisely.de/restaurants.</p>
+        <p><a href="https://speisely.de/restaurants">Discover now at speisely.de/restaurants</a></p>
       `,
     },
   },
@@ -622,7 +622,7 @@ export const blogPosts: BlogPost[] = [
         <p><strong>Speisely</strong> bietet absolut faire Konditionen. Restaurants zahlen eine einfache monatliche Flatrate und koennen unbegrenzt Bestellungen abwickeln. Bei klassischen Portalen gehen oft erhebliche Umsatzanteile verloren. Mehr dazu in unserem Artikel <a href="/blog/why-become-a-partner-of-speisely">Warum Partner werden?</a></p>
         <h3>Speisely vs. Lieferando, Uber Eats &amp; Wolt</h3>
         <p>Durch die direkte Anbindung faellt keine prozentuale Bestellgebuehr an den Marktplatz an. Damit bleibt der Umsatz vollstaendig bei den Restaurants, was direkt der Qualitaet des Essens zugutekommt.</p>
-        <p>Die Zukunft der Essenslieferung ist lokal und fair: <a href="/instant-order">Jetzt lokal essen bestellen</a>. Weitere Details für Gastronomen gibt es im Beitrag <a href="/blog/restaurant-bestellen-direkt-speisely">Restaurant online direkt bestellen</a>.</p>
+        <p>Die Zukunft der Essenslieferung ist lokal und fair: <a href="/restaurants">Jetzt lokal essen bestellen</a>. Weitere Details für Gastronomen gibt es im Beitrag <a href="/blog/restaurant-bestellen-direkt-speisely">Restaurant online direkt bestellen</a>.</p>
       `,
       en: `
         <h2>Why the Market Needs New Alternatives</h2>
@@ -631,7 +631,7 @@ export const blogPosts: BlogPost[] = [
         <p><strong>Speisely</strong> offers fair conditions. Restaurants pay a simple monthly subscription for unlimited orders, while traditional platforms charge up to 30% of sales.</p>
         <h3>Speisely vs. Lieferando, Uber Eats &amp; Wolt</h3>
         <p>By connecting directly, restaurants avoid third-party commission margins on every single ticket. This ensures more revenue remains with the kitchen.</p>
-        <p>The future of food delivery is local and fair: <a href="https://speisely.de/instant-order">speisely.de/instant-order</a>.</p>
+        <p>The future of food delivery is local and fair: <a href="https://speisely.de/restaurants">speisely.de/restaurants</a>.</p>
       `,
     },
   },
@@ -789,10 +789,10 @@ export const blogPosts: BlogPost[] = [
         <h3>Wie funktioniert Speisely fuer Restaurants?</h3>
         <p>Jedes Restaurant erhaelt seinen eigenen Auftritt unter <strong>speisely.de/restaurant/ihr-name</strong>. Eingehende Bestellungen werden im integrierten <strong>Kitchen Display System (KDS)</strong> angezeigt.</p>
         <h3>Wie funktioniert Speisely fuer Kunden?</h3>
-        <p>Kunden besuchen <a href="https://speisely.de/instant-order">speisely.de/instant-order</a> und entdecken lokale Restaurants. Kein App-Download notwendig, keine erzwungene Registrierung.</p>
+        <p>Kunden besuchen <a href="https://speisely.de/restaurants">speisely.de/restaurants</a> und entdecken lokale Restaurants. Kein App-Download notwendig, keine erzwungene Registrierung.</p>
         <h3>Speisely vs. traditionelle Vermittler - Der direkte Vergleich</h3>
         <p>Durch die direkte Anbindung zahlen Restaurants keine Service- oder Vermittlungsgebuehren pro Bestellung an das Portal. Das sichert den Bestand lokaler Betriebe und unterstuetzt die Gastronomie direkt vor Ort.</p>
-        <p><a href="/instant-order">Jetzt restaurants in deiner Naehe entdecken und bestellen</a></p>
+        <p><a href="/restaurants">Jetzt restaurants in deiner Naehe entdecken und bestellen</a></p>
       `,
       en: `
         <h2>Ordering Food Directly - How Does It Work?</h2>
@@ -800,10 +800,10 @@ export const blogPosts: BlogPost[] = [
         <h3>How Does Speisely Work for Restaurants?</h3>
         <p>Every restaurant gets its own presence at <strong>speisely.de/restaurant/your-name</strong>. Incoming orders are displayed in the integrated <strong>Kitchen Display System (KDS)</strong>.</p>
         <h3>How Does Speisely Work for Customers?</h3>
-        <p>Customers visit <a href="https://speisely.de/instant-order">speisely.de/instant-order</a> and discover local restaurants. No app download needed, no forced registration.</p>
+        <p>Customers visit <a href="https://speisely.de/restaurants">speisely.de/restaurants</a> and discover local restaurants. No app download needed, no forced registration.</p>
         <h3>Speisely vs. Traditional Intermediaries - The Direct Comparison</h3>
         <p>By using direct ordering, restaurants do not lose transaction cuts to portal intermediaries. This secures the livelihood of local businesses and directly supports food spots in your community.</p>
-        <p><a href="https://speisely.de/instant-order">Discover now: speisely.de/instant-order</a></p>
+        <p><a href="https://speisely.de/restaurants">Discover now: speisely.de/restaurants</a></p>
       `,
     },
   },
@@ -895,7 +895,7 @@ export const blogPosts: BlogPost[] = [
         <h3>Die Probleme ohne KDS</h3>
         <p>In vielen Restaurants laeuft die Bestellkommunikation noch ueber Papier-Bons oder Zuruf. Das fuehrt zu Fehlern und Verzoegerungen - besonders bei hohem Online-Bestellvolumen.</p>
         <h3>Das Speisely KDS - direkt integriert</h3>
-        <p>Speisely enthaelt ein vollstaendig integriertes <strong>Kitchen Display System</strong> als Teil jedes Restaurant-Dashboards. Wenn ein Kunde ueber unseren <a href="/instant-order">Instant Order Marktplatz</a> oder den Speisely-Storefront bestellt, erscheint die Bestellung sofort im KDS der Kueche.</p>
+        <p>Speisely enthaelt ein vollstaendig integriertes <strong>Kitchen Display System</strong> als Teil jedes Restaurant-Dashboards. Wenn ein Kunde ueber unseren <a href="/restaurants">Instant Order Marktplatz</a> oder den Speisely-Storefront bestellt, erscheint die Bestellung sofort im KDS der Kueche.</p>
         <h3>Vorteile des Speisely KDS</h3>
         <ul>
           <li>Echtzeit-Anzeige aller eingehenden Bestellungen</li>

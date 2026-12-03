@@ -37,7 +37,7 @@ Caterers and Event Planners receive qualified briefs and pay a fair service fee 
 ## Key Pages
 
 - [Homepage](${BASE}): Deutschlandweite Plattform für Restaurants, Catering und Event-Planung
-- [Instant Order](${BASE}/instant-order): Restaurant-Entdeckung und direkte Essensbestellung mit 0% Provision
+- [Restaurants](${BASE}/restaurants): Restaurant-Entdeckung und direkte Essensbestellung mit 0% Provision
 - [Catering Marktplatz](${BASE}/catering): Buchen Sie Catering für Firmenfeiern, Hochzeiten und Events
 - [Catering Kosten & Mengen Rechner](${BASE}/catering/rechner): Interaktiver Event-Rechner für Speisemengen (kg), Getränkebedarf (Liter) und Budgetrahmen pro Person
 - [Event-Planer Verzeichnis](${BASE}/planner): Verifizierte Event-Planer für Feiern, Firmenjubiläen und Großveranstaltungen

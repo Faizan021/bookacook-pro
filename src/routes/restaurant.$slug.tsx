@@ -399,8 +399,8 @@ export const Route = createFileRoute("/restaurant/$slug")({
     <SiteShell>
       <div className="mx-auto max-w-3xl px-6 py-24 text-center">
         <h1 className="text-3xl font-display text-forest">Restaurant nicht gefunden</h1>
-        <Link to="/instant-order" className="mt-6 inline-block text-forest underline">
-          Zurück zu Sofort bestellen
+        <Link to="/restaurants" className="mt-6 inline-block text-forest underline">
+          Zurück zu Restaurants
         </Link>
       </div>
     </SiteShell>
@@ -1145,7 +1145,7 @@ function RestaurantPage() {
             )}
           </p>
           <Link
-            to="/instant-order"
+            to="/restaurants"
             className="inline-block mt-4 rounded-full bg-forest text-white px-6 py-3 font-semibold shadow-md hover:bg-forest/90 transition-colors"
           >
             {t("Entdecken Sie andere Restaurants", "Explore other restaurants")}
@@ -2269,7 +2269,7 @@ function RestaurantPage() {
           </Link>
         ) : (
           <Link
-            to="/instant-order"
+            to="/restaurants"
             className="inline-flex items-center gap-2 text-sm text-forest/70 hover:text-forest"
           >
             <ArrowLeft className="h-4 w-4" /> {t("Zurück", "Back")}
@@ -2735,7 +2735,10 @@ function RestaurantPage() {
                                 <img
                                   src={m.img}
                                   alt={m.name}
-                                  title={t("Serviervorschlag (Symbolfoto)", "Serving suggestion (Illustrative photo)")}
+                                  title={t(
+                                    "Serviervorschlag (Symbolfoto)",
+                                    "Serving suggestion (Illustrative photo)",
+                                  )}
                                   loading="lazy"
                                   className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                                 />
@@ -2785,7 +2788,8 @@ function RestaurantPage() {
 
           {/* Discreet Legal & Editorial Food Image Disclosure */}
           <p className="mt-8 text-center text-[10px] sm:text-[11px] text-forest/45 italic tracking-wide">
-            * {t(
+            *{" "}
+            {t(
               "Hinweis: Speisenabbildungen dienen als Serviervorschlag (Symbolfotos). Das tatsächliche Aussehen frisch zubereiteter Gerichte kann abweichen.",
               "Note: Food images are serving suggestions (symbolic photos). Actual presentation may vary.",
             )}

@@ -16,7 +16,7 @@ English: Speisely is a Germany-wide marketplace for restaurants, catering, and e
 ## Key Pages
 
 - [Homepage](https://speisely.de): Deutschlandweite Plattform für Restaurants, Catering und Event-Planung
-- [Instant Order](https://speisely.de/instant-order): Restaurant-Entdeckung und direkte Essensbestellung mit 0% Provision
+- [Restaurants](https://speisely.de/restaurants): Restaurant-Entdeckung und direkte Essensbestellung mit 0% Provision
 - [Catering Marktplatz](https://speisely.de/catering): Buchen Sie Catering für Firmenfeiern, Hochzeiten und Events
 - [Event-Planer Verzeichnis](https://speisely.de/planner): Verifizierte Event-Planer für Feiern, Firmenjubiläen und Großveranstaltungen
 - [Partner & Preise](https://speisely.de/partners): Festpreis-Modell ab 59 €/Monat für Gastronomen ohne Provisionsabzug

@@ -29,7 +29,7 @@ export function MarketplacePromiseCTA({
 
         <div className="mt-12 grid sm:grid-cols-3 gap-4 md:gap-6 max-w-4xl mx-auto">
           <Link
-            to="/instant-order"
+            to="/restaurants"
             className="flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
           >
             <UtensilsCrossed className="h-6 w-6 text-mint" />

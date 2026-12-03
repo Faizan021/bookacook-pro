@@ -10,6 +10,98 @@ type ServerEntry = {
 
 const domainCache = new Map<string, string>();
 
+const MARKETPLACE_SUBDOMAIN_PREFIXES = [
+  "/impressum",
+  "/datenschutz",
+  "/agb",
+  "/cookies",
+  "/nutzungsbedingungen",
+  "/contact",
+  "/about",
+  "/auth",
+  "/faq",
+  "/community",
+  "/pricing",
+  "/partners",
+  "/partner",
+  "/catering",
+  "/restaurant",
+  "/restaurants",
+  "/planner",
+  "/blog",
+  "/magazin",
+  "/case-study",
+  "/instant-order",
+  "/speisely",
+  "/tools",
+  "/sitemap",
+  "/robots.txt",
+  "/llms",
+  "/ai.txt",
+  "/geo.json",
+  "/.well-known",
+];
+
+function getCanonicalAppBaseUrl(): string {
+  const raw = (process.env.VITE_APP_URL || "https://speisely.de").trim().replace(/\/+$/, "");
+  return raw.replace("://www.speisely.de", "://speisely.de");
+}
+
+function getMarketplaceRedirectUrl(url: URL): string | null {
+  const p = url.pathname;
+  if (p === "/" || p === "/links" || p === "/links/") return null;
+  const matchesPrefix = MARKETPLACE_SUBDOMAIN_PREFIXES.some(
+    (prefix) => p === prefix || p.startsWith(`${prefix}/`) || p.startsWith(`${prefix}.`),
+  );
+  if (!matchesPrefix) return null;
+  const targetPath =
+    p === "/instant-order" || p === "/instant-order/"
+      ? "/restaurants"
+      : p === "/partner" || p === "/partner/"
+        ? "/partners"
+        : p;
+  return `${getCanonicalAppBaseUrl()}${targetPath}${url.search}`;
+}
+
+function rewriteTenantOffOriginLinks(
+  html: string,
+  baseUrl: string,
+  tenantBasePath: string,
+): string {
+  return html.replace(
+    /(<a\b[^>]*?\bhref=)(["'])(\/[^"']*)\2/gi,
+    (full, prefix, quote, href: string) => {
+      if (href.startsWith("//")) return full;
+      const pathOnly = href.split(/[?#]/)[0];
+      const suffix = href.slice(pathOnly.length);
+      if (pathOnly === tenantBasePath) {
+        return `${prefix}${quote}/${suffix}${quote}`;
+      }
+      if (pathOnly.startsWith(`${tenantBasePath}/`)) {
+        const sub = pathOnly.slice(tenantBasePath.length) || "/";
+        return `${prefix}${quote}${sub}${suffix}${quote}`;
+      }
+      if (
+        pathOnly === "/" ||
+        pathOnly === "/links" ||
+        pathOnly === "/links/" ||
+        pathOnly.startsWith("/assets/") ||
+        pathOnly.startsWith("/_build/") ||
+        pathOnly.startsWith("/_server/")
+      ) {
+        return full;
+      }
+      const normalizedPath =
+        pathOnly === "/instant-order" || pathOnly === "/instant-order/"
+          ? `/restaurants${suffix}`
+          : pathOnly === "/partner" || pathOnly === "/partner/"
+            ? `/partners${suffix}`
+            : href;
+      return `${prefix}${quote}${baseUrl}${normalizedPath}${quote}`;
+    },
+  );
+}
+
 let serverEntryPromise: Promise<ServerEntry> | undefined;
 
 async function getServerEntry(): Promise<ServerEntry> {
@@ -96,6 +188,11 @@ export default {
             host !== "admin.speisely.de" &&
             host !== "speisely.de";
           if (isCustomDomain || isSpeiselySubdomain) {
+            const marketplaceRedirect = getMarketplaceRedirectUrl(url);
+            if (marketplaceRedirect) {
+              return Response.redirect(marketplaceRedirect, 301);
+            }
+
             let searchColumn = "custom_domain";
             let searchValue = host;
 
@@ -182,7 +279,11 @@ export default {
           const subPath = url.pathname === "/" ? "" : url.pathname;
 
           // Dynamically import data fetchers concurrently
-          const [{ getRestaurants }, { getCaterers }, { getPlanners }] = await Promise.all([
+          const [
+            { getRestaurants, fallbackRestaurants },
+            { getCaterers, fallbackCaterers },
+            { getPlanners, fallbackPlanners },
+          ] = await Promise.all([
             import("./data/restaurants"),
             import("./data/caterers"),
             import("./data/planners"),
@@ -195,13 +296,22 @@ export default {
           ]);
 
           // Compare against slug (the URL-friendly name), not id (UUID)
-          if (restaurants.find((r) => (r.slug ?? r.id) === targetSlug))
+          if (
+            restaurants.find((r) => (r.slug ?? r.id) === targetSlug) ||
+            fallbackRestaurants.find((r) => (r.slug ?? r.id) === targetSlug)
+          ) {
             staticPath = `/restaurant/${targetSlug}${subPath}`;
-          else if (caterers.find((r) => (r.slug ?? r.id) === targetSlug))
+          } else if (
+            caterers.find((r) => (r.slug ?? r.id) === targetSlug) ||
+            fallbackCaterers.find((r) => (r.slug ?? r.id) === targetSlug)
+          ) {
             staticPath = `/catering/${targetSlug}${subPath}`;
-          else if (planners.find((r) => (r.slug ?? r.id) === targetSlug))
+          } else if (
+            planners.find((r) => (r.slug ?? r.id) === targetSlug) ||
+            fallbackPlanners.find((r) => (r.slug ?? r.id) === targetSlug)
+          ) {
             staticPath = `/planner/${targetSlug}${subPath}`;
-          else {
+          } else {
             // Final fallback: treat the subdomain itself as a catering slug
             staticPath = `/catering/${targetSlug}${subPath}`;
           }
@@ -227,8 +337,9 @@ export default {
           const parts = fullRewrittenPath.split("/");
           const tenantBasePath = parts.length >= 3 ? `/${parts[1]}/${parts[2]}` : fullRewrittenPath;
           const html = await finalResponse.text();
-          const baseUrl = process.env.VITE_APP_URL || "https://www.speisely.de";
-          const injected = html.replace(
+          const baseUrl = getCanonicalAppBaseUrl();
+          const withTenantLinks = rewriteTenantOffOriginLinks(html, baseUrl, tenantBasePath);
+          const injected = withTenantLinks.replace(
             "<script",
             `<script>window.__TENANT_PATH__=${JSON.stringify(tenantBasePath)}; window.__TSS_SERVER_BASE_URL__=${JSON.stringify(baseUrl)};</script>\n<script`,
           );

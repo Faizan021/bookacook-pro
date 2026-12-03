@@ -1,4 +1,4 @@
-# Speisely — Daily Search Central & Growth Action Brief (2026-12-02)
+# Speisely — Daily Search Central & Growth Action Brief (2026-12-03)
 
 > **Automatisiert erzeugt durch:** `npm run check:seo:daily`  
 > **Mandat:** Tägliche Prüfung gemäß `AGENTS.md` Abschnitt 12
@@ -7,11 +7,23 @@
 
 ## 0. Neu seit letztem Check
 
-- ✅ Keine neuen Google-, Bing- oder Industry-Meldungen seit dem letzten Lauf.
+- 🆕 **Search Engine Roundtable:** [Gemini 4 Powers Google Search Live](https://www.seroundtable.com/google-search-live-gemini-4-42668.html) (`2026-12-02`)
+- 🆕 **Search Engine Roundtable:** [Google Search Consolidated Some Of Its AI Documentation](https://www.seroundtable.com/google-search-consolidated-ai-documentation-42667.html) (`2026-12-02`)
+- 🆕 **Search Engine Roundtable:** [Daily Search Forum Recap: December 2, 2026](https://www.seroundtable.com/recap-12-02-2026-42659.html) (`2026-12-02`)
+- 🆕 **Search Engine Roundtable:** [23 Years Covering The Search Industry](https://www.seroundtable.com/23-years-old-42529.html) (`2026-12-02`)
+- 🆕 **Search Engine Roundtable:** [Google AI Overviews For Brands & Its Reputation Management Concerns](https://www.seroundtable.com/google-ai-overviews-reputation-management-42635.html) (`2026-12-02`)
 
 ## 0b. Update-Entscheidungsmatrix (Benefit · Demerit · System-Alignment)
 
-- ✅ Keine neuen Meldungen zu bewerten — bestehende Architektur & **7-Tage Anti-Churn Gate** laufen stabil.
+> Pflichtprüfung vor jeder Umsetzung gemäß `AGENTS.md` §12 (kein blindes Kopieren von Trends):
+
+| Update | Nützlicher Benefit für Speisely? | Demerit / Risiko (Churn, Bloat, Spam)? | System-Alignment Urteil |
+| :--- | :--- | :--- | :---: |
+| 📰 Search Engine Roundtable: [Gemini 4 Powers Google Search Live](https://www.seroundtable.com/google-search-live-gemini-4-42668.html) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |
+| 📰 Search Engine Roundtable: [Google Search Consolidated Some Of Its AI Documentation](https://www.seroundtable.com/google-search-consolidated-ai-documentation-42667.html) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |
+| 📰 Search Engine Roundtable: [Daily Search Forum Recap: December 2, 2026](https://www.seroundtable.com/recap-12-02-2026-42659.html) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |
+| 📰 Search Engine Roundtable: [23 Years Covering The Search Industry](https://www.seroundtable.com/23-years-old-42529.html) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |
+| 📰 Search Engine Roundtable: [Google AI Overviews For Brands & Its Reputation Management Concerns](https://www.seroundtable.com/google-ai-overviews-reputation-management-42635.html) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |
 
 ---
 
@@ -61,23 +73,23 @@ Letzte abgeschlossene Updates:
 
 ## 3c. AI Search & Industry News (Search Engine Roundtable)
 
-- `2026-12-01` — [Daily Search Forum Recap: December 1, 2026](https://www.seroundtable.com/recap-12-01-2026-42653.html)
-  > Here is a recap of what happened in the search forums today, through the eyes of the Search Engine Roundtable and other search forums on the web. It's here, we got the Google AI Mode, AI Overview click data in Google Search Console, with query groups...
-- `2026-12-01` — [Google Search Console Generative Al Click, Query & Impression Share Data](https://www.seroundtable.com/google-search-console-generative-ai-data-42650.html)
-  > I told you it was coming and it is now here, Google Search Console has not only just given us click data for the Search Console Generative AI features report, we are also getting query groups, and AI impression share data. And yes, this is also for the cross-property dashboard for web, social, and video search performance.
-- `2026-12-01` — [Google Search Console Cross Property Dashboard For Web, Social & Video](https://www.seroundtable.com/google-search-console-cross-property-dashboard-42649.html)
-  > Google is rolling out a new cross property dashboard that combines your web properties with your social and video content properties into one. This will let you "measure AI Search performance across web, social, and video platforms" in one place, Google wrote.
-- `2026-12-01` — [Google Search Profiles Goes Global With Insights](https://www.seroundtable.com/google-search-profiles-goes-global-with-insights-42648.html)
-  > We know Google rolled out Google Search Profiles globally over a week ago, but it has now officially announced it. Along with that, Google also released Search Profiles insights and analytics data to all users.
-- `2026-12-01` — [Google Favorites Combines Preferred Sources & Follow Features](https://www.seroundtable.com/google-favorites-combines-preferred-sources-and-follow-42647.html)
-  > Google has now replaced the preferred sources feature within Google Search and the follow feature within Google Discover with a single feature named Favorites. Favorites is now how you follow a publisher or creator across Google Search, Top Stories, AI Mode, Google Discover, etc.
+- `2026-12-02` — [Gemini 4 Powers Google Search Live](https://www.seroundtable.com/google-search-live-gemini-4-42668.html)
+  > Google announced Gemini 4 Live today and it is already powering Google Search Live. Google said this adds multimodal output to voice conversations, and it will roll out globally over the coming weeks.
+- `2026-12-02` — [Google Search Consolidated Some Of Its AI Documentation](https://www.seroundtable.com/google-search-consolidated-ai-documentation-42667.html)
+  > Google has been busy updating its Google Search developer documentation on AI guidance and AI Search features. Some of those are about the new click and CTR data in the Search Console reports and some are to consolidate the documentation to clean up some of its older content.
+- `2026-12-02` — [Daily Search Forum Recap: December 2, 2026](https://www.seroundtable.com/recap-12-02-2026-42659.html)
+  > Here is a recap of what happened in the search forums today, through the eyes of the Search Engine Roundtable and other search forums on the web. Today I celebrate 23 years of writing about search...
+- `2026-12-02` — [23 Years Covering The Search Industry](https://www.seroundtable.com/23-years-old-42529.html)
+  > Today marks the 23rd anniversary of when I started this site, the Search Engine Roundtable. I was 23 years old when I started this site, compiling what the search community and search industry were talking about, and for half of my life now, I've been doing the same thing, day in and day out.
+- `2026-12-02` — [Google AI Overviews For Brands & Its Reputation Management Concerns](https://www.seroundtable.com/google-ai-overviews-reputation-management-42635.html)
+  > As you know, Google is showing AI Overviews for brand names now, often and they almost always show up on the right side. But did you know these AI Overviews sometimes don't say the most positive things about your brand?
 
 ---
 
 ## 4. Live Search Console Telemetry
 
-- **Zeitraum:** `2026-11-02` bis `2026-11-30`
-- **Web Search Gesamt:** **4 Klicks** | **476 Impressionen**
+- **Zeitraum:** `2026-11-03` bis `2026-12-01`
+- **Web Search Gesamt:** **4 Klicks** | **491 Impressionen**
 - **Multimodal / Google Lens (`webMultimodal`):** **0 Klicks** | **0 Impressionen**
 - **Instagram Platform Property (`@speisely`):** Verknüpft / Daten erscheinen binnen ~48h
 - **Branded vs. Non-Branded:** Noch nicht für diese Domain freigeschaltet (abwarten)
@@ -85,7 +97,7 @@ Letzte abgeschlossene Updates:
 ## 4b. Live Bing Webmaster Telemetry
 
 - **28d Traffic:** **2 Klicks** | **121 Impressionen**
-- **Index & Crawl (2026-12-01):** 57 Seiten im Index · 146 gecrawlt · 12 Crawl-Fehler
+- **Index & Crawl (2026-12-02):** 57 Seiten im Index · 74 gecrawlt · 12 Crawl-Fehler
 - **Top Queries:** `baba pirzola` (0K / 39I), `speisely` (2K / 20I), `haus spaas mönchengladbach` (0K / 13I), `lumara cafe berlin` (0K / 6I), `catering preise` (0K / 5I)
 
 ## 4c. Google URL Inspection (Core Money Pages)
@@ -95,7 +107,7 @@ Letzte abgeschlossene Updates:
 | `/` | **PASS** | Submitted and indexed | `2026-11-28` | ✅ |
 | `/catering/halal` | **PASS** | Submitted and indexed | `2026-11-18` | ✅ |
 | `/catering/rechner` | **PASS** | Submitted and indexed | `2026-11-18` | ✅ |
-| `/catering/ort/berlin` | **PASS** | Submitted and indexed | `2026-11-16` | ✅ |
+| `/catering/ort/berlin` | **PASS** | Submitted and indexed | `2026-12-02` | ✅ |
 | `/catering/ort/muenchen` | **PASS** | Submitted and indexed | `2026-11-18` | ✅ |
 | `/blog/catering-meetings-seminare-berlin` | **PASS** | Submitted and indexed | `2026-11-13` | ✅ |
 

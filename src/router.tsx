@@ -18,6 +18,9 @@ function createAppHistory() {
     // Extract base tenant path (e.g., /restaurant/schnitzel-schmiede)
     const parts = tenantPath.split("/");
     const baseTenantPath = parts.length >= 3 ? `/${parts[1]}/${parts[2]}` : tenantPath;
+    const canonicalBase = baseUrl
+      .replace("://www.speisely.de", "://speisely.de")
+      .replace(/\/+$/, "");
 
     const history = createBrowserHistory({
       parseLocation: () => {
@@ -37,12 +40,24 @@ function createAppHistory() {
         );
       },
       createHref: (path: string) => {
-        if (path === baseTenantPath) {
-          return "/";
+        const pathOnly = path.split(/[?#]/)[0];
+        const suffix = path.slice(pathOnly.length);
+        if (pathOnly === baseTenantPath || pathOnly === "/") {
+          return `/${suffix}`;
         }
-        if (path.startsWith(baseTenantPath)) {
-          const sub = path.slice(baseTenantPath.length);
-          return sub || "/";
+        if (pathOnly.startsWith(`${baseTenantPath}/`)) {
+          const sub = pathOnly.slice(baseTenantPath.length) || "/";
+          return `${sub}${suffix}`;
+        }
+        if (pathOnly === "/links" || pathOnly === "/links/") {
+          return path;
+        }
+        if (path.startsWith("/") && !path.startsWith("//")) {
+          const normalized =
+            pathOnly === "/instant-order" || pathOnly === "/instant-order/"
+              ? `/restaurants${suffix}`
+              : path;
+          return `${canonicalBase}${normalized}`;
         }
         return path;
       },

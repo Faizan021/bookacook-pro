@@ -386,7 +386,7 @@ function BlogPostPage() {
                       ? "/planner"
                       : post.category === "Company"
                         ? "/partners"
-                        : "/instant-order"
+                        : "/restaurants"
                 }
                 onClick={() =>
                   trackEvent("related_service_cta_clicked", {

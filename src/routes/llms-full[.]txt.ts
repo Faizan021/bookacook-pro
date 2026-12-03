@@ -74,7 +74,7 @@ Caterers and Event Planners receive qualified briefs and pay a success-based ser
 ## Key Pages
 
 - Homepage: ${BASE}
-- Instant Order (restaurant discovery): ${BASE}/instant-order
+- Restaurants (restaurant discovery): ${BASE}/restaurants
 - Catering Marketplace: ${BASE}/catering
 - Event Planner Directory: ${BASE}/planner
 - Partner / Pricing Page: ${BASE}/partners

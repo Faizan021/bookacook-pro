@@ -173,7 +173,9 @@ export const getGeoPageData = createServerFn({ method: "GET" })
           (data.citySlug && /m[üu]nchen|muenchen/i.test(data.citySlug));
         if (isMuenchen) {
           hasLocalVendors = true;
-          if (!vendors.some((v) => (v.slug || v.id || "").toLowerCase() === "kampala-rolex-germany")) {
+          if (
+            !vendors.some((v) => (v.slug || v.id || "").toLowerCase() === "kampala-rolex-germany")
+          ) {
             vendors.unshift({
               id: "kampala-rolex-germany",
               name: "Kampala Rolex Germany",
@@ -245,11 +247,47 @@ export const getGeoPageData = createServerFn({ method: "GET" })
       console.error("Vendor fetch error in getGeoPageData:", vErr);
     }
 
+    const supabaseBaseUrl = (process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || "")
+      .trim()
+      .replace(/\/+$/, "");
+
+    const resolveStorefrontAsset = (raw?: string | null): string | null => {
+      if (!raw) return raw ?? null;
+      const trimmed = raw.trim();
+      if (!trimmed) return null;
+      if (
+        trimmed.startsWith("http://") ||
+        trimmed.startsWith("https://") ||
+        trimmed.startsWith("/") ||
+        trimmed.startsWith("data:")
+      ) {
+        return trimmed;
+      }
+      return supabaseBaseUrl
+        ? `${supabaseBaseUrl}/storage/v1/object/public/storefront-assets/${trimmed}`
+        : trimmed;
+    };
+
+    if (vendors.length > 0) {
+      vendors = vendors.map((v) => ({
+        ...v,
+        logo_url: resolveStorefrontAsset(v.logo_url),
+        banner_image_url: resolveStorefrontAsset(v.banner_image_url),
+      }));
+    }
+
     // 4. Quality Evaluation: Only index core strategic hubs OR cities with real local supply.
     // Return 404 (not cached) when an unknown slug is neither a DB German location, core/crosslink hub, SEO page, nor local vendor city.
     const isCoreHub = CORE_GEO_HUBS.some((h) => h.slug === asciiSlug);
     const isKnownSecondaryHub = asciiSlug === "stuttgart";
-    if (!locErr && !location && !isCoreHub && !isKnownSecondaryHub && !seoData && !hasLocalVendors) {
+    if (
+      !locErr &&
+      !location &&
+      !isCoreHub &&
+      !isKnownSecondaryHub &&
+      !seoData &&
+      !hasLocalVendors
+    ) {
       return {
         indexStatus: "404" as const,
         location: null,
@@ -343,13 +381,17 @@ export const getValidGeoLocations = createServerFn({ method: "GET" }).handler(as
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
       // 1. Fetch active cities that genuinely have published local supply per vertical
-      const [{ data: resCities }, { data: catCities }, { data: planCities }, { fallbackRestaurants }] =
-        await Promise.all([
-          supabaseAdmin.from("restaurants").select("city").eq("is_published", true),
-          supabaseAdmin.from("caterers").select("city"),
-          supabaseAdmin.from("planners").select("city"),
-          import("@/data/restaurants"),
-        ]);
+      const [
+        { data: resCities },
+        { data: catCities },
+        { data: planCities },
+        { fallbackRestaurants },
+      ] = await Promise.all([
+        supabaseAdmin.from("restaurants").select("city").eq("is_published", true),
+        supabaseAdmin.from("caterers").select("city"),
+        supabaseAdmin.from("planners").select("city"),
+        import("@/data/restaurants"),
+      ]);
 
       const validEntriesMap = new Map<string, { path: string; label: string }>();
 

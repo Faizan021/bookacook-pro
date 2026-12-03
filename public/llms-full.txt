@@ -9,7 +9,7 @@ Deutsch: Speisely ist ein deutschlandweiter Marktplatz für Restaurants, Caterin
 ## 1. Directory Structure & Key Pages
 
 - Homepage: https://speisely.de
-- Instant Order (restaurant discovery): https://speisely.de/instant-order
+- Restaurants (restaurant discovery): https://speisely.de/restaurants
 - Catering Marketplace: https://speisely.de/catering
 - Event Planner Directory: https://speisely.de/planner
 - Partner / Pricing Page: https://speisely.de/partners

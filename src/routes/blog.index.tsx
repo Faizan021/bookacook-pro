@@ -109,11 +109,11 @@ function BlogIndex() {
               {tt("Für Partner / Preise", "For Partners / Pricing")}
             </Link>
             <Link
-              to="/instant-order"
+              to="/restaurants"
               onClick={() =>
                 trackEvent("nav_cta_clicked", {
                   location: "blog_index_footer",
-                  destination: "instant-order",
+                  destination: "restaurants",
                 })
               }
               className="rounded-full bg-cream text-forest border border-forest/20 px-6 py-2.5 text-xs font-semibold hover:bg-forest hover:text-white transition"
