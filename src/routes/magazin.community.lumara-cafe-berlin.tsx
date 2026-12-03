@@ -112,6 +112,8 @@ export const Route = createFileRoute("/magazin/community/lumara-cafe-berlin")({
               contentLocation: {
                 "@type": "Restaurant",
                 name: "Lumara Café",
+                image:
+                  "https://speisely.de/magazin/lumara-cafe-berlin/lumara_table_spread.webp?v=1",
                 url: "https://lumara-cafe.de",
                 telephone: "+49 30 628 59 260",
                 priceRange: "€€",
@@ -173,6 +175,8 @@ export const Route = createFileRoute("/magazin/community/lumara-cafe-berlin")({
               about: {
                 "@type": "FoodEstablishment",
                 name: "Lumara Café",
+                image:
+                  "https://speisely.de/magazin/lumara-cafe-berlin/lumara_table_spread.webp?v=1",
                 servesCuisine: "Mediterraner Brunch & Specialty Coffee",
                 address: {
                   "@type": "PostalAddress",
@@ -693,38 +697,22 @@ function LumaraCafeArticlePage() {
 
             <div className="space-y-2">
               <p className="font-bold text-[#E6B84A] uppercase text-xs font-mono tracking-wider flex items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-[#E6B84A]" />
-                {isDe ? "Kontakt & Reservierung" : "Contact & Reservations"}
+                {isDe ? "Brunch & Catering via Speisely" : "Brunch & Catering via Speisely"}
               </p>
               <p className="leading-snug">
-                Telefon:{" "}
-                <a
-                  href="tel:+493062859260"
+                <Link
+                  to="/catering/ort/$city"
+                  params={{ city: "berlin" }}
                   className="text-[#E6B84A] underline font-bold hover:text-white"
                 >
-                  +49 30 628 59 260
-                </a>
+                  {isDe
+                    ? "Brunch- & Event-Catering in Berlin über Speisely anfragen →"
+                    : "Inquire Berlin brunch & event catering via Speisely →"}
+                </Link>
                 <br />
-                Web:{" "}
-                <a
-                  href="https://lumara-cafe.de"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#E6B84A] underline font-bold hover:text-white"
-                >
-                  lumara-cafe.de
-                </a>{" "}
-                · Instagram:{" "}
-                <a
-                  href="https://www.instagram.com/lumara.cafe/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#E6B84A] underline font-bold hover:text-white"
-                >
-                  @lumara.cafe
-                </a>
-                <br />
-                {isDe ? "Walk-ins herzlich willkommen" : "Walk-ins warmly welcome"}
+                <span className="text-white/80 text-xs mt-1 block">
+                  {isDe ? "Walk-ins willkommen · @lumara.cafe" : "Walk-ins welcome · @lumara.cafe"}
+                </span>
               </p>
             </div>
           </div>

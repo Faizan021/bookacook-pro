@@ -150,6 +150,8 @@ export const Route = createFileRoute("/magazin/speisely-visits/nadir-gullu-bakla
               about: {
                 "@type": "FoodEstablishment",
                 name: "Nadir Güllü Baklava München",
+                image:
+                  "https://speisely.de/magazin/nadir-gullu/nadir-gullu-havuc-dilimi-landscape.webp",
                 servesCuisine: "Baklava & Türkische Pâtisserie",
                 address: {
                   "@type": "PostalAddress",
@@ -673,19 +675,18 @@ function NadirGulluArticlePage() {
 
             <div className="space-y-2">
               <p className="font-bold text-[#E6B84A] uppercase text-xs font-mono tracking-wider">
-                {isDe ? "Onlineshop & Deutschlandweiter Versand" : "Online Shop & Delivery"}
+                {isDe ? "Catering & Anfragen in München" : "Munich Inquiries via Speisely"}
               </p>
               <p className="leading-snug">
-                Online bestellbar über{" "}
-                <a
-                  href="https://nadirgullubaklava.de"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to="/catering/ort/$city"
+                  params={{ city: "muenchen" }}
                   className="text-[#E6B84A] underline font-bold hover:text-white"
                 >
-                  nadirgullubaklava.de
-                </a>{" "}
-                mit Frische-Garantie in ganz Deutschland.
+                  {isDe
+                    ? "Dessert- & Event-Catering in München über Speisely anfragen →"
+                    : "Request Munich event catering via Speisely →"}
+                </Link>
               </p>
             </div>
           </div>

@@ -94,6 +94,7 @@ export const Route = createFileRoute("/magazin/community/haus-spaas-moenchenglad
           contentLocation: {
             "@type": "Restaurant",
             name: "Haus Spaas",
+            image: "https://speisely.de/slide1_schnitzel_hero.webp",
             address: {
               "@type": "PostalAddress",
               streetAddress: "Von-Groote-Straße 125",
@@ -149,14 +150,14 @@ function HausSpaasArticlePage() {
           <h1 className="text-3xl sm:text-5xl font-serif font-extrabold text-forest tracking-tight leading-[1.15] mb-4">
             {tt(
               "Das ehrliche Handwerk der heißen Pfanne: Haus Spaas im Porträt",
-              "The Honest Craft of the Sizzling Pan: Haus Spaas in Profile"
+              "The Honest Craft of the Sizzling Pan: Haus Spaas in Profile",
             )}
           </h1>
 
           <p className="text-base sm:text-xl font-serif text-forest/80 leading-relaxed max-w-3xl mb-6">
             {tt(
               "Hinter den Ziegelmauern an der Von-Groote-Straße bewahrt das Traditionsgasthaus, was vielen modernen Lokalen abhandengekommen ist: unaufgeregte Herzlichkeit, handgeklopfte Pfannenschnitzel und die Seele eines echten Niederrheiner Treffpunkts.",
-              "Behind the brick walls on Von-Groote-Straße, this traditional inn preserves what many modern venues have lost: quiet hospitality, hand-tenderized pan schnitzels, and the authentic soul of a Lower Rhine gathering place."
+              "Behind the brick walls on Von-Groote-Straße, this traditional inn preserves what many modern venues have lost: quiet hospitality, hand-tenderized pan schnitzels, and the authentic soul of a Lower Rhine gathering place.",
             )}
           </p>
 
@@ -182,7 +183,7 @@ function HausSpaasArticlePage() {
             <strong>{tt("Transparenzhinweis:", "Editorial Disclosure:")}</strong>{" "}
             {tt(
               "Dieser Beitrag ist ein Speisely Partner-Porträt. Die Angaben zu Spezialitäten, Wirtshaus-Tradition und Catering wurden in redaktioneller Abstimmung mit dem Betrieb zusammengestellt.",
-              "This article is a Speisely Partner Feature. Details regarding culinary craft, specialties, and event catering were compiled in direct editorial collaboration with the venue."
+              "This article is a Speisely Partner Feature. Details regarding culinary craft, specialties, and event catering were compiled in direct editorial collaboration with the venue.",
             )}
           </div>
         </header>
@@ -199,7 +200,7 @@ function HausSpaasArticlePage() {
             <figcaption className="pt-2 px-2 text-center text-xs text-forest/70 font-serif italic">
               {tt(
                 "Goldgelb soufflierte Panade: Das Schweineschnitzel im Haus Spaas wird von Hand geklopft und frisch in der Pfanne zubereitet.",
-                "Golden-brown soufflé crust: Pork schnitzel at Haus Spaas is tenderized by hand and prepared fresh in the pan."
+                "Golden-brown soufflé crust: Pork schnitzel at Haus Spaas is tenderized by hand and prepared fresh in the pan.",
               )}
             </figcaption>
           </figure>
@@ -212,19 +213,19 @@ function HausSpaasArticlePage() {
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest leading-snug">
               {tt(
                 "Der Klang der Küche: Wo das Plattiereisen den Takt angibt",
-                "The Sound of the Kitchen: Where the Tenderizing Mallet Sets the Rhythm"
+                "The Sound of the Kitchen: Where the Tenderizing Mallet Sets the Rhythm",
               )}
             </h2>
             <p>
               {tt(
                 "Es gibt Lokale, die man nicht nach der Speisekarte beurteilt, sondern nach dem Geräusch, das einen beim Eintreten empfängt. Im Haus Spaas an der Von-Groote-Straße ist es das charakteristische, dumpfe Schlagen des Plattiereisens auf den massiven Holztischen der Küche. Ein Klang, der in der heutigen Gastronomie selten geworden ist – denn hier wird nicht aus dem Tiefkühlbeutel geschöpft, sondern Fleisch Stück für Stück von Hand vorbereitet.",
-                "There are establishments you do not judge by a printed menu, but by the sound that greets you as you walk in. At Haus Spaas on Von-Groote-Straße, it is the rhythmic thud of the tenderizing mallet on the wooden prep tables of the kitchen. A sound that has grown rare in modern gastronomy—because here, meals are never scooped from frozen pre-packs, but prepared by hand cut by cut."
+                "There are establishments you do not judge by a printed menu, but by the sound that greets you as you walk in. At Haus Spaas on Von-Groote-Straße, it is the rhythmic thud of the tenderizing mallet on the wooden prep tables of the kitchen. A sound that has grown rare in modern gastronomy—because here, meals are never scooped from frozen pre-packs, but prepared by hand cut by cut.",
               )}
             </p>
             <p>
               {tt(
                 "Vorne, direkt hinter der schweren Eingangstür, dominiert die klassische rheinische Schankstube: Dunkles Holz, polierte Gläser und ein Zapfhahn, der das bernsteinfarbene Hannen Alt mit cremigem Schaum ins Glas befördert. Hier trifft sich die Nachbarschaft auf das erste Bier nach der Schicht. Weiter hinten breitet sich der gemütliche Gastraum aus – beleuchtet vom warmen Schein der Schirmlampen, getragen von schweren Deckenbalken und gefüllt mit dem unverkennbaren Wohlgeruch frisch gebratener Hausmannskost.",
-                "In the front, right behind the heavy door, the classic Rhenish pub counter takes center stage: dark wood, polished glassware, and a tap pouring amber Hannen Alt with a creamy crown. Neighbors gather here for an evening drink, while further back, the warm dining room unfolds under rustic wooden ceiling beams and lampshades."
+                "In the front, right behind the heavy door, the classic Rhenish pub counter takes center stage: dark wood, polished glassware, and a tap pouring amber Hannen Alt with a creamy crown. Neighbors gather here for an evening drink, while further back, the warm dining room unfolds under rustic wooden ceiling beams and lampshades.",
               )}
             </p>
           </section>
@@ -240,7 +241,7 @@ function HausSpaasArticlePage() {
             <figcaption className="pt-2 px-2 text-center text-xs text-forest/70 font-serif italic">
               {tt(
                 "Traditioneller Ziegelbau an der Von-Groote-Straße 125: Authentische rheinische Wirtshauskultur in Mönchengladbach-Bettrath.",
-                "Traditional red-brick building at Von-Groote-Straße 125: Authentic Rhenish tavern culture in Mönchengladbach-Bettrath."
+                "Traditional red-brick building at Von-Groote-Straße 125: Authentic Rhenish tavern culture in Mönchengladbach-Bettrath.",
               )}
             </figcaption>
           </figure>
@@ -250,13 +251,13 @@ function HausSpaasArticlePage() {
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest leading-snug">
               {tt(
                 "Frische verlangt Geduld: Eine Küche des bewussten Entschleunigens",
-                "Freshness Demands Patience: A Kitchen of Intentional Deceleration"
+                "Freshness Demands Patience: A Kitchen of Intentional Deceleration",
               )}
             </h2>
             <p>
               {tt(
                 "Das kulinarische Zentrum des Hauses ist und bleibt das handgeklopfte Schweineschnitzel in seinen unverwechselbaren Spezial-Variationen:",
-                "The culinary center of the house remains the hand-tenderized pork schnitzel in its distinctive house specialties:"
+                "The culinary center of the house remains the hand-tenderized pork schnitzel in its distinctive house specialties:",
               )}
             </p>
 
@@ -272,7 +273,7 @@ function HausSpaasArticlePage() {
                 <p className="text-xs text-forest/80 leading-relaxed">
                   {tt(
                     "Herzhaft gefüllt mit würzigem Landschinken, zart schmelzendem Gouda und feinen Kräutern – serviert mit krossen Schmalz-Bratkartoffeln und Speck.",
-                    "Heartily filled with country ham, melted Gouda, and fine herbs—served with golden skillet potatoes and crisp bacon."
+                    "Heartily filled with country ham, melted Gouda, and fine herbs—served with golden skillet potatoes and crisp bacon.",
                   )}
                 </p>
               </div>
@@ -287,7 +288,7 @@ function HausSpaasArticlePage() {
                 <p className="text-xs text-forest/80 leading-relaxed">
                   {tt(
                     "Goldgelb soufflierte Panade, überbacken mit sautierten Champignons, geschmorten Zwiebeln und einer kräftig eingekochten Bratensauce.",
-                    "Soufflé-crusted schnitzel topped with sautéed button mushrooms, braised onions, and a rich, slow-simmered reduction sauce."
+                    "Soufflé-crusted schnitzel topped with sautéed button mushrooms, braised onions, and a rich, slow-simmered reduction sauce.",
                   )}
                 </p>
               </div>
@@ -296,7 +297,7 @@ function HausSpaasArticlePage() {
             <p>
               {tt(
                 "Dass jedes Gericht à la minute durch die heiße Pfanne wandert, spürt man nicht nur an der lockeren Panade – es prägt auch den Rhythmus des Hauses. An Tagen, an denen alle Tische bis auf den letzten Platz besetzt sind, spürt der Gast die Konsequenz echter Frischeküche: Hier wird nichts auf Vorrat vorgebraten. Wer im Haus Spaas Platz nimmt, entscheidet sich bewusst für eine traditionelle Wirtshauskultur, bei der das Gespräch am Tisch und das kühle Hannen Alt die Zeit bis zum dampfenden Teller angenehm verkürzen.",
-                "Every dish is cooked à la minute in the pan, evident in the light, airy breading. When the dining room is filled, guests experience the honest consequence of scratch cooking: nothing is pre-fried in bulk. Diners consciously trade fast-food rush for traditional tavern ease, passing time in good conversation over a cold Hannen Alt."
+                "Every dish is cooked à la minute in the pan, evident in the light, airy breading. When the dining room is filled, guests experience the honest consequence of scratch cooking: nothing is pre-fried in bulk. Diners consciously trade fast-food rush for traditional tavern ease, passing time in good conversation over a cold Hannen Alt.",
               )}
             </p>
 
@@ -309,25 +310,18 @@ function HausSpaasArticlePage() {
                 <p className="text-xs text-white/90 font-medium mt-0.5">
                   {tt(
                     "Tische für die beliebten Schnitzeltage rechtzeitig sichern.",
-                    "Reserve tables in advance for the popular Schnitzel Days."
+                    "Reserve tables in advance for the popular Schnitzel Days.",
                   )}
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <a
-                  href="https://wa.me/4917670341602?text=Hallo%20Haus%20Spaas%20Team!%20Ich%20habe%20den%20Speisely-Bericht%20gelesen%20und%20m%C3%B6chte%20einen%20Tisch%20anfragen."
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to="/catering/ort/$city"
+                  params={{ city: "moenchengladbach" }}
                   className="px-4 py-2 rounded-xl bg-[#E6B84A] text-forest font-bold text-xs hover:bg-[#d6a538] transition shadow"
                 >
-                  {tt("Tisch anfragen ↗", "Book Table ↗")}
-                </a>
-                <a
-                  href="tel:+492161632115"
-                  className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition"
-                >
-                  02161 632115
-                </a>
+                  {tt("Gruppen & Catering anfragen →", "Inquire Group Dining →")}
+                </Link>
               </div>
             </div>
           </section>
@@ -342,7 +336,10 @@ function HausSpaasArticlePage() {
                 loading="lazy"
               />
               <figcaption className="pt-2 text-center text-xs text-forest/70 font-serif italic">
-                {tt("Duale Speisekarte & 1-Klick WhatsApp Reservierung", "Dual digital menu & 1-click booking")}
+                {tt(
+                  "Duale Speisekarte & 1-Klick WhatsApp Reservierung",
+                  "Dual digital menu & 1-click booking",
+                )}
               </figcaption>
             </figure>
             <div className="space-y-3">
@@ -350,24 +347,24 @@ function HausSpaasArticlePage() {
                 {tt("Digitale Gastfreundschaft", "Digital Hospitality")}
               </span>
               <h3 className="text-xl font-serif font-bold text-forest">
-                {tt("Direkt reservieren ohne Portalprovision", "Direct Reservations without Commissions")}
+                {tt(
+                  "Direkt reservieren ohne Portalprovision",
+                  "Direct Reservations without Commissions",
+                )}
               </h3>
               <p className="text-xs sm:text-sm text-forest/80 leading-relaxed">
                 {tt(
                   "Statt auf gebührenpflichtige Buchungsplattformen zu setzen, nutzt Haus Spaas das Speisely-System für direkte Tischbuchungen per WhatsApp und Telefon. So bleibt der persönliche Kontakt zwischen Gast und Wirt erhalten.",
-                  "Instead of paying hefty commissions to booking portals, Haus Spaas uses Speisely's direct system for WhatsApp and phone reservations, preserving direct guest connection."
+                  "Instead of paying hefty commissions to booking portals, Haus Spaas uses Speisely's direct system for WhatsApp and phone reservations, preserving direct guest connection.",
                 )}
               </p>
               <div className="pt-2">
-                <a
-                  href="https://haus-spaas.de"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to="/case-study/haus-spaas"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-forest text-[#FAF7F0] text-xs font-bold hover:bg-[#E6B84A] hover:text-forest transition-colors shadow"
                 >
-                  <span>{tt("haus-spaas.de besuchen", "Visit haus-spaas.de")}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                  <span>{tt("Speisely Case Study ansehen", "View Speisely Case Study")}</span>
+                </Link>
               </div>
             </div>
           </div>
@@ -377,32 +374,36 @@ function HausSpaasArticlePage() {
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest leading-snug">
               {tt(
                 "Wenn der Gastraum zur Festtafel wird: Buffets & Feiern ab 10 Personen",
-                "When the Tavern Becomes a Banquet Hall: Buffets & Events for 10+ Guests"
+                "When the Tavern Becomes a Banquet Hall: Buffets & Events for 10+ Guests",
               )}
             </h2>
             <p>
               {tt(
                 "Ein Gasthaus dieser Prägung lebt von den Geschichten seiner Gäste. Für Familienfeiern, runde Geburtstage und Vereinsjubiläen verwandelt sich das Haus Spaas regelmäßig in eine weitläufige Festtafel. Was viele Gäste schätzen: Die Küche bereitet auf Vorbestellung reich bestückte Warmbuffets zu, die laufend frisch nachgelegt werden.",
-                "A traditional tavern thrives on community gatherings. For anniversaries, birthdays, and club celebrations, Haus Spaas regularly hosts long banquet tables, serving hot buffets replenished fresh from the kitchen."
+                "A traditional tavern thrives on community gatherings. For anniversaries, birthdays, and club celebrations, Haus Spaas regularly hosts long banquet tables, serving hot buffets replenished fresh from the kitchen.",
               )}
             </p>
             <p>
               {tt(
                 "Ob Gruppen direkt in der gemütlichen Gaststube unter den Holzbalkendecken feiern oder sich die Schnitzel- und Grillplatten warm an den Wunschort liefern lassen: Haus Spaas beweist, dass gute Festverpflegung keine molekulare Zauberei braucht, sondern Pünktlichkeit, beste Zutaten und Fleisch, das auch bei größeren Runden saftig auf den Tisch kommt.",
-                "Whether celebrating on-site under the wooden ceiling beams or ordering warm schnitzel and grill platters delivered to their venue, guests rely on Haus Spaas for punctuality and authentic home-style hospitality."
+                "Whether celebrating on-site under the wooden ceiling beams or ordering warm schnitzel and grill platters delivered to their venue, guests rely on Haus Spaas for punctuality and authentic home-style hospitality.",
               )}
             </p>
 
             <div className="pt-2">
-              <a
-                href="https://wa.me/4917670341602?text=Hallo%20Haus%20Spaas%20Team!%20Wir%20planen%20eine%20Feier%20und%20interessieren%20uns%20f%C3%BCr%20Ihr%20Catering-%20und%20Buffet-Angebot."
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/catering/ort/$city"
+                params={{ city: "moenchengladbach" }}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-forest text-[#FAF8F5] text-xs font-bold hover:bg-[#E6B84A] hover:text-forest transition-colors shadow-md"
               >
-                <span>{tt("Catering & Feier unverbindlich anfragen", "Inquire Catering & Event Buffets")}</span>
+                <span>
+                  {tt(
+                    "Catering & Feier über Speisely anfragen",
+                    "Inquire Catering & Event Buffets via Speisely",
+                  )}
+                </span>
                 <ChevronRight className="w-4 h-4 text-[#E6B84A]" />
-              </a>
+              </Link>
             </div>
           </section>
 
@@ -417,7 +418,7 @@ function HausSpaasArticlePage() {
             <figcaption className="pt-2 px-2 text-center text-xs text-forest/70 font-serif italic">
               {tt(
                 "Warme Buffets und rustikale Festtafeln: Zuverlässiger Partyservice ab 10 Personen für Mönchengladbach und Umgebung.",
-                "Warm buffet spreads and rustic banquets: Reliable event catering for 10+ guests across Mönchengladbach."
+                "Warm buffet spreads and rustic banquets: Reliable event catering for 10+ guests across Mönchengladbach.",
               )}
             </figcaption>
           </figure>
@@ -444,54 +445,59 @@ function HausSpaasArticlePage() {
                 <span>Von-Groote-Straße 125, 41066 Mönchengladbach (Bettrath)</span>
               </div>
               <div>
-                <strong className="text-forest block mb-0.5">{tt("Parkmöglichkeiten:", "Parking:")}</strong>
+                <strong className="text-forest block mb-0.5">
+                  {tt("Parkmöglichkeiten:", "Parking:")}
+                </strong>
                 <span>Kostenfreie Gästeparkplätze direkt am Gebäude</span>
               </div>
               <div>
-                <strong className="text-forest block mb-0.5">{tt("Küchenstil:", "Cuisine:")}</strong>
+                <strong className="text-forest block mb-0.5">
+                  {tt("Küchenstil:", "Cuisine:")}
+                </strong>
                 <span>Traditionelle Hausmannskost, Schnitzel, Steaks & Grillteller</span>
               </div>
               <div>
-                <strong className="text-forest block mb-0.5">{tt("Brauerei-Partner:", "Beer:")}</strong>
+                <strong className="text-forest block mb-0.5">
+                  {tt("Brauerei-Partner:", "Beer:")}
+                </strong>
                 <span>Frisch gezapftes Hannen Alt vom Fass & Pils</span>
               </div>
               <div>
-                <strong className="text-forest block mb-0.5">{tt("Öffnungszeiten:", "Hours:")}</strong>
+                <strong className="text-forest block mb-0.5">
+                  {tt("Öffnungszeiten:", "Hours:")}
+                </strong>
                 <span>Di & Do–So: ab 17:30 Uhr · Fr: 11:00–14:00 & ab 17:00 Uhr</span>
                 <span className="block text-[11px] text-forest/60">Mo & Mi: Ruhetag</span>
               </div>
               <div>
-                <strong className="text-forest block mb-0.5">{tt("Feiern & Catering:", "Events & Catering:")}</strong>
+                <strong className="text-forest block mb-0.5">
+                  {tt("Feiern & Catering:", "Events & Catering:")}
+                </strong>
                 <span>Buffets ab 10 Personen (auf Vorbestellung)</span>
               </div>
             </div>
 
-            {/* Direct CTA Buttons */}
+            {/* Direct CTA Buttons via Speisely */}
             <div className="pt-4 border-t border-forest/10 flex flex-wrap gap-3">
-              <a
-                href="https://wa.me/4917670341602?text=Hallo%20Haus%20Spaas%20Team!%20Ich%20habe%20den%20Bericht%20auf%20Speisely%20gelesen%20und%20m%C3%B6chte%20einen%20Tisch%20reservieren."
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/catering/ort/$city"
+                params={{ city: "moenchengladbach" }}
                 className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-800 text-white font-bold text-xs hover:bg-emerald-700 transition shadow"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>{tt("Tisch via WhatsApp anfragen", "Reserve via WhatsApp")}</span>
-              </a>
-              <a
-                href="tel:+492161632115"
-                className="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-white border border-forest/20 text-forest font-bold text-xs hover:bg-forest/5 transition"
-              >
-                <Phone className="w-4 h-4 text-forest/70" />
-                <span>02161 632115</span>
-              </a>
-              <a
-                href="https://haus-spaas.de"
-                target="_blank"
-                rel="noopener noreferrer"
+                <span>
+                  {tt(
+                    "Catering & Gruppen in Mönchengladbach anfragen",
+                    "Request Group Catering via Speisely",
+                  )}
+                </span>
+              </Link>
+              <Link
+                to="/case-study/haus-spaas"
                 className="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#E6B84A] text-forest font-bold text-xs hover:bg-[#d6a538] transition shadow"
               >
-                <span>{tt("Website besuchen ↗", "Visit Website ↗")}</span>
-              </a>
+                <span>{tt("Partner Case Study →", "Partner Case Study →")}</span>
+              </Link>
             </div>
           </div>
         </div>
@@ -507,13 +513,13 @@ function HausSpaasArticlePage() {
               <h3 className="text-xl sm:text-2xl font-serif font-bold text-white leading-snug">
                 {tt(
                   "Mehr echte Food-Stories im interaktiven 3D E-Paper",
-                  "More Authentic Food Stories in the Interactive 3D E-Paper"
+                  "More Authentic Food Stories in the Interactive 3D E-Paper",
                 )}
               </h3>
               <p className="text-xs sm:text-sm text-white/80 max-w-lg leading-relaxed">
                 {tt(
                   "Blättere durch unsere Monatsausgaben: Exklusive Reportagen, kulinarische Trends und handwerkliche Gastronomie in Deutschland.",
-                  "Browse through our monthly editions: Exclusive reports, culinary craft, and independent hospitality across Germany."
+                  "Browse through our monthly editions: Exclusive reports, culinary craft, and independent hospitality across Germany.",
                 )}
               </p>
             </div>

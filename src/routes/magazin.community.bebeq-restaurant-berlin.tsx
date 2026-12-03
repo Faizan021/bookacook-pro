@@ -112,6 +112,7 @@ export const Route = createFileRoute("/magazin/community/bebeq-restaurant-berlin
               contentLocation: {
                 "@type": "Restaurant",
                 name: "BebeQ Restaurant Berlin",
+                image: "https://speisely.de/magazin/bebeq-berlin/bebeq_steak_slate.webp?v=4",
                 url: "https://bebeq-berlin.com",
                 priceRange: "€€-€€€",
                 servesCuisine: "Mediterraner Holzkohlegrill, Steaks, Fisch & Meeresfrüchte",
@@ -154,6 +155,7 @@ export const Route = createFileRoute("/magazin/community/bebeq-restaurant-berlin
               about: {
                 "@type": "Restaurant",
                 name: "BebeQ Restaurant Berlin",
+                image: "https://speisely.de/magazin/bebeq-berlin/bebeq_steak_slate.webp?v=4",
                 servesCuisine: "Mediterraner Holzkohlegrill, Steaks & Seafood",
                 address: {
                   "@type": "PostalAddress",
@@ -385,9 +387,9 @@ function BebeQArticlePage() {
             {isDe ? (
               <>
                 Hier geht es nicht um überladene Effekthascherei, sondern um Wohlfühlatmosphäre. Ob
-                für ein entspanntes Abendessen nach einem Spaziergang am Flussufer oder ein geselliges
-                Treffen im Freundeskreis – die Raumaufteilung bietet sowohl intime Zweiertische als
-                auch großzügige Tafeln für ausgedehnte Menürunden.
+                für ein entspanntes Abendessen nach einem Spaziergang am Flussufer oder ein
+                geselliges Treffen im Freundeskreis – die Raumaufteilung bietet sowohl intime
+                Zweiertische als auch großzügige Tafeln für ausgedehnte Menürunden.
               </>
             ) : (
               <>
@@ -417,15 +419,15 @@ function BebeQArticlePage() {
             {isDe ? (
               <>
                 Das Herzstück der Küche ist der offene Holzkohlegrill. Die intensive Strahlungshitze
-                schließt den aromatischen Fleischsaft sekundenschnell ein und verleiht jedem
-                Schnitt jene charakteristische, feine Rauchnote, die moderne Gas- oder
-                Elektrogrills niemals imitieren können.
+                schließt den aromatischen Fleischsaft sekundenschnell ein und verleiht jedem Schnitt
+                jene charakteristische, feine Rauchnote, die moderne Gas- oder Elektrogrills niemals
+                imitieren können.
               </>
             ) : (
               <>
                 At the core of the kitchen stands the charcoal hearth. Intense, dry radiant heat
-                seals the juices instantaneously, bestowing a distinct, natural smokiness that
-                gas or electric grills could never reproduce.
+                seals the juices instantaneously, bestowing a distinct, natural smokiness that gas
+                or electric grills could never reproduce.
               </>
             )}
           </p>
@@ -534,8 +536,8 @@ function BebeQArticlePage() {
             {isDe ? (
               <>
                 Ein guter Grill beweist sein wahres Können beim Fisch. Wo rohes Fleisch Hitze
-                verlangt, erfordert frischer Fisch feinfühliges Fingerspitzengefühl, damit das Fleisch
-                weder austrocknet noch zerfällt. Im BebeQ spürt man die Verbundenheit zur
+                verlangt, erfordert frischer Fisch feinfühliges Fingerspitzengefühl, damit das
+                Fleisch weder austrocknet noch zerfällt. Im BebeQ spürt man die Verbundenheit zur
                 mediterranen Küstenküche.
               </>
             ) : (
@@ -614,12 +616,13 @@ function BebeQArticlePage() {
           <p className="text-base sm:text-lg leading-relaxed text-[#173C32]/90 font-serif">
             {isDe ? (
               <>
-                Die im Ganzen servierte Dorade überzeugt durch eine wunderbar knusprig gesalzene Haut,
-                unter der das schneeweiße Fleisch herrlich saftig und aromatisch bleibt. Ein Spritzer
-                frische Zitrone genügt, um das natürliche Aroma zur vollen Entfaltung zu bringen.
-                Ebenso präzise gelingt das Lachsfilet: Die feine Kruste trägt subtile Röstspuren,
-                während das Innere glasig-zart zergeht. Eine dezente Balsamico-Reduktion setzt
-                einen fruchtig-säuerlichen Akzent zum reichhaltigen Omega-3-Profil des Fisches.
+                Die im Ganzen servierte Dorade überzeugt durch eine wunderbar knusprig gesalzene
+                Haut, unter der das schneeweiße Fleisch herrlich saftig und aromatisch bleibt. Ein
+                Spritzer frische Zitrone genügt, um das natürliche Aroma zur vollen Entfaltung zu
+                bringen. Ebenso präzise gelingt das Lachsfilet: Die feine Kruste trägt subtile
+                Röstspuren, während das Innere glasig-zart zergeht. Eine dezente Balsamico-Reduktion
+                setzt einen fruchtig-säuerlichen Akzent zum reichhaltigen Omega-3-Profil des
+                Fisches.
               </>
             ) : (
               <>
@@ -644,15 +647,15 @@ function BebeQArticlePage() {
                 BebeQ Restaurant Berlin
               </h3>
             </div>
-            <a
-              href="https://bebeq-berlin.com"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/catering/ort/$city"
+              params={{ city: "berlin" }}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#083822] text-[#F6F4EB] hover:bg-[#0D442B] transition font-sans text-xs font-semibold shadow-md"
             >
-              <span>{isDe ? "Offizielle Restaurant-Webseite" : "Official Website"}</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#E6B84A]" />
-            </a>
+              <span>
+                {isDe ? "Gruppen & Catering in Berlin anfragen" : "Book Group Dining & Catering"}
+              </span>
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
@@ -710,9 +713,9 @@ function BebeQArticlePage() {
                 <li className="flex items-start gap-2">
                   <span className="text-[#E6B84A] font-bold">•</span>
                   <span>
-                    <strong>{isDe ? "Teilen am Tisch:" : "Table Sharing:"}</strong> Die Schieferplatten
-                    und gemischten Grillplatten eignen sich ideal zum gemeinsamen Probieren im
-                    Family-Style.
+                    <strong>{isDe ? "Teilen am Tisch:" : "Table Sharing:"}</strong> Die
+                    Schieferplatten und gemischten Grillplatten eignen sich ideal zum gemeinsamen
+                    Probieren im Family-Style.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">

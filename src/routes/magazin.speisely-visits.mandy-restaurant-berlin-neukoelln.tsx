@@ -96,6 +96,8 @@ export const Route = createFileRoute("/magazin/speisely-visits/mandy-restaurant-
               contentLocation: {
                 "@type": "Restaurant",
                 name: "Mandy – Happy Jemen Restaurant",
+                image:
+                  "https://speisely.de/magazin/mandy/mandy-lamm-fuer-zwei-berlin-neukoelln.webp",
                 address: {
                   "@type": "PostalAddress",
                   streetAddress: "Wildenbruchstraße 4",
@@ -866,15 +868,7 @@ function MandyArticlePage() {
             </p>
             <ul className="list-disc pl-5 space-y-1 text-[11px] text-[#173C32]/60 pt-1">
               <li>
-                <a
-                  href="https://www.ubereats.com/de/store/mandy-restaurant-wildenbruchstr/XLi-6TSOUwij8yJj2HJaVg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline hover:text-[#173C32]"
-                >
-                  Mandy Restaurant bei Uber Eats
-                </a>{" "}
-                –{" "}
+                <span>Mandy Restaurant Wildenbruchstraße</span> –{" "}
                 {isDe
                   ? "veröffentlichte Speisekarte, Gerichte und Preise (abgerufen August 2026)"
                   : "published menu, items and prices (accessed August 2026)"}

@@ -131,8 +131,9 @@ export const Route = createFileRoute("/magazin/schnitzel-schmiede")({
                   },
                 },
                 {
-                  "@type": "LocalBusiness",
+                  "@type": "Restaurant",
                   name: "Schnitzel Schmiede",
+                  image: "https://speisely.de/slide1_schnitzel_hero.webp",
                   servesCuisine: "German, Schnitzel, Event Catering",
                   address: {
                     "@type": "PostalAddress",
@@ -452,25 +453,20 @@ function SchnitzelSchmiedeStoryPage() {
               oder Eventmöglichkeiten für ihren Anlass.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-              <a
-                href="https://www.schnitzelschmiede-mg.de"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/catering/ort/$city"
+                params={{ city: "moenchengladbach" }}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E6B84A] text-[#173C32] font-bold text-xs sm:text-sm shadow-md hover:bg-white transition-all"
               >
-                <span>Offizielle Website besuchen: schnitzelschmiede-mg.de</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+                <span>Catering in Mönchengladbach über Speisely anfragen</span>
+              </Link>
               <span className="text-white/40 hidden sm:inline">·</span>
-              <a
-                href="https://www.schnitzelschmiede-mg.de/reservierung"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/case-study/schnitzelschmiede"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-[#FBF7EE] border border-white/20 font-bold text-xs sm:text-sm transition-all"
               >
-                <span>Tisch online reservieren</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+                <span>Zur Speisely Partner Case Study</span>
+              </Link>
             </div>
           </div>
         </div>

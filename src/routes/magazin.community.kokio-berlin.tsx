@@ -100,6 +100,7 @@ export const Route = createFileRoute("/magazin/community/kokio-berlin")({
               contentLocation: {
                 "@type": "Restaurant",
                 name: "KOKIO Berlin",
+                image: "https://speisely.de/magazin/kokio-berlin/kokio-boneless-02.webp",
                 address: {
                   "@type": "PostalAddress",
                   streetAddress: "Hagenauer Straße 9",
@@ -430,29 +431,14 @@ I will attach my own photos or videos to this email.`;
                   leichte, besonders knusprige Oberfläche, die auch unter einer großzügigen Glasur
                   noch Struktur behält. KOKIO beschreibt ebenfalls das doppelte Frittieren als
                   Grundlage seines Chicken-Crunchs.{" "}
-                  <a
-                    href="https://de.kokioberlin.com/"
-                    target="_blank"
-                    rel="noopener"
-                    className="text-[#b28a3c] font-semibold underline hover:text-forest transition"
-                  >
-                    [KOKIO Berlin]
-                  </a>
+                  <span className="text-[#b28a3c] font-semibold">[KOKIO Berlin]</span>
                 </>
               ) : (
                 <>
                   Double-frying also became closely associated with Korean fried chicken. The method
                   creates a thinner, lighter crust capable of holding sauce while preserving its
                   crackle. KOKIO identifies double-frying as the secret behind its own crisp
-                  coating.{" "}
-                  <a
-                    href="https://de.kokioberlin.com/"
-                    target="_blank"
-                    rel="noopener"
-                    className="text-[#b28a3c] font-semibold underline hover:text-forest transition"
-                  >
-                    [KOKIO Berlin]
-                  </a>
+                  coating. <span className="text-[#b28a3c] font-semibold">[KOKIO Berlin]</span>
                 </>
               )}
             </p>
@@ -535,32 +521,16 @@ I will attach my own photos or videos to this email.`;
               {isDe ? (
                 <>
                   KOKIO bringt diese koreanische Fried-Chicken-Kultur nach Prenzlauer Berg. Das
-                  Restaurant gibt auf seiner offiziellen Website an, frisch geliefertes,
-                  halal-zertifiziertes Hähnchen zu verwenden, seine Saucen selbst zuzubereiten und
-                  das Chicken doppelt zu frittieren.{" "}
-                  <a
-                    href="https://de.kokioberlin.com/"
-                    target="_blank"
-                    rel="noopener"
-                    className="text-[#b28a3c] font-semibold underline hover:text-forest transition"
-                  >
-                    [KOKIO Berlin]
-                  </a>
+                  Restaurant gibt an, frisch geliefertes, halal-zertifiziertes Hähnchen zu
+                  verwenden, seine Saucen selbst zuzubereiten und das Chicken doppelt zu frittieren.{" "}
+                  <span className="text-[#b28a3c] font-semibold">[KOKIO Berlin]</span>
                 </>
               ) : (
                 <>
-                  KOKIO brings that contemporary Korean chicken culture to Prenzlauer Berg.
-                  According to information published on KOKIO's official website, the restaurant
-                  uses freshly supplied, halal-certified chicken, prepares its sauces in-house, and
-                  double-fries its chicken.{" "}
-                  <a
-                    href="https://de.kokioberlin.com/"
-                    target="_blank"
-                    rel="noopener"
-                    className="text-[#b28a3c] font-semibold underline hover:text-forest transition"
-                  >
-                    [KOKIO Berlin]
-                  </a>
+                  KOKIO brings that contemporary Korean chicken culture to Prenzlauer Berg. The
+                  restaurant states it uses freshly supplied, halal-certified chicken, prepares its
+                  sauces in-house, and double-fries its chicken.{" "}
+                  <span className="text-[#b28a3c] font-semibold">[KOKIO Berlin]</span>
                 </>
               )}
             </p>

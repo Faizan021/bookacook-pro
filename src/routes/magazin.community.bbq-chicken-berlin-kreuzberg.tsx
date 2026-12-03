@@ -747,34 +747,27 @@ function BbqChickenBerlinStory() {
               </div>
             </div>
 
-            {/* Online Ordering Links */}
+            {/* Speisely Ordering & Catering Channels */}
             <div className="pt-4 border-t border-forest/10 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <span className="text-forest/70 font-medium">Online bestellen & liefern lassen:</span>
-              <div className="flex items-center gap-3">
-                <a
-                  href="https://wolt.com/de/deu/berlin/restaurant/bbq-chicken-berlin-kreuzberg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3.5 py-1.5 rounded-xl bg-sky-600/10 text-sky-800 border border-sky-600/20 hover:bg-sky-600/20 transition-colors font-bold flex items-center gap-1"
+              <span className="text-forest/70 font-medium">
+                {isDe
+                  ? "Ähnliche Küchen & Catering in Berlin:"
+                  : "Similar Kitchens & Catering in Berlin:"}
+              </span>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  to="/restaurants"
+                  className="px-3.5 py-1.5 rounded-xl bg-forest text-white hover:bg-forest/90 transition-colors font-bold inline-flex items-center gap-1"
                 >
-                  Wolt Kreuzberg <ExternalLink className="w-3 h-3" />
-                </a>
-                <a
-                  href="https://www.lieferando.de/speisekarte/bbq-chicken-kreuzberg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3.5 py-1.5 rounded-xl bg-orange-600/10 text-orange-800 border border-orange-600/20 hover:bg-orange-600/20 transition-colors font-bold flex items-center gap-1"
+                  {isDe ? "Restaurants auf Speisely" : "Restaurants on Speisely"}
+                </Link>
+                <Link
+                  to="/catering/ort/$city"
+                  params={{ city: "berlin" }}
+                  className="px-3.5 py-1.5 rounded-xl bg-[#E6B84A]/20 text-forest border border-[#E6B84A]/40 hover:bg-[#E6B84A]/30 transition-colors font-bold inline-flex items-center gap-1"
                 >
-                  Lieferando Kreuzberg <ExternalLink className="w-3 h-3" />
-                </a>
-                <a
-                  href="https://www.instagram.com/bbqchicken.berlin"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3.5 py-1.5 rounded-xl bg-pink-600/10 text-pink-800 border border-pink-600/20 hover:bg-pink-600/20 transition-colors font-bold flex items-center gap-1"
-                >
-                  @bbqchicken.berlin <ExternalLink className="w-3 h-3" />
-                </a>
+                  {isDe ? "Berlin Catering vergleichen" : "Compare Berlin Catering"}
+                </Link>
               </div>
             </div>
           </section>

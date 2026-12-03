@@ -92,6 +92,7 @@ export const Route = createFileRoute("/magazin/community/alzaeem-restaurant-berl
               contentLocation: {
                 "@type": "Restaurant",
                 name: "Alzaeem Restaurant",
+                image: "https://speisely.de/magazin/alzaeem-berlin/mix-grill-spread.webp",
                 address: {
                   "@type": "PostalAddress",
                   streetAddress: "Sonnenallee 16",
@@ -453,15 +454,16 @@ I will attach my own photos or videos to this email.`;
                 <span>Alzaeem Restaurant Berlin-Neukölln</span>
               </h3>
               <p className="mt-2 text-sm text-forest/75">Sonnenallee 16, 12047 Berlin-Neukölln</p>
-              <p className="mt-1 text-sm text-forest/60">
-                <a
-                  href="https://www.alzaeem-restaurant.de"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline hover:text-forest transition"
+              <p className="mt-2 text-sm">
+                <Link
+                  to="/catering/ort/$city"
+                  params={{ city: "berlin" }}
+                  className="font-semibold text-forest underline hover:text-[#b28a3c] transition"
                 >
-                  alzaeem-restaurant.de
-                </a>
+                  {isDe
+                    ? "Catering & Restaurants in Berlin über Speisely entdecken →"
+                    : "Explore Catering & Restaurants in Berlin via Speisely →"}
+                </Link>
               </p>
               <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-forest/70">
                 <span className="bg-[#DDEEE3] text-forest px-2.5 py-1 rounded-md">

@@ -785,6 +785,77 @@ function rule18_StaticHtmlAndRedirectHygiene() {
   }
 }
 
+// =============================================================================
+// RULE 19 — Zero Direct Restaurant / Caterer Leakage (Booking Integrity Gate)
+// =============================================================================
+function rule19_NoDirectRestaurantOrCatererLinks() {
+  const routeFiles = collectFiles(ROUTES_DIR).filter((filePath) => {
+    const base = path.basename(filePath);
+    return (
+      base.startsWith('magazin.community.') ||
+      base.startsWith('magazin.speisely-visits.') ||
+      base === 'magazin.schnitzel-schmiede.tsx' ||
+      base === 'catering.$slug.tsx' ||
+      base === 'catering.ort.$city.tsx' ||
+      base === 'restaurant.$slug.tsx'
+    );
+  });
+
+  const allowedCulturalHosts = new Set([
+    'en.wikipedia.org',
+    'de.wikipedia.org',
+    'www.korean-culture.org',
+    'speisely.de',
+    'www.speisely.de',
+  ]);
+
+  let leaks = 0;
+
+  for (const filePath of routeFiles) {
+    const rel = path.relative('.', filePath);
+    const content = fs.readFileSync(filePath, 'utf8');
+
+    // 1. Direct tel: links
+    if (/href=["'{`]+tel:/i.test(content)) {
+      fail('19', rel, 'Direct tel: link found. Never expose direct restaurant/caterer phone links; route inquiries via Speisely.');
+      leaks++;
+    }
+
+    // 2. Direct non-Speisely mailto: links
+    for (const m of content.matchAll(/href=["']mailto:([^"']+)["']/gi)) {
+      if (!m[1].toLowerCase().includes('@speisely.de')) {
+        fail('19', rel, `Direct non-Speisely mailto: link found ("${m[1]}"). Keep all inquiries inside Speisely.`);
+        leaks++;
+      }
+    }
+
+    // 3. Direct wa.me links other than Speisely concierge (+4917643218282)
+    for (const m of content.matchAll(/wa\.me\/(\d+)/gi)) {
+      if (m[1] !== '4917643218282') {
+        fail('19', rel, `Direct external WhatsApp link (wa.me/${m[1]}) found. Route guests through Speisely instead.`);
+        leaks++;
+      }
+    }
+
+    // 4. Outbound <a href="http..."> links to restaurants, caterers, social booking, maps, or competitors
+    for (const m of content.matchAll(/<a\b[^>]*\bhref=["'](https?:\/\/[^"']+)["']/gi)) {
+      try {
+        const u = new URL(m[1]);
+        if (!allowedCulturalHosts.has(u.hostname.toLowerCase())) {
+          fail('19', rel, `Direct outbound link ("${m[1]}") leaks traffic off Speisely. Replace with an internal <Link> to Speisely.`);
+          leaks++;
+        }
+      } catch {
+        // ignore template/non-literal URLs
+      }
+    }
+  }
+
+  if (leaks === 0) {
+    pass('19', 'Zero direct restaurant/caterer contact or outbound booking links detected across editorial & storefront routes');
+  }
+}
+
 // RUN ALL RULES
 // =============================================================================
 console.log();
@@ -811,6 +882,7 @@ rule15_EditorialAndVisualIntegrity();
 rule16_PerformanceAndAccessibilityGuardrails();
 rule17_MobileErgonomicsAndZeroClip();
 rule18_StaticHtmlAndRedirectHygiene();
+rule19_NoDirectRestaurantOrCatererLinks();
 
 console.log();
 console.log('──────────────────────────────────────────────────────');

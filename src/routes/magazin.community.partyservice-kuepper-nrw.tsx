@@ -90,8 +90,10 @@ export const Route = createFileRoute("/magazin/community/partyservice-kuepper-nr
             },
           },
           contentLocation: {
-            "@type": "CateringService",
+            "@type": ["FoodEstablishment", "FoodService"],
             name: "Partyservice Küpper",
+            image:
+              "https://speisely.de/magazin/partyservice-kuepper/kuepper_bbq_grill_platter.webp",
             address: {
               "@type": "PostalAddress",
               addressLocality: "Mönchengladbach",
@@ -454,31 +456,32 @@ function PartyserviceKuepperArticlePage() {
 
               <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-forest/10">
                 <span className="font-bold text-forest block mb-1">
-                  💻 {tt("Website & Live-Kalkulator", "Website & Calculator")}:
+                  💻 {tt("Speisely Storefront", "Speisely Storefront")}:
                 </span>
-                <a
-                  href="https://partyservicekuepper.de"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to="/catering/$slug"
+                  params={{ slug: "partyservice-kuepper" }}
                   className="text-[#A85C36] font-bold hover:underline inline-flex items-center gap-1"
                 >
-                  partyservicekuepper.de
-                  <ExternalLink className="h-3 w-3" />
-                </a>
+                  <span>{tt("Direkt auf Speisely ansehen", "View on Speisely")}</span>
+                </Link>
               </div>
             </div>
 
             {/* Action Bar */}
             <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-4 border-t border-forest/10">
-              <a
-                href="https://partyservicekuepper.de/#angebot"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/catering/$slug"
+                params={{ slug: "partyservice-kuepper" }}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-forest text-[#FAF7F0] px-6 py-3.5 text-xs sm:text-sm font-bold shadow-lg hover:bg-[#E6B84A] hover:text-forest transition"
               >
-                <span>{tt("Catering unverbindlich anfragen", "Request Catering Quote")}</span>
-                <ExternalLink className="h-4 w-4" />
-              </a>
+                <span>
+                  {tt(
+                    "Catering über Speisely unverbindlich anfragen",
+                    "Request Catering Quote via Speisely",
+                  )}
+                </span>
+              </Link>
             </div>
           </div>
         </article>

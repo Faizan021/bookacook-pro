@@ -194,4 +194,19 @@ Before modifying **any** public route, metadata, sitemap, redirect, HTTP status 
    - Never add `hreflang` pointing multiple languages to the same SSR URL.
    - Always mark paid commercial/sponsored outbound links with `rel="sponsored"`.
 
+---
+
+## 13. Zero Direct Restaurant & Caterer Leakage Rule (Mandatory Platform Conversion)
+
+To protect Speisely's marketplace funnel and prevent traffic or B2B inquiry leakage:
+
+1. **No Direct Restaurant or Caterer Links / Contacts:**
+   - Never expose direct `tel:` links, direct restaurant `mailto:` addresses, external `wa.me/` numbers, external restaurant/caterer website `<a href="http...">` links, Instagram profile links, Google Maps booking links, or third-party booking/delivery links (`OpenTable`, `Wolt`, `Lieferando`, `Uber Eats`) inside Community Stories (`magazin.community.*`), Speisely Visits (`magazin.speisely-visits.*`), or marketplace storefront routes (`catering.*`, `restaurant.*`).
+2. **Route All Intent Internally Through Speisely:**
+   - Every group dining, table reservation, or catering inquiry button MUST point strictly to internal Speisely funnels (`/catering/ort/<city>`, `/catering/<slug>`, `/catering/halal`, `/restaurants`, or `/auth?signup=partner&claim=...`).
+   - *(Portfolio exceptions: `/case-study/*` and `/partner/webseiten` may display verified partner website references governed by the Rule 9 Backlink Watchdog.)*
+3. **Automated Build Enforcement (`Rule 19` in `verify:graph`):**
+   - `npm run verify:graph` scans all editorial & marketplace storefront routes and blocks the build if any direct contact link or outbound restaurant/competitor URL is introduced.
+
+
 

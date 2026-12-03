@@ -113,6 +113,8 @@ export const Route = createFileRoute("/magazin/community/la-grilladine-duesseldo
               contentLocation: {
                 "@type": "Restaurant",
                 name: "La Grilladine",
+                image:
+                  "https://speisely.de/magazin/la-grilladine-duesseldorf/la_grilladine_dorade_3d.webp?v=2",
                 url: "https://la-grilladine.de",
                 telephone: "+49 211 94216796",
                 priceRange: "€€",
@@ -172,6 +174,8 @@ export const Route = createFileRoute("/magazin/community/la-grilladine-duesseldo
               about: {
                 "@type": "FoodEstablishment",
                 name: "La Grilladine",
+                image:
+                  "https://speisely.de/magazin/la-grilladine-duesseldorf/la_grilladine_dorade_3d.webp?v=2",
                 servesCuisine: "Marokkanische Küche & Holzkohlespezialitäten",
                 address: {
                   "@type": "PostalAddress",
@@ -673,23 +677,18 @@ function LaGrilladineArticlePage() {
 
             <div className="space-y-2">
               <p className="font-bold text-[#E6B84A] uppercase text-xs font-mono tracking-wider">
-                {isDe ? "Kontakt & Webpräsenz" : "Contact & Web"}
+                {isDe ? "Catering & Anfragen" : "Inquiries via Speisely"}
               </p>
               <p className="leading-snug">
-                Telefon:{" "}
-                <a href="tel:+4921194216796" className="text-[#E6B84A] hover:underline font-mono">
-                  +49 211 94216796
-                </a>
-                <br />
-                Website:{" "}
-                <a
-                  href="https://la-grilladine.de"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to="/catering/ort/$city"
+                  params={{ city: "duesseldorf" }}
                   className="text-[#E6B84A] underline font-bold hover:text-white"
                 >
-                  la-grilladine.de
-                </a>
+                  {isDe
+                    ? "Halal & Event-Catering in Düsseldorf über Speisely anfragen →"
+                    : "Request Düsseldorf catering via Speisely →"}
+                </Link>
               </p>
             </div>
           </div>

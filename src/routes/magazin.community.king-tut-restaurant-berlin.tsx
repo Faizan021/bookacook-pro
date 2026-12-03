@@ -107,6 +107,8 @@ export const Route = createFileRoute("/magazin/community/king-tut-restaurant-ber
               contentLocation: {
                 "@type": "Restaurant",
                 name: "King Tut Restaurant & Café",
+                image:
+                  "https://speisely.de/magazin/king-tut-berlin/16_king_tut_hawawshi_molokhia_hd.jpg?v=2",
                 address: {
                   "@type": "PostalAddress",
                   streetAddress: "Hohenzollerndamm 11",
@@ -599,7 +601,7 @@ function KingTutBerlinCommunityArticle() {
             </p>
           </section>
 
-          {/* SECTION 7: VISITING GUIDE & RESERVATION BOX */}
+          {/* SECTION 7: KIEZ DETAILS & SPEISELY BOOKING BOX */}
           <section className="bg-gradient-to-br from-[#EBF4EC] to-[#FAF7F0] rounded-3xl p-6 sm:p-8 border border-[#7FA46B]/25 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
@@ -607,18 +609,22 @@ function KingTutBerlinCommunityArticle() {
                   {isDe ? "Alle Infos auf einen Blick" : "All Details at a Glance"}
                 </span>
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-forest mt-1">
-                  King Tut Restaurant & Café besuchen
+                  {isDe
+                    ? "King Tut Berlin · Kiez-Fakten & Gruppen-Anfrage"
+                    : "King Tut Berlin · Overview & Group Catering"}
                 </h3>
               </div>
-              <a
-                href="https://kingtutrestaurant.de/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/catering/ort/$city"
+                params={{ city: "berlin" }}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-forest text-white px-5 py-2.5 text-xs font-bold hover:bg-forest/90 transition shadow-md shrink-0"
               >
-                <Globe className="h-4 w-4" />
-                <span>{isDe ? "Website & Reservierung" : "Website & Booking"}</span>
-              </a>
+                <span>
+                  {isDe
+                    ? "Halal & Gruppen-Catering über Speisely"
+                    : "Book Group Catering via Speisely"}
+                </span>
+              </Link>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
@@ -632,18 +638,11 @@ function KingTutBerlinCommunityArticle() {
               </div>
 
               <div className="bg-white/80 backdrop-blur-xs p-4 rounded-2xl border border-forest/10">
-                <span className="font-bold text-forest block mb-1">📞 Telefon & E-Mail</span>
+                <span className="font-bold text-forest block mb-1">🍽️ Küche & Stil</span>
                 <p className="text-forest/75 leading-relaxed">
-                  <a href="tel:+4917614837601" className="hover:underline">
-                    +49 176 1483 7601
-                  </a>
+                  Authentische Ägyptische Küche
                   <br />
-                  <a
-                    href="mailto:info@kingtutrestaurant.de"
-                    className="hover:underline truncate block"
-                  >
-                    info@kingtutrestaurant.de
-                  </a>
+                  100 % Halal · Holzkohlegrill
                 </p>
               </div>
 
@@ -661,18 +660,12 @@ function KingTutBerlinCommunityArticle() {
               </div>
 
               <div className="bg-white/80 backdrop-blur-xs p-4 rounded-2xl border border-forest/10">
-                <span className="font-bold text-forest block mb-1">📱 Instagram</span>
+                <span className="font-bold text-forest block mb-1">📱 Community & Info</span>
                 <p className="text-forest/75 leading-relaxed">
-                  <a
-                    href="https://www.instagram.com/king_tut_berlin/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:underline inline-flex items-center gap-1 text-forest font-semibold"
-                  >
-                    <Instagram className="h-3.5 w-3.5 text-[#E6B84A]" />
-                    @king_tut_berlin
-                  </a>
-                  <span className="block text-forest/60 text-[11px] mt-0.5">8.8k Follower</span>
+                  <span className="font-semibold text-forest block">@king_tut_berlin</span>
+                  <span className="block text-forest/60 text-[11px] mt-0.5">
+                    Wilmersdorf · Community Tip
+                  </span>
                 </p>
               </div>
             </div>
@@ -680,17 +673,17 @@ function KingTutBerlinCommunityArticle() {
             <div className="pt-2 border-t border-forest/10 flex flex-wrap items-center justify-between gap-3 text-xs text-forest/75">
               <span>
                 {isDe
-                  ? "💡 Tipp: Auch größere Tische für Familien & Geburtstage lassen sich problemlos reservieren."
-                  : "💡 Tip: Larger tables for families and celebrations can easily be booked in advance."}
+                  ? "💡 Tipp: Ähnliche Halal-Caterer & Event-Restaurants in Berlin findest du direkt auf Speisely."
+                  : "💡 Tip: Discover and book similar Halal caterers and group dining venues across Berlin on Speisely."}
               </span>
-              <a
-                href="https://www.google.com/maps?q=King+tut+Restaurant+caf%C3%A9,+Hohenzollerndamm+11,+10717+Berlin,+Germany&ftid=0x47a8517144edc3fd:0x135c761d47397f00"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/restaurants"
                 className="font-bold text-forest hover:text-[#7FA46B] underline"
               >
-                {isDe ? "Route in Google Maps aufrufen →" : "View route in Google Maps →"}
-              </a>
+                {isDe
+                  ? "Alle Berliner Restaurants auf Speisely →"
+                  : "Explore Berlin restaurants on Speisely →"}
+              </Link>
             </div>
           </section>
 

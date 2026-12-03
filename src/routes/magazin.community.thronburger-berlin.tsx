@@ -100,6 +100,7 @@ export const Route = createFileRoute("/magazin/community/thronburger-berlin")({
               contentLocation: {
                 "@type": "Restaurant",
                 name: "Thronburger Berlin",
+                image: "https://speisely.de/magazin/thronburger-berlin/thronburger-01.webp",
                 address: {
                   "@type": "PostalAddress",
                   streetAddress: "Neue Bahnhofstraße 7A",
@@ -370,14 +371,7 @@ I will attach my own photos or videos to this email.`;
                   <em>Petersburger</em>, <em>Revaler</em>, <em>Krossener</em> und{" "}
                   <em>Boxhagener</em> setzen diese Idee quer durch das Sortiment fort. Das Ergebnis
                   ist eine Speisekarte, die sich wie ein kleiner Stadtplan von Berlin liest.{" "}
-                  <a
-                    href="https://www.thronburger.de/"
-                    target="_blank"
-                    rel="noopener"
-                    className="text-[#b28a3c] font-semibold underline hover:text-forest transition"
-                  >
-                    [Thronburger Website]
-                  </a>
+                  <span className="text-[#b28a3c] font-semibold">[Thronburger Berlin]</span>
                 </>
               ) : (
                 <>
@@ -389,14 +383,7 @@ I will attach my own photos or videos to this email.`;
                   <em>Petersburger</em>, <em>Revaler</em>, <em>Krossener</em> and{" "}
                   <em>Boxhagener</em> continue the idea across the wider selection. The result is a
                   burger menu that reads like a map of Berlin.{" "}
-                  <a
-                    href="https://www.thronburger.de/"
-                    target="_blank"
-                    rel="noopener"
-                    className="text-[#b28a3c] font-semibold underline hover:text-forest transition"
-                  >
-                    [Thronburger Website]
-                  </a>
+                  <span className="text-[#b28a3c] font-semibold">[Thronburger Berlin]</span>
                 </>
               )}
             </p>
@@ -454,14 +441,7 @@ I will attach my own photos or videos to this email.`;
                   und vegane Optionen. Bei den Beilagen stehen unter anderem Curly Fries,
                   Süßkartoffel-Pommes, Potato Wedges und Chicken Nuggets zur Auswahl, ergänzt durch
                   Hot Dogs und Salate.{" "}
-                  <a
-                    href="https://www.thronburger.de/"
-                    target="_blank"
-                    rel="noopener"
-                    className="text-[#b28a3c] font-semibold underline hover:text-forest transition"
-                  >
-                    [Thronburger]
-                  </a>
+                  <span className="text-[#b28a3c] font-semibold">[Thronburger]</span>
                 </>
               ) : (
                 <>
@@ -469,14 +449,7 @@ I will attach my own photos or videos to this email.`;
                   beef burgers, the menu includes chicken, vegetarian and vegan options. The choice
                   continues through the sides, including Curly Fries, Sweet Potato Fries, potato
                   wedges and chicken nuggets, alongside hot dogs and salads.{" "}
-                  <a
-                    href="https://www.thronburger.de/"
-                    target="_blank"
-                    rel="noopener"
-                    className="text-[#b28a3c] font-semibold underline hover:text-forest transition"
-                  >
-                    [Thronburger]
-                  </a>
+                  <span className="text-[#b28a3c] font-semibold">[Thronburger]</span>
                 </>
               )}
             </p>
@@ -516,14 +489,7 @@ I will attach my own photos or videos to this email.`;
                   Bahnhof Ostkreuz. Ein zweiter Standort liegt in der Wilhelminenhofstraße 65 in
                   Oberschöneweide. Die beiden Standorte verbinden unterschiedliche Kieze im Berliner
                   Osten – während die Burgernamen das Konzept weiter durch die Stadt tragen.{" "}
-                  <a
-                    href="https://www.thronburger.de/"
-                    target="_blank"
-                    rel="noopener"
-                    className="text-[#b28a3c] font-semibold underline hover:text-forest transition"
-                  >
-                    [Thronburger]
-                  </a>
+                  <span className="text-[#b28a3c] font-semibold">[Thronburger]</span>
                 </>
               ) : (
                 <>
@@ -532,14 +498,7 @@ I will attach my own photos or videos to this email.`;
                   is situated on Wilhelminenhofstraße 65 in Oberschöneweide. The two locations
                   connect different neighbourhoods in eastern Berlin—while the burger names carry
                   the concept further across the city.{" "}
-                  <a
-                    href="https://www.thronburger.de/"
-                    target="_blank"
-                    rel="noopener"
-                    className="text-[#b28a3c] font-semibold underline hover:text-forest transition"
-                  >
-                    [Thronburger]
-                  </a>
+                  <span className="text-[#b28a3c] font-semibold">[Thronburger]</span>
                 </>
               )}
             </p>

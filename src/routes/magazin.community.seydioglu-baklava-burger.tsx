@@ -111,6 +111,8 @@ export const Route = createFileRoute("/magazin/community/seydioglu-baklava-burge
               contentLocation: {
                 "@type": "Restaurant",
                 name: "Seydioğlu Baklava",
+                image:
+                  "https://speisely.de/magazin/seydioglu/seydioglu_baklava_burger_hero.webp?v=2",
                 url: "https://seydioglu-baklava.de",
                 priceRange: "€€",
                 servesCuisine:
@@ -154,6 +156,8 @@ export const Route = createFileRoute("/magazin/community/seydioglu-baklava-burge
               about: {
                 "@type": "FoodEstablishment",
                 name: "Seydioğlu Baklava",
+                image:
+                  "https://speisely.de/magazin/seydioglu/seydioglu_baklava_burger_hero.webp?v=2",
                 servesCuisine: "Traditionelle Gaziantep Baklava & Türkische Desserts",
                 address: {
                   "@type": "PostalAddress",
@@ -679,15 +683,15 @@ function SeydiogluArticlePage() {
                 Seydioğlu Baklava · Standorte im Rhein-Main-Gebiet
               </h3>
             </div>
-            <a
-              href="https://seydioglu-baklava.de/?utm_source=ig&utm_medium=social&utm_content=link_in_bio"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/catering/ort/$city"
+              params={{ city: "frankfurt" }}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#083822] text-[#F6F4EB] hover:bg-[#0D442B] transition font-sans text-xs font-semibold shadow-md"
             >
-              <span>{isDe ? "Offizielle Webseite" : "Official Website"}</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#E6B84A]" />
-            </a>
+              <span>
+                {isDe ? "Catering im Rhein-Main-Gebiet anfragen" : "Inquire Frankfurt Catering"}
+              </span>
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
