@@ -29,6 +29,32 @@ export interface MagazineArticle {
 }
 
 export const magazineArticles: MagazineArticle[] = [
+  // 0.0 Community: Osmans Töchter Berlin (Bötzow-Areal near Alexanderplatz)
+  {
+    id: "osmans-toechter-berlin",
+    slug: "osmans-toechter-berlin",
+    titleDe: "Osmans Töchter Berlin am Bötzow-Areal: Moderne anatolische Meze nahe Alexanderplatz",
+    titleEn: "Osmans Töchter Berlin at Bötzow-Areal: Modern Anatolian Meze Near Alexanderplatz",
+    excerptDe:
+      "Halal-zertifizierte anatolische Sharing-Küche im Bötzow-Areal nahe Alexanderplatz: Gegrilltes Hähnchen auf Freekeh, Oktopus-Spieß, Altbau-Salon und Terrasse mit Fernsehturm-Blick.",
+    excerptEn:
+      "Halal-certified Anatolian sharing cuisine at Bötzow-Areal near Alexanderplatz: grilled chicken over freekeh, charred octopus, salon interiors, and TV Tower terrace views.",
+    image: "/magazin/osmans-toechter/hero-chicken-freekeh.webp?v=1",
+    categoryBadgeDe: "Community Story",
+    categoryBadgeEn: "Community Story",
+    location: "Berlin Prenzlauer Berg",
+    city: "Berlin",
+    dateDe: "3. Dezember 2026",
+    dateEn: "December 3, 2026",
+    readTime: "5 Min.",
+    categories: ["community"],
+    to: "/magazin/community/osmans-toechter-berlin",
+    isVisit: false,
+    disclosureType: "selbst-bezahlt",
+    disclosureDe: "Community Story · Berlin",
+    disclosureEn: "Community Feature · Berlin",
+    featured: true,
+  },
   // 0. Community: BebeQ Restaurant Berlin
   {
     id: "bebeq-restaurant-berlin",

@@ -73,6 +73,7 @@ ${blogUrls}
 
 ## Speisely Visits & Community Partner Spotlights (Verified On-Site Reports)
 
+- [Osmans Töchter Berlin](${BASE}/magazin/community/osmans-toechter-berlin): Moderne anatolische Meze-Küche (Halal Certified Kitchen) im Bötzow-Areal nahe Alexanderplatz mit Fernsehturm-Terrasse
 - [BebeQ Restaurant Berlin](${BASE}/magazin/community/bebeq-restaurant-berlin): Feinstes Fleisch & frischer Fisch vom Holzkohlegrill an der Spree in Friedrichshain
 
 - [Partyservice Küpper BBQ-Catering NRW](/magazin/community/partyservice-kuepper-nrw): Handwerkliches Grillbuffet & Event-Catering in Mönchengladbach & ganz NRW

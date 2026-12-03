@@ -58,36 +58,56 @@ export const Route = createFileRoute("/sitemap.xml")({
             path: "/",
             changefreq: "weekly",
             priority: "1.0",
-            images: toSitemapImages("/hero-cinematic.webp", "Speisely Marktplatz für Catering & Restaurants"),
+            images: toSitemapImages(
+              "/hero-cinematic.webp",
+              "Speisely Marktplatz für Catering & Restaurants",
+            ),
           },
           { path: "/restaurants", changefreq: "daily", priority: "0.9" },
           {
             path: "/catering",
             changefreq: "weekly",
             priority: "0.9",
-            images: toSitemapImages("/images/office_catering_hero.webp", "Speisely Catering Marktplatz"),
+            images: toSitemapImages(
+              "/images/office_catering_hero.webp",
+              "Speisely Catering Marktplatz",
+            ),
           },
-          { path: "/catering/rechner", lastmod: "2026-11-30", changefreq: "weekly", priority: "0.9" },
+          {
+            path: "/catering/rechner",
+            lastmod: "2026-11-30",
+            changefreq: "weekly",
+            priority: "0.9",
+          },
           {
             path: "/catering/halal",
             lastmod: "2026-11-30",
             changefreq: "weekly",
             priority: "0.9",
-            images: toSitemapImages("/caterers/khan-baba/01_hero_pakistani_buffet.webp", "Zertifiziertes Halal Catering"),
+            images: toSitemapImages(
+              "/caterers/khan-baba/01_hero_pakistani_buffet.webp",
+              "Zertifiziertes Halal Catering",
+            ),
           },
           {
             path: "/catering/fingerfood",
             lastmod: "2026-11-30",
             changefreq: "weekly",
             priority: "0.9",
-            images: toSitemapImages("/images/business_lunch_plating.webp", "Fingerfood & Flying Buffet Catering"),
+            images: toSitemapImages(
+              "/images/business_lunch_plating.webp",
+              "Fingerfood & Flying Buffet Catering",
+            ),
           },
           {
             path: "/catering/events",
             lastmod: "2026-11-30",
             changefreq: "weekly",
             priority: "0.8",
-            images: toSitemapImages("/images/event_catering_hero.webp", "Event & Firmenevent Catering"),
+            images: toSitemapImages(
+              "/images/event_catering_hero.webp",
+              "Event & Firmenevent Catering",
+            ),
           },
           {
             path: "/catering/daily-catering-subscriptions",
@@ -146,21 +166,30 @@ export const Route = createFileRoute("/sitemap.xml")({
             lastmod: "2026-08-16",
             changefreq: "monthly",
             priority: "0.8",
-            images: toSitemapImages("/magazin/albaik/albaik-shawarma-rice-hero.webp", "Shawarma Albaik Berlin-Neukölln"),
+            images: toSitemapImages(
+              "/magazin/albaik/albaik-shawarma-rice-hero.webp",
+              "Shawarma Albaik Berlin-Neukölln",
+            ),
           },
           {
             path: "/magazin/speisely-visits/mandy-restaurant-berlin-neukoelln",
             lastmod: "2026-08-17",
             changefreq: "monthly",
             priority: "0.8",
-            images: toSitemapImages("/magazin/mandy/mandy-lamm-fuer-zwei-berlin-neukoelln.webp", "Mandy Happy Jemen Restaurant Berlin"),
+            images: toSitemapImages(
+              "/magazin/mandy/mandy-lamm-fuer-zwei-berlin-neukoelln.webp",
+              "Mandy Happy Jemen Restaurant Berlin",
+            ),
           },
           {
             path: "/magazin/speisely-visits/nadir-gullu-baklava-muenchen",
             lastmod: "2026-10-16",
             changefreq: "monthly",
             priority: "0.8",
-            images: toSitemapImages("/magazin/nadir-gullu/nadir-gullu-havuc-dilimi-landscape.webp", "Nadir Güllü Baklava Viktualienmarkt München"),
+            images: toSitemapImages(
+              "/magazin/nadir-gullu/nadir-gullu-havuc-dilimi-landscape.webp",
+              "Nadir Güllü Baklava Viktualienmarkt München",
+            ),
           },
           {
             path: "/community",
@@ -274,6 +303,18 @@ export const Route = createFileRoute("/sitemap.xml")({
             lastmod: "2026-10-11",
             changefreq: "monthly",
             priority: "0.8",
+          },
+          {
+            path: "/magazin/community/osmans-toechter-berlin",
+            lastmod: "2026-12-03",
+            changefreq: "monthly",
+            priority: "0.8",
+            images: [
+              {
+                loc: "https://speisely.de/magazin/osmans-toechter/hero-chicken-freekeh.webp?v=1",
+                title: "Osmans Töchter Berlin am Bötzow-Areal nahe Alexanderplatz",
+              },
+            ],
           },
           ...restaurants
             .filter((r) => r.slug || r.id)

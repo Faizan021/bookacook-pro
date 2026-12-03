@@ -26,6 +26,7 @@ export function SiteFooter() {
     { label: "Thronburger Berlin", to: "/magazin/community/thronburger-berlin" },
     { label: "Kokio Berlin", to: "/magazin/community/kokio-berlin" },
     { label: "Al Zaeem Berlin", to: "/magazin/community/alzaeem-restaurant-berlin" },
+    { label: "Osmans Töchter Berlin", to: "/magazin/community/osmans-toechter-berlin" },
     { label: "Khan Baba Berlin", to: "/restaurant/khan-baba" },
   ];
 

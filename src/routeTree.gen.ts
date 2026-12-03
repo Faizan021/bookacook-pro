@@ -91,6 +91,7 @@ import { Route as MagazinCommunityKokioBerlinRouteImport } from './routes/magazi
 import { Route as MagazinCommunityLaGrilladineDuesseldorfRouteImport } from './routes/magazin.community.la-grilladine-duesseldorf'
 import { Route as MagazinCommunityLumaraCafeBerlinRouteImport } from './routes/magazin.community.lumara-cafe-berlin'
 import { Route as MagazinCommunityNeumannsCafeBerlinRouteImport } from './routes/magazin.community.neumanns-cafe-berlin'
+import { Route as MagazinCommunityOsmansToechterBerlinRouteImport } from './routes/magazin.community.osmans-toechter-berlin'
 import { Route as MagazinCommunityPartyserviceKuepperNrwRouteImport } from './routes/magazin.community.partyservice-kuepper-nrw'
 import { Route as MagazinCommunitySanSebastianBerlinRouteImport } from './routes/magazin.community.san-sebastian-berlin'
 import { Route as MagazinCommunitySeydiogluBaklavaBurgerRouteImport } from './routes/magazin.community.seydioglu-baklava-burger'
@@ -544,6 +545,12 @@ const MagazinCommunityNeumannsCafeBerlinRoute =
     path: '/magazin/community/neumanns-cafe-berlin',
     getParentRoute: () => rootRouteImport,
   } as any)
+const MagazinCommunityOsmansToechterBerlinRoute =
+  MagazinCommunityOsmansToechterBerlinRouteImport.update({
+    id: '/magazin/community/osmans-toechter-berlin',
+    path: '/magazin/community/osmans-toechter-berlin',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const MagazinCommunityPartyserviceKuepperNrwRoute =
   MagazinCommunityPartyserviceKuepperNrwRouteImport.update({
     id: '/magazin/community/partyservice-kuepper-nrw',
@@ -717,6 +724,7 @@ export interface FileRoutesByFullPath {
   '/magazin/community/la-grilladine-duesseldorf': typeof MagazinCommunityLaGrilladineDuesseldorfRoute
   '/magazin/community/lumara-cafe-berlin': typeof MagazinCommunityLumaraCafeBerlinRoute
   '/magazin/community/neumanns-cafe-berlin': typeof MagazinCommunityNeumannsCafeBerlinRoute
+  '/magazin/community/osmans-toechter-berlin': typeof MagazinCommunityOsmansToechterBerlinRoute
   '/magazin/community/partyservice-kuepper-nrw': typeof MagazinCommunityPartyserviceKuepperNrwRoute
   '/magazin/community/san-sebastian-berlin': typeof MagazinCommunitySanSebastianBerlinRoute
   '/magazin/community/seydioglu-baklava-burger': typeof MagazinCommunitySeydiogluBaklavaBurgerRoute
@@ -813,6 +821,7 @@ export interface FileRoutesByTo {
   '/magazin/community/la-grilladine-duesseldorf': typeof MagazinCommunityLaGrilladineDuesseldorfRoute
   '/magazin/community/lumara-cafe-berlin': typeof MagazinCommunityLumaraCafeBerlinRoute
   '/magazin/community/neumanns-cafe-berlin': typeof MagazinCommunityNeumannsCafeBerlinRoute
+  '/magazin/community/osmans-toechter-berlin': typeof MagazinCommunityOsmansToechterBerlinRoute
   '/magazin/community/partyservice-kuepper-nrw': typeof MagazinCommunityPartyserviceKuepperNrwRoute
   '/magazin/community/san-sebastian-berlin': typeof MagazinCommunitySanSebastianBerlinRoute
   '/magazin/community/seydioglu-baklava-burger': typeof MagazinCommunitySeydiogluBaklavaBurgerRoute
@@ -914,6 +923,7 @@ export interface FileRoutesById {
   '/magazin/community/la-grilladine-duesseldorf': typeof MagazinCommunityLaGrilladineDuesseldorfRoute
   '/magazin/community/lumara-cafe-berlin': typeof MagazinCommunityLumaraCafeBerlinRoute
   '/magazin/community/neumanns-cafe-berlin': typeof MagazinCommunityNeumannsCafeBerlinRoute
+  '/magazin/community/osmans-toechter-berlin': typeof MagazinCommunityOsmansToechterBerlinRoute
   '/magazin/community/partyservice-kuepper-nrw': typeof MagazinCommunityPartyserviceKuepperNrwRoute
   '/magazin/community/san-sebastian-berlin': typeof MagazinCommunitySanSebastianBerlinRoute
   '/magazin/community/seydioglu-baklava-burger': typeof MagazinCommunitySeydiogluBaklavaBurgerRoute
@@ -1015,6 +1025,7 @@ export interface FileRouteTypes {
     | '/magazin/community/la-grilladine-duesseldorf'
     | '/magazin/community/lumara-cafe-berlin'
     | '/magazin/community/neumanns-cafe-berlin'
+    | '/magazin/community/osmans-toechter-berlin'
     | '/magazin/community/partyservice-kuepper-nrw'
     | '/magazin/community/san-sebastian-berlin'
     | '/magazin/community/seydioglu-baklava-burger'
@@ -1111,6 +1122,7 @@ export interface FileRouteTypes {
     | '/magazin/community/la-grilladine-duesseldorf'
     | '/magazin/community/lumara-cafe-berlin'
     | '/magazin/community/neumanns-cafe-berlin'
+    | '/magazin/community/osmans-toechter-berlin'
     | '/magazin/community/partyservice-kuepper-nrw'
     | '/magazin/community/san-sebastian-berlin'
     | '/magazin/community/seydioglu-baklava-burger'
@@ -1211,6 +1223,7 @@ export interface FileRouteTypes {
     | '/magazin/community/la-grilladine-duesseldorf'
     | '/magazin/community/lumara-cafe-berlin'
     | '/magazin/community/neumanns-cafe-berlin'
+    | '/magazin/community/osmans-toechter-berlin'
     | '/magazin/community/partyservice-kuepper-nrw'
     | '/magazin/community/san-sebastian-berlin'
     | '/magazin/community/seydioglu-baklava-burger'
@@ -1291,6 +1304,7 @@ export interface RootRouteChildren {
   MagazinCommunityLaGrilladineDuesseldorfRoute: typeof MagazinCommunityLaGrilladineDuesseldorfRoute
   MagazinCommunityLumaraCafeBerlinRoute: typeof MagazinCommunityLumaraCafeBerlinRoute
   MagazinCommunityNeumannsCafeBerlinRoute: typeof MagazinCommunityNeumannsCafeBerlinRoute
+  MagazinCommunityOsmansToechterBerlinRoute: typeof MagazinCommunityOsmansToechterBerlinRoute
   MagazinCommunityPartyserviceKuepperNrwRoute: typeof MagazinCommunityPartyserviceKuepperNrwRoute
   MagazinCommunitySanSebastianBerlinRoute: typeof MagazinCommunitySanSebastianBerlinRoute
   MagazinCommunitySeydiogluBaklavaBurgerRoute: typeof MagazinCommunitySeydiogluBaklavaBurgerRoute
@@ -1878,6 +1892,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MagazinCommunityNeumannsCafeBerlinRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/magazin/community/osmans-toechter-berlin': {
+      id: '/magazin/community/osmans-toechter-berlin'
+      path: '/magazin/community/osmans-toechter-berlin'
+      fullPath: '/magazin/community/osmans-toechter-berlin'
+      preLoaderRoute: typeof MagazinCommunityOsmansToechterBerlinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/magazin/community/partyservice-kuepper-nrw': {
       id: '/magazin/community/partyservice-kuepper-nrw'
       path: '/magazin/community/partyservice-kuepper-nrw'
@@ -2229,6 +2250,8 @@ const rootRouteChildren: RootRouteChildren = {
   MagazinCommunityLumaraCafeBerlinRoute: MagazinCommunityLumaraCafeBerlinRoute,
   MagazinCommunityNeumannsCafeBerlinRoute:
     MagazinCommunityNeumannsCafeBerlinRoute,
+  MagazinCommunityOsmansToechterBerlinRoute:
+    MagazinCommunityOsmansToechterBerlinRoute,
   MagazinCommunityPartyserviceKuepperNrwRoute:
     MagazinCommunityPartyserviceKuepperNrwRoute,
   MagazinCommunitySanSebastianBerlinRoute:
