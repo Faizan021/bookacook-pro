@@ -208,5 +208,26 @@ To protect Speisely's marketplace funnel and prevent traffic or B2B inquiry leak
 3. **Automated Build Enforcement (`Rule 19` in `verify:graph`):**
    - `npm run verify:graph` scans all editorial & marketplace storefront routes and blocks the build if any direct contact link or outbound restaurant/competitor URL is introduced.
 
+---
+
+## 14. Mandatory Article & Editorial Magazine Gate (Zero-Bypass Pre-Commit & Build Block)
+
+Every new or updated magazine article (`src/routes/magazin.*.tsx`) is strictly enforced by **`Rule 20`** in `scripts/verify_agent_graph.js`, which runs automatically inside **`.husky/pre-commit`**, **`npm run build`**, **`npm run build:dev`** (`.husky/pre-push`), and **`npm run verify:graph`**. No commit, push, or build can succeed if any requirement below fails:
+
+1. **Zero Duplicate `<link rel="canonical">`:**
+   - NEVER add `{ rel: "canonical" }` to `Route.head.links`. `src/routes/__root.tsx` already emits `<link rel="canonical" href={canonicalUrl} />` globally for every clean route URL.
+2. **Full Machine-Readable & Visible Dates:**
+   - Include OpenGraph `<meta property="article:published_time" ... />` and `article:modified_time` with full ISO-8601 timestamps (`YYYY-MM-DDTHH:MM:SS+HH:MM`).
+   - Match those exact ISO timestamps in `Article` JSON-LD (`datePublished`, `dateModified`) AND render a visible `<time dateTime="YYYY-MM-DD">` element in the article header.
+3. **Complete Technical SEO, AEO & Schema Stack:**
+   - `title` `<= 58` chars, `meta[name="description"]` `<= 155` chars, `robots: "index, follow, max-image-preview:large"`, `og:type: "article"`, `og:image`, `twitter:card: "summary_large_image"`.
+   - JSON-LD `@graph` MUST include `Article` (or `NewsArticle`/`BlogPosting`), `FAQPage`, and `BreadcrumbList`.
+   - Exactly `1` `<h1>` heading per article route.
+4. **5-File Discovery & Sitemap Sync (Zero Orphan Pages):**
+   - Register every new article across ALL 5 files before committing: `src/data/magazineArticles.ts`, `src/routes/sitemap[.]xml.ts`, `src/routes/llms[.]txt.ts`, `public/llms.txt`, and `public/llms-full.txt`.
+5. **Luxury `4:3` Editorial Framing, LCP & Clean Prose:**
+   - All images must be `1200x900` (`4:3`) `.webp` (`< 350 KB`) inside `aspect-[4/3]` + `rounded-3xl` passe-partout borders, zero floating overlay pills (`Rule 15`), and hero `<img>` MUST set `fetchPriority="high"` and `decoding="sync"`.
+   - Zero AI clichés (`tapestry, testament, delve, symphony of flavors, culinary journey, nestled`), maximum `2` em-dashes (`—`) per article, bottom disclosure note, and zero restaurant contact/URL leakage (`Rule 19`).
+
 
 

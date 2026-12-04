@@ -1,8 +1,8 @@
 {
-  "lastRun": "2026-12-03T11:35:22.812Z",
+  "lastRun": "2026-12-04T09:14:10.625Z",
   "lastHttpStatus": 200,
-  "totalSitemapUrls": 104,
-  "lastSubmittedCount": 1,
+  "totalSitemapUrls": 107,
+  "lastSubmittedCount": 2,
   "urls": {
     "https://speisely.de": "",
     "https://speisely.de/restaurants": "",
@@ -29,6 +29,8 @@
     "https://speisely.de/contact": "",
     "https://speisely.de/magazin": "",
     "https://speisely.de/magazin/digital": "",
+    "https://speisely.de/magazin/reader": "",
+    "https://speisely.de/magazin/edition.html": "",
     "https://speisely.de/magazin/mediadaten": "",
     "https://speisely.de/magazin/schnitzel-schmiede": "2026-08-16",
     "https://speisely.de/magazin/speisely-visits": "",
@@ -54,6 +56,7 @@
     "https://speisely.de/magazin/community/king-tut-restaurant-berlin": "2026-10-06",
     "https://speisely.de/magazin/community/bbq-chicken-berlin-kreuzberg": "2026-10-07",
     "https://speisely.de/magazin/community/baba-pirzola-berlin": "2026-10-11",
+    "https://speisely.de/magazin/community/osmans-toechter-berlin": "2026-12-03",
     "https://speisely.de/restaurant/schnitzel-schmiede": "",
     "https://speisely.de/restaurant/haus-spaas": "",
     "https://speisely.de/restaurant/khan-baba": "",
@@ -107,7 +110,6 @@
     "https://speisely.de/planner/ort/duesseldorf": "",
     "https://speisely.de/restaurant/ort/moenchengladbach": "",
     "https://speisely.de/catering/ort/moenchengladbach": "",
-    "https://speisely.de/planner/ort/moenchengladbach": "",
-    "https://speisely.de/magazin/community/osmans-toechter-berlin": ""
+    "https://speisely.de/planner/ort/moenchengladbach": ""
   }
 }

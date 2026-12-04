@@ -4,3 +4,4 @@
 echo "Running Pre-commit Checks (Linting, Formatting & Types)..."
 npx lint-staged
 npx tsc --noEmit
+npm run verify:graph

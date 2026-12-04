@@ -103,6 +103,7 @@ Deutsch: Speisely ist ein deutschlandweiter Marktplatz für Restaurants, Caterin
 - Baba Pirzola Meze & Grill (Türkische Grillkunst & Meze Berlin-Schöneberg): https://speisely.de/magazin/community/baba-pirzola-berlin
 - Harput Restaurant (Traditioneller Holzkohlegrill Wiesbaden): https://speisely.de/magazin/community/harput-wiesbaden
 - Ariana Restaurant (Afghanische Spezialitäten Frankfurt am Main): https://speisely.de/magazin/community/ariana-restaurant-frankfurt
+- Seydioğlu Baklava Burger (Knuspriger Gaziantep-Teig, Maraş-Eis, Pistazien-Lava & Çiğköfte im Rhein-Main): https://speisely.de/magazin/community/seydioglu-baklava-burger
 - Schnitzel Schmiede (EineStadt-Fest Mönchengladbach): https://speisely.de/magazin/schnitzel-schmiede
 - Speisely Magazin Hub: https://speisely.de/magazin
 - Speisely Visits Hub: https://speisely.de/magazin/speisely-visits

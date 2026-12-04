@@ -1,4 +1,4 @@
-# Speisely — Daily Search Central & Growth Action Brief (2026-12-03)
+# Speisely — Daily Search Central & Growth Action Brief (2026-12-04)
 
 > **Automatisiert erzeugt durch:** `npm run check:seo:daily`  
 > **Mandat:** Tägliche Prüfung gemäß `AGENTS.md` Abschnitt 12
@@ -7,11 +7,27 @@
 
 ## 0. Neu seit letztem Check
 
-- ✅ Keine neuen Google-, Bing- oder Industry-Meldungen seit dem letzten Lauf.
+- 🆕 **Neues Google Doku-Update:** [Bringing the ecosystem carousel to AI Mode](https://developers.google.com/search/updates#december-2026) (`2026-12-03`)
+- 🆕 **Neues Google Doku-Update:** [Consolidated the AI features documentation into the AI optimization guide](https://developers.google.com/search/updates#december-2026) (`2026-12-02`)
+- 🆕 **Search Engine Roundtable:** [Google Aggregator & Supplier Features Can Show In AI Mode / AI Overviews](https://www.seroundtable.com/google-aggregator-supplier-ai-search-42682.html) (`2026-12-04`)
+- 🆕 **Search Engine Roundtable:** [Gemini 4 Neon Now On Google AI Mode For Subscribers](https://www.seroundtable.com/google-ai-mode-gemini-4-neon-42681.html) (`2026-12-04`)
+- 🆕 **Search Engine Roundtable:** [Comparison Shopping Service (CSS) To Control Google Shopping Ads Carousel](https://www.seroundtable.com/css-google-shopping-carousel-changes-42679.html) (`2026-12-03`)
+- 🆕 **Search Engine Roundtable:** [Lost Followers With Google Search Profile Favorites Change - It's Migrating](https://www.seroundtable.com/lost-followers-google-search-profile-favorites-42678.html) (`2026-12-03`)
+- 🆕 **Search Engine Roundtable:** [Daily Search Forum Recap: December 3, 2026](https://www.seroundtable.com/recap-12-03-2026-42674.html) (`2026-12-03`)
 
 ## 0b. Update-Entscheidungsmatrix (Benefit · Demerit · System-Alignment)
 
-- ✅ Keine neuen Meldungen zu bewerten — bestehende Architektur & **7-Tage Anti-Churn Gate** laufen stabil.
+> Pflichtprüfung vor jeder Umsetzung gemäß `AGENTS.md` §12 (kein blindes Kopieren von Trends):
+
+| Update | Nützlicher Benefit für Speisely? | Demerit / Risiko (Churn, Bloat, Spam)? | System-Alignment Urteil |
+| :--- | :--- | :--- | :---: |
+| 📄 Google Docs: [Bringing the ecosystem carousel to AI Mode](https://developers.google.com/search/updates#december-2026) | Technische Search-Central Regel prüfen | Soft-404 / Schema / Meta Regression vermeiden | **PRÜFEN (ADOPT / SKIP)** |
+| 📄 Google Docs: [Consolidated the AI features documentation into the AI optimization guide](https://developers.google.com/search/updates#december-2026) | Technische Search-Central Regel prüfen | Soft-404 / Schema / Meta Regression vermeiden | **PRÜFEN (ADOPT / SKIP)** |
+| 📰 Search Engine Roundtable: [Google Aggregator & Supplier Features Can Show In AI Mode / AI Overviews](https://www.seroundtable.com/google-aggregator-supplier-ai-search-42682.html) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |
+| 📰 Search Engine Roundtable: [Gemini 4 Neon Now On Google AI Mode For Subscribers](https://www.seroundtable.com/google-ai-mode-gemini-4-neon-42681.html) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |
+| 📰 Search Engine Roundtable: [Comparison Shopping Service (CSS) To Control Google Shopping Ads Carousel](https://www.seroundtable.com/css-google-shopping-carousel-changes-42679.html) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |
+| 📰 Search Engine Roundtable: [Lost Followers With Google Search Profile Favorites Change - It's Migrating](https://www.seroundtable.com/lost-followers-google-search-profile-favorites-42678.html) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |
+| 📰 Search Engine Roundtable: [Daily Search Forum Recap: December 3, 2026](https://www.seroundtable.com/recap-12-03-2026-42674.html) | Früherkennung von SERP-/AI-Overview Shifts | Drittanbieter-Hype gegen offizielle Doku verifizieren | **PRÜFEN (MONITOR / SKIP)** |
 
 ---
 
@@ -28,18 +44,18 @@ Letzte abgeschlossene Updates:
 
 ## 2. Neueste Google Search Central Dokumentations-Updates
 
-- `2026-11-27` — [Ported still-relevant guidance from 2005 blog posts](https://developers.google.com/search/updates#november-2026)
-- `2026-11-27` — [Expanded guidance on handling 404 errors](https://developers.google.com/search/updates#november-2026)
-- `2026-11-24` — [Added a ranking section to the Search Central documentation](https://developers.google.com/search/updates#november-2026)
-- `2026-11-24` — [Added documentation about generative AI controls and attribution](https://developers.google.com/search/updates#november-2026)
-- `2026-11-23` — [Added an FAQ to the back button hijacking spam policy](https://developers.google.com/search/updates#november-2026)
+- `2026-12-03` — [Bringing the ecosystem carousel to AI Mode](https://developers.google.com/search/updates#december-2026)
+- `2026-12-02` — [Consolidated the AI features documentation into the AI optimization guide](https://developers.google.com/search/updates#december-2026)
+- `2026-12-02` — [Expanded the aggregator and supplier units to include South Africa](https://developers.google.com/search/updates#december-2026)
+- `2026-12-01` — [Added tips for using new generative AI reporting in Search Console](https://developers.google.com/search/updates#december-2026)
+- `2026-12-01` — [Updated preferred sources and Search profile documentation for favorites](https://developers.google.com/search/updates#december-2026)
 
 ## 3. Neueste Google Search Central Blog-Meldungen (inkl. Zusammenfassung)
 
 - `2026-12-01` — [How to be heard within the AI search conversation](https://developers.google.com/search/blog/2026/12/the-ai-search-conversation)
-  > As the way people are searching changes, we know website owners, businesses, creators and others are wondering what new things they should be doing to succeed in Google Search and its AI features. Our generative AI search features (such as AI Overviews and AI Mode) are built on our core Search ranking and quality systems, so the SEO guidance we've given over the years remains valid. But there is a unique aspect to AI responses that differs from the "10 blue links" that SEO has been built around. There's a conversation happening within them. In this post, we'll provide actionable tips about having your voice heard in those conversations and show how our new Search Console reporting gives you the insights to measure it. Our generative AI Search features enable people to be conversational in how they search and ask more of what's on their mind. People talk to our systems in the way they would talk with a real person, using entire sentences or paragraphs. The average AI Mode search is triple the length of a traditional Search query! With generative AI features in Search, people are asking more questions than ever, and they're asking questions that are more nuanced and specific.
+  > ユーザーの検索方法が変化するにつれて、ウェブサイトの所有者、企業、クリエイターなどは、Google 検索とその AI 機能で成功するために、どのような新しいことをすべきか疑問に思っていることでしょう。Google の生成 AI 検索機能（AI による概要や AI モードなど）は、コアとなる検索ランキングと品質システムに基づいて構築されているため、Google が長年にわたって提供してきた SEO ガイダンスは引き続き有効です。 しかし、AI の回答には、SEO が構築されてきた「10 件の青いリンク」とは異なる独自の側面があります。その中で会話が行われています。この記事では、こうした会話で自社の声を届けるための実践的なヒントをご紹介するとともに、新しい Search Console レポートでその効果を測定するためのインサイトを得る方法について説明します。 Google の生成 AI 検索機能により、ユーザーは 会話形式で検索 し、考えていることをより詳しく質問できるようになります。ユーザーは、まるで実在する人物と話すように、文章全体や段落を使って私たちのシステムに話しかけます。AI モードでの検索は、従来の検索クエリの 3 倍の長さ です。検索の生成 AI 機能により、ユーザーはこれまで以上に多くの質問をするようになり、よりニュアンスが細かく具体的な質問をするようになっています。
 - `2026-12-01` — [Deeper insights into your Search generative AI and property group performance in Search Console](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights)
-  > Grâce à l'IA dans la recherche, les internautes posent des questions plus nuancées et spécifiques à Google, tout en recherchant de plus en plus de contenus dans différents formats multimédias et auprès de sources de confiance. Pour aider les éditeurs, les marques et les créateurs à se faire connaître, nous avons développé de nouveaux outils de reporting dans la Search Console. Ils permettent de mieux comprendre comment les internautes trouvent leur contenu dans la recherche Google. Plus tôt cette année, nous avons lancé des rapports sur les performances dans l'IA générative dans la Recherche dédiés dans la Search Console. Ils vous aident à comprendre à quelle fréquence vos contenus apparaissent dans les fonctionnalités d'IA générative dans la Recherche et Discover. Nous avons également lancé les propriétés de plate-forme pour vous permettre de mesurer les performances de vos contenus vidéo et sur les réseaux sociaux dans la recherche Google. Aujourd'hui, nous étendons ces fonctionnalités avec quatre mises à jour de la Search Console. Notre objectif est de vous donner une vue plus complète de la façon dont vos audiences découvrent vos contenus et interagissent avec eux dans les expériences d'IA générative de Google et sur l'ensemble de votre présence sur le Web :
+  > With AI in Search, people are bringing more nuanced and specific questions to Google, while increasingly seeking out content across a range of media formats and from sources they trust. To help publishers, brands, and creators get discovered, we have been building new reporting tools in Search Console that provide clearer visibility into how people find their content on Google Search. Earlier this year, we introduced dedicated Search generative AI performance reports in Search Console to help you understand how often your content appears in generative AI features on Search and Discover. We also launched platform properties so you can measure your social and video content performance on Google Search. Today, we're expanding on these capabilities with four Search Console updates. Our goal is to give you a more complete view of how your audiences discover and engage with your content across Google's generative AI experiences and across your broader web presence:
 - `2026-11-16` — [New filtering and reporting capabilities in the Search Analytics API](https://developers.google.com/search/blog/2026/11/search-analytics-api-update)
 - `2026-11-11` — [Moving to a CDN without overwhelming your origin (or blocking Googlebot)](https://developers.google.com/search/blog/2026/11/crawling-cdn)
 - `2026-11-04` — [Search Central Live in Zurich is back!](https://developers.google.com/search/blog/2026/11/search-central-live-zurich-2026)
@@ -61,31 +77,31 @@ Letzte abgeschlossene Updates:
 
 ## 3c. AI Search & Industry News (Search Engine Roundtable)
 
-- `2026-12-02` — [Gemini 4 Powers Google Search Live](https://www.seroundtable.com/google-search-live-gemini-4-42668.html)
-  > Google announced Gemini 4 Live today and it is already powering Google Search Live. Google said this adds multimodal output to voice conversations, and it will roll out globally over the coming weeks.
-- `2026-12-02` — [Google Search Consolidated Some Of Its AI Documentation](https://www.seroundtable.com/google-search-consolidated-ai-documentation-42667.html)
-  > Google has been busy updating its Google Search developer documentation on AI guidance and AI Search features. Some of those are about the new click and CTR data in the Search Console reports and some are to consolidate the documentation to clean up some of its older content.
-- `2026-12-02` — [Daily Search Forum Recap: December 2, 2026](https://www.seroundtable.com/recap-12-02-2026-42659.html)
-  > Here is a recap of what happened in the search forums today, through the eyes of the Search Engine Roundtable and other search forums on the web. Today I celebrate 23 years of writing about search...
-- `2026-12-02` — [23 Years Covering The Search Industry](https://www.seroundtable.com/23-years-old-42529.html)
-  > Today marks the 23rd anniversary of when I started this site, the Search Engine Roundtable. I was 23 years old when I started this site, compiling what the search community and search industry were talking about, and for half of my life now, I've been doing the same thing, day in and day out.
-- `2026-12-02` — [Google AI Overviews For Brands & Its Reputation Management Concerns](https://www.seroundtable.com/google-ai-overviews-reputation-management-42635.html)
-  > As you know, Google is showing AI Overviews for brand names now, often and they almost always show up on the right side. But did you know these AI Overviews sometimes don't say the most positive things about your brand?
+- `2026-12-04` — [Google Aggregator & Supplier Features Can Show In AI Mode / AI Overviews](https://www.seroundtable.com/google-aggregator-supplier-ai-search-42682.html)
+  > Google updated the aggregator feature and supplier feature help documentation to state that these features can also in the AI Mode and AI Overviews results within Google Search. This follows Google's update to the ecosystem carousel documentation earlier today, which added AI Mode support.
+- `2026-12-04` — [Gemini 4 Neon Now On Google AI Mode For Subscribers](https://www.seroundtable.com/google-ai-mode-gemini-4-neon-42681.html)
+  > Google AI Mode in Google Search now offers the latest Gemini model, Gemini 4 Neon, for Google AI Pro & Ultra subscribers. Google announced Gemini 4 Neon a couple of weeks ago and it is now finally in Google AI Mode.
+- `2026-12-03` — [Comparison Shopping Service (CSS) To Control Google Shopping Ads Carousel](https://www.seroundtable.com/css-google-shopping-carousel-changes-42679.html)
+  > I am hearing rumors of really big changes coming to the Google Shopping carousel within most of the European regions where instead of competing for individual ad positions within a Google Shopping Ads carousel, Comparison Shopping Services (CSSs) will now compete to display their own version of the entire Google Shopping Ads carousel.
+- `2026-12-03` — [Lost Followers With Google Search Profile Favorites Change - It's Migrating](https://www.seroundtable.com/lost-followers-google-search-profile-favorites-42678.html)
+  > If you lost followers on your publisher or creators Google Search Profile, you are not alone. This is due to the new Favorites feature that is combining the preferred sources and follow feature and the data is still migrating. Rajan Patel from Google said on X, "We're migrating things over carefully, but I recognize this in between state isn't i...
+- `2026-12-03` — [Daily Search Forum Recap: December 3, 2026](https://www.seroundtable.com/recap-12-03-2026-42674.html)
+  > Here is a recap of what happened in the search forums today...
 
 ---
 
 ## 4. Live Search Console Telemetry
 
-- **Zeitraum:** `2026-11-03` bis `2026-12-01`
-- **Web Search Gesamt:** **4 Klicks** | **491 Impressionen**
+- **Zeitraum:** `2026-11-04` bis `2026-12-02`
+- **Web Search Gesamt:** **5 Klicks** | **503 Impressionen**
 - **Multimodal / Google Lens (`webMultimodal`):** **0 Klicks** | **0 Impressionen**
 - **Instagram Platform Property (`@speisely`):** Verknüpft / Daten erscheinen binnen ~48h
 - **Branded vs. Non-Branded:** Noch nicht für diese Domain freigeschaltet (abwarten)
 
 ## 4b. Live Bing Webmaster Telemetry
 
-- **28d Traffic:** **2 Klicks** | **121 Impressionen**
-- **Index & Crawl (2026-12-02):** 57 Seiten im Index · 74 gecrawlt · 12 Crawl-Fehler
+- **28d Traffic:** **2 Klicks** | **117 Impressionen**
+- **Index & Crawl (2026-12-03):** 55 Seiten im Index · 68 gecrawlt · 16 Crawl-Fehler
 - **Top Queries:** `baba pirzola` (0K / 39I), `speisely` (2K / 20I), `haus spaas mönchengladbach` (0K / 13I), `lumara cafe berlin` (0K / 6I), `catering preise` (0K / 5I)
 
 ## 4c. Google URL Inspection (Core Money Pages)
@@ -120,11 +136,11 @@ Letzte abgeschlossene Updates:
 | `Magazin edition.html HTTP check` | **HTTP 200** | ✅ OK | Direkte Antwort |
 | `City hub Berlin HTTP check` | **HTTP 200** | ✅ OK | Direkte Antwort |
 | `Subdomain Relative-Link Guard` | **0 bad rel links** | ✅ OK | Alle Marketplace-Links auf https://speisely.de/... |
-| `edition.html Internal Links` | **10/10 HTTP 200** | ✅ OK | Keine 404/3xx Hotspots in edition.html |
+| `edition.html Internal Links` | **11/11 HTTP 200** | ✅ OK | Keine 404/3xx Hotspots in edition.html |
 | `City Hub Relative-Img Guard` | **0 bare keys** | ✅ OK | Alle Vendor-Bilder mit absolutem Pfad/URL |
 | `Snippet Controls (AI Overviews)` | **Unrestricted** | ✅ OK | Kein `nosnippet` / enges `max-snippet` |
 | `Echte Änderungsdaten (No Fake Dates)` | **Statisch/Echt** | ✅ OK | Root Schema & `sitemap.xml` ohne `new Date()`-Churn |
-| `IndexNow Sitemap Sync (Bing/Copilot)` | **In Sync** | ✅ OK | 104 Sitemap-URLs aktuell (0 Spam) |
+| `IndexNow Sitemap Sync (Bing/Copilot)` | **HTTP 200** | ✅ OK | 2 neu/geändert von 107 URLs gepusht |
 
 ---
 

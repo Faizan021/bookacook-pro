@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-03T11:08:30.465Z",
+  "lastRun": "2026-12-04T09:13:53.748Z",
   "seenBlogs": [
     "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation",
     "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
@@ -12,7 +12,13 @@
     "2026-11-27|Expanded guidance on handling 404 errors",
     "2026-11-24|Added a ranking section to the Search Central documentation",
     "2026-11-24|Added documentation about generative AI controls and attribution",
-    "2026-11-23|Added an FAQ to the back button hijacking spam policy"
+    "2026-11-23|Added an FAQ to the back button hijacking spam policy",
+    "2026-12-02|Expanded the aggregator and supplier units to include South Africa",
+    "2026-12-01|Added tips for using new generative AI reporting in Search Console",
+    "2026-12-01|Updated preferred sources and Search profile documentation for favorites",
+    "2026-12-01|Added information about the googsrc=ai-uk URL parameter",
+    "2026-12-03|Bringing the ecosystem carousel to AI Mode",
+    "2026-12-02|Consolidated the AI features documentation into the AI optimization guide"
   ],
   "seenIncidents": [
     "AXrqxXXdtSjj3672ux7X",
@@ -38,6 +44,11 @@
     "https://www.seroundtable.com/google-search-consolidated-ai-documentation-42667.html",
     "https://www.seroundtable.com/recap-12-02-2026-42659.html",
     "https://www.seroundtable.com/23-years-old-42529.html",
-    "https://www.seroundtable.com/google-ai-overviews-reputation-management-42635.html"
+    "https://www.seroundtable.com/google-ai-overviews-reputation-management-42635.html",
+    "https://www.seroundtable.com/google-aggregator-supplier-ai-search-42682.html",
+    "https://www.seroundtable.com/google-ai-mode-gemini-4-neon-42681.html",
+    "https://www.seroundtable.com/css-google-shopping-carousel-changes-42679.html",
+    "https://www.seroundtable.com/lost-followers-google-search-profile-favorites-42678.html",
+    "https://www.seroundtable.com/recap-12-03-2026-42674.html"
   ]
 }

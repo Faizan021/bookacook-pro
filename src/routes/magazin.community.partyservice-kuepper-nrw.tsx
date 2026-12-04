@@ -50,6 +50,7 @@ export const Route = createFileRoute("/magazin/community/partyservice-kuepper-nr
         property: "og:image",
         content: "https://speisely.de/magazin/partyservice-kuepper/kuepper_bbq_grill_platter.webp",
       },
+      { property: "og:type", content: "article" },
       {
         property: "og:url",
         content: "https://speisely.de/magazin/community/partyservice-kuepper-nrw",

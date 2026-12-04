@@ -877,6 +877,192 @@ function rule19_NoDirectRestaurantOrCatererLinks() {
   }
 }
 
+// =============================================================================
+// RULE 20 — Strict Magazine Article SEO, AEO & Publication Gate (Zero-Bypass)
+// =============================================================================
+function rule20_StrictArticlePublicationGate() {
+  const excludedMagazinFiles = new Set([
+    'magazin.index.tsx',
+    'magazin.digital.tsx',
+    'magazin.mediadaten.tsx',
+    'magazin.reader.tsx',
+    'magazin.speisely-visits.tsx',
+    'magazin.speisely-visits.index.tsx',
+  ]);
+
+  const articleFiles = collectFiles(ROUTES_DIR).filter((filePath) => {
+    const base = path.basename(filePath);
+    if (!base.startsWith('magazin.')) return false;
+    if (excludedMagazinFiles.has(base)) return false;
+    if (base.endsWith('.index.tsx')) return false;
+    return base.endsWith('.tsx');
+  });
+
+  const magazineArticlesTs = fs.existsSync('src/data/magazineArticles.ts')
+    ? fs.readFileSync('src/data/magazineArticles.ts', 'utf8')
+    : '';
+  const sitemapTs = fs.existsSync(path.join(ROUTES_DIR, 'sitemap[.]xml.ts'))
+    ? fs.readFileSync(path.join(ROUTES_DIR, 'sitemap[.]xml.ts'), 'utf8')
+    : '';
+  const llmsDynamicTs = fs.existsSync(path.join(ROUTES_DIR, 'llms[.]txt.ts'))
+    ? fs.readFileSync(path.join(ROUTES_DIR, 'llms[.]txt.ts'), 'utf8')
+    : '';
+  const llmsPublicTxt = fs.existsSync('public/llms.txt') ? fs.readFileSync('public/llms.txt', 'utf8') : '';
+  const llmsFullTxt = fs.existsSync('public/llms-full.txt') ? fs.readFileSync('public/llms-full.txt', 'utf8') : '';
+  const footerTs = fs.existsSync('src/components/SiteFooter.tsx')
+    ? fs.readFileSync('src/components/SiteFooter.tsx', 'utf8')
+    : '';
+
+  // Legacy articles published prior to Dec 3, 2026 strict schema/date rollout
+  const LEGACY_ARTICLES_PRE_2026_12_03 = new Set([
+    'magazin.community.alzaeem-restaurant-berlin.tsx',
+    'magazin.community.ariana-restaurant-frankfurt.tsx',
+    'magazin.community.baba-pirzola-berlin.tsx',
+    'magazin.community.bbq-chicken-berlin-kreuzberg.tsx',
+    'magazin.community.bebeq-restaurant-berlin.tsx',
+    'magazin.community.chicken-krush-prag.tsx',
+    'magazin.community.garcon-de-cafe-berlin.tsx',
+    'magazin.community.harput-wiesbaden.tsx',
+    'magazin.community.haus-spaas-moenchengladbach.tsx',
+    'magazin.community.king-tut-restaurant-berlin.tsx',
+    'magazin.community.kokio-berlin.tsx',
+    'magazin.community.la-grilladine-duesseldorf.tsx',
+    'magazin.community.lumara-cafe-berlin.tsx',
+    'magazin.community.neumanns-cafe-berlin.tsx',
+    'magazin.community.partyservice-kuepper-nrw.tsx',
+    'magazin.community.san-sebastian-berlin.tsx',
+    'magazin.community.seydioglu-baklava-burger.tsx',
+    'magazin.community.thronburger-berlin.tsx',
+    'magazin.schnitzel-schmiede.tsx',
+    'magazin.speisely-visits.mandy-restaurant-berlin-neukoelln.tsx',
+    'magazin.speisely-visits.nadir-gullu-baklava-muenchen.tsx',
+    'magazin.speisely-visits.shawarma-albaik-berlin.tsx',
+  ]);
+
+  let gateErrors = 0;
+
+  for (const filePath of articleFiles) {
+    const base = path.basename(filePath);
+    const rel = path.relative('.', filePath);
+    const content = fs.readFileSync(filePath, 'utf8');
+    const routeMatch = content.match(/createFileRoute\(\s*["']([^"']+)["']\s*\)/);
+    const routePath = routeMatch ? routeMatch[1] : null;
+    const slug = routePath ? routePath.split('/').pop() : null;
+
+    if (!routePath || !slug || routePath.includes('$')) continue;
+
+    // 1. Mandatory 5-file Discovery, AEO & Sitemap sync + zero orphan links (ALL articles)
+    if (!magazineArticlesTs.includes(routePath)) {
+      fail('20', rel, `Article missing from src/data/magazineArticles.ts (${routePath}). Add it to keep /magazin & /community linked.`);
+      gateErrors++;
+    }
+    if (!sitemapTs.includes(slug)) {
+      fail('20', rel, `Article missing from src/routes/sitemap[.]xml.ts (${slug}).`);
+      gateErrors++;
+    }
+    if (!llmsDynamicTs.includes(slug)) {
+      fail('20', rel, `Article missing from src/routes/llms[.]txt.ts (${slug}).`);
+      gateErrors++;
+    }
+    if (!llmsPublicTxt.includes(slug)) {
+      fail('20', rel, `Article missing from public/llms.txt (${slug}).`);
+      gateErrors++;
+    }
+    if (!llmsFullTxt.includes(slug)) {
+      fail('20', rel, `Article missing from public/llms-full.txt (${slug}).`);
+      gateErrors++;
+    }
+    if (!magazineArticlesTs.includes(routePath) && !footerTs.includes(routePath)) {
+      fail('20', rel, `Orphan article page (${routePath}) has no incoming link in magazineArticles.ts or SiteFooter.tsx.`);
+      gateErrors++;
+    }
+
+    // 2. Mandatory SEO Meta & Article Schema (ALL articles)
+    if (!/"@type":\s*(?:\[[^\]]*)?["'](?:Article|NewsArticle|BlogPosting)["']/.test(content)) {
+      fail('20', rel, 'Article missing Schema.org Article / NewsArticle / BlogPosting JSON-LD block.');
+      gateErrors++;
+    }
+    if (!content.includes('"datePublished"') && !content.includes('datePublished:')) {
+      fail('20', rel, 'Article JSON-LD missing "datePublished".');
+      gateErrors++;
+    }
+    if (!content.includes('"dateModified"') && !content.includes('dateModified:')) {
+      fail('20', rel, 'Article JSON-LD missing "dateModified".');
+      gateErrors++;
+    }
+    if (!/property:\s*["']og:type["'],\s*content:\s*["']article["']/.test(content)) {
+      fail('20', rel, 'Article head.meta missing og:type="article".');
+      gateErrors++;
+    }
+    if (/property:\s*["']og:image["']/.test(content) === false || /name:\s*["']twitter:card["']/.test(content) === false) {
+      fail('20', rel, 'Article head.meta missing og:image or twitter:card.');
+      gateErrors++;
+    }
+
+    // 3. Anti-AI cliché check (ALL articles)
+    const clicheMatch = content.match(/\b(?:tapestry|testament|delve|symphony of flavors|culinary journey|nestled)\b/i);
+    if (clicheMatch) {
+      fail('20', rel, `Banned AI cliché detected ("${clicheMatch[0]}"). Replace with grounded culinary journalism.`);
+      gateErrors++;
+    }
+
+    // 4. Strict Zero-Bypass Quality, Canonical & Freshness Gate for all new & post-Dec-3 articles
+    if (!LEGACY_ARTICLES_PRE_2026_12_03.has(base)) {
+      // 4a. Forbid duplicate rel="canonical" in child route (root shell emits global canonical)
+      if (/rel:\s*["']canonical["']/.test(content)) {
+        fail('20', rel, 'Duplicate canonical link detected in Route.head.links. __root.tsx already renders <link rel="canonical"> globally.');
+        gateErrors++;
+      }
+      // 4b. Machine-readable OpenGraph article timestamps + ISO timestamps in JSON-LD + visible <time>
+      if (!/property:\s*["']article:published_time["']/.test(content) || !/property:\s*["']article:modified_time["']/.test(content)) {
+        fail('20', rel, 'New article missing article:published_time / article:modified_time OpenGraph meta tags.');
+        gateErrors++;
+      }
+      if (!/datePublished:\s*["']\d{4}-\d{2}-\d{2}T/.test(content) || !/dateModified:\s*["']\d{4}-\d{2}-\d{2}T/.test(content)) {
+        fail('20', rel, 'New article JSON-LD datePublished / dateModified must use full ISO-8601 format (YYYY-MM-DDTHH:MM:SS+HH:MM).');
+        gateErrors++;
+      }
+      if (!/<time\b[^>]*\bdateTime=/.test(content)) {
+        fail('20', rel, 'New article must render a visible <time dateTime="YYYY-MM-DD"> element in the header.');
+        gateErrors++;
+      }
+      // 4c. Mandatory robots max-image-preview + FAQPage + BreadcrumbList AEO schemas
+      if (!/content:\s*["'][^"']*max-image-preview:large/.test(content)) {
+        fail('20', rel, 'New article head.meta missing robots="index, follow, max-image-preview:large".');
+        gateErrors++;
+      }
+      if (!content.includes('"FAQPage"') || !content.includes('"BreadcrumbList"')) {
+        fail('20', rel, 'New article JSON-LD must include both "FAQPage" and "BreadcrumbList" alongside "Article".');
+        gateErrors++;
+      }
+      // 4d. Hero LCP decoding="sync" & fetchPriority="high" + 4:3 passe-partout framing
+      if (!/fetchPriority=["']high["']/.test(content) || !/decoding=["']sync["']/.test(content)) {
+        fail('20', rel, 'New article hero <img> must declare fetchPriority="high" and decoding="sync" for LCP.');
+        gateErrors++;
+      }
+      if (!content.includes('aspect-[4/3]') || !content.includes('rounded-3xl')) {
+        fail('20', rel, 'New article images must use 4:3 luxury passe-partout framing (aspect-[4/3] inside rounded-3xl card).');
+        gateErrors++;
+      }
+      // 4e. Exact 1 H1 + zero em-dash overuse (max 2)
+      const h1Count = [...content.matchAll(/<h1[\s>]/g)].length;
+      if (h1Count !== 1) {
+        fail('20', rel, `New article must have exactly 1 <h1> heading (found ${h1Count}).`);
+        gateErrors++;
+      }
+      const emDashCount = (content.match(/—/g) || []).length;
+      if (emDashCount > 2) {
+        fail('20', rel, `Em-dash overuse detected (${emDashCount} em-dashes > 2 max). Use commas, colons, or parentheses.`);
+        gateErrors++;
+      }
+    }
+  }
+
+  if (gateErrors === 0) {
+    pass('20', `Strict Article Publication Gate passed across ${articleFiles.length} magazine routes`);
+  }
+}
+
 // RUN ALL RULES
 // =============================================================================
 console.log();
@@ -904,6 +1090,7 @@ rule16_PerformanceAndAccessibilityGuardrails();
 rule17_MobileErgonomicsAndZeroClip();
 rule18_StaticHtmlAndRedirectHygiene();
 rule19_NoDirectRestaurantOrCatererLinks();
+rule20_StrictArticlePublicationGate();
 
 console.log();
 console.log('──────────────────────────────────────────────────────');

@@ -49,3 +49,25 @@ Follow these rules whenever writing, auditing, or designing articles, Community 
    - For real metrics (like PageSpeed 99+ or +120% inquiries), cite the exact benchmark context.
 2. **Transparent Disclosures:**
    - Always specify the disclosure type on community and on-site visits (`selbst-bezahlt`, `eingeladen`, or `gesponsert / verifizierter Partner`).
+
+---
+
+## 4. Mandatory Publication, SEO & AEO Gate (Enforced by `verify:graph` Rule 20)
+
+Every new article route (`src/routes/magazin.*.tsx`) is **hard-blocked on pre-commit, pre-push, and build** unless ALL checks below pass:
+
+1. **Zero Duplicate Canonical:** Do NOT declare `links: [{ rel: "canonical" }]` inside `Route.head` (`__root.tsx` emits canonical globally).
+2. **Machine-Readable & Visible Dates:**
+   - `head.meta` must include `article:published_time` and `article:modified_time` (`YYYY-MM-DDTHH:MM:SS+HH:MM`).
+   - JSON-LD `Article` must use matching ISO-8601 `datePublished` / `dateModified`.
+   - Header must render a visible `<time dateTime="YYYY-MM-DD">` element.
+3. **Full SEO/AEO Head & Schema:**
+   - `title <= 58` chars, `description <= 155` chars, `robots: "index, follow, max-image-preview:large"`, `og:type: "article"`, `og:image`, `twitter:card: "summary_large_image"`.
+   - JSON-LD `@graph` must contain `Article` + `FAQPage` + `BreadcrumbList`.
+   - Exactly one `<h1>` on the page.
+4. **Hero LCP & Prose Limits:**
+   - Hero `<img>` must set `fetchPriority="high"` and `decoding="sync"`.
+   - Maximum `2` em-dashes (`—`) per file; zero AI cliché words (`tapestry, testament, delve, symphony of flavors, culinary journey, nestled`).
+   - Zero restaurant contact or external restaurant/competitor links (`Rule 19`).
+5. **Mandatory 5-File Discovery Sync:**
+   - Register the article in `src/data/magazineArticles.ts`, `src/routes/sitemap[.]xml.ts`, `src/routes/llms[.]txt.ts`, `public/llms.txt`, and `public/llms-full.txt`.

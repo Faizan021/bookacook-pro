@@ -52,6 +52,7 @@ export const Route = createFileRoute("/magazin/community/haus-spaas-moenchenglad
         property: "og:image",
         content: "https://speisely.de/slide1_schnitzel_hero.webp",
       },
+      { property: "og:type", content: "article" },
       {
         property: "og:url",
         content: "https://speisely.de/magazin/community/haus-spaas-moenchengladbach",
