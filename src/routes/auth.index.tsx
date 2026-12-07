@@ -120,7 +120,7 @@ function AuthPage() {
   // Unified Form Schema
   const formSchema = z
     .object({
-      email: z.string().email(tt("Gültige E-Mail erforderlich.", "Valid email required.")),
+      email: z.string().trim().email(tt("Gültige E-Mail erforderlich.", "Valid email required.")),
       password: z.string().optional(),
       confirmPassword: z.string().optional(),
       fullName: z.string().optional(),
