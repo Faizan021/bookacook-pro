@@ -134,6 +134,8 @@ function AuthPage() {
       business_address: z.string().optional(),
       service_city: z.string().optional(),
       service_area: z.string().optional(),
+      website_url: z.string().optional(),
+      offering_type: z.enum(["catering", "daily_orders", "both"]).optional(),
     })
     .superRefine((data, ctx) => {
       const currentMode = modeRef.current;
@@ -218,6 +220,8 @@ function AuthPage() {
       business_address: "",
       service_city: city || "",
       service_area: "",
+      website_url: "",
+      offering_type: "both",
     },
   });
 
@@ -266,6 +270,8 @@ function AuthPage() {
                     license_number: values.license_number,
                     service_city: values.service_city,
                     service_area: values.service_area,
+                    website_url: values.website_url,
+                    offering_type: values.offering_type || "both",
                   }
                 : undefined,
             },
@@ -622,12 +628,45 @@ function AuthPage() {
 
           {mode === "signup" && isPartner && (
             <div className="rounded-xl border border-forest/20 bg-forest/5 p-4 space-y-4">
-              <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800 font-medium">
-                📋{" "}
+              <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 font-medium">
+                ✨{" "}
                 {tt(
-                  "Unverbindliche Interessensbekundung – es entsteht kein kostenpflichtiger Vertrag.",
-                  "Non-binding expression of interest — no paid contract is created.",
+                  "60-Sekunden-Setup: Link angeben — wir bauen euer Profil kostenlos auf und schicken euch die Vorschau per WhatsApp/E-Mail. Kein Vertrag, keine Fixkosten für Catering.",
+                  "60-Second Setup: Share your link — we build your profile for free and send your preview via WhatsApp/email. No contract, €0 fixed fees for catering.",
                 )}
+              </div>
+              <div className="space-y-2">
+                <Label className="text-xs font-medium text-forest">
+                  {tt("Was möchtet ihr auf Speisely anbieten?", "What would you like to offer?")}
+                </Label>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { value: "both", de: "Beides", en: "Both" },
+                    { value: "catering", de: "Catering", en: "Catering" },
+                    { value: "daily_orders", de: "Daily Orders", en: "Daily Orders" },
+                  ].map((opt) => {
+                    const selected = (form.watch("offering_type") || "both") === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() =>
+                          form.setValue(
+                            "offering_type",
+                            opt.value as "catering" | "daily_orders" | "both",
+                          )
+                        }
+                        className={`rounded-xl border px-2.5 py-2 text-xs font-semibold transition cursor-pointer ${
+                          selected
+                            ? "border-forest bg-forest text-white shadow-xs"
+                            : "border-[#eadfce] bg-white text-forest hover:border-forest/40"
+                        }`}
+                      >
+                        {tt(opt.de, opt.en)}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
               <p className="text-sm font-medium text-forest">
                 {tt("Geschäftsdetails", "Business details")}
@@ -671,6 +710,19 @@ function AuthPage() {
                 <div className="space-y-1">
                   <Label className="text-xs">{tt("Stadtteil", "Service area")}</Label>
                   <Input {...register("service_area")} className="border-[#eadfce]" />
+                </div>
+                <div className="sm:col-span-2 space-y-1">
+                  <Label className="text-xs">
+                    {tt(
+                      "Website, Speisekarte oder Instagram (für kostenloses Setup)",
+                      "Website, menu link, or Instagram (for free done-for-you setup)",
+                    )}
+                  </Label>
+                  <Input
+                    {...register("website_url")}
+                    placeholder="https://... oder @instagram"
+                    className="border-[#eadfce]"
+                  />
                 </div>
               </div>
             </div>
