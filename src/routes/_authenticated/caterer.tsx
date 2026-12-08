@@ -1,15 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import {
-  createFileRoute,
-  Link,
-  useRouter,
-  useLocation,
-  redirect,
-} from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter, useLocation, redirect } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import React, { useState } from "react";
 import { Sparkles, Plus, Loader2, Tag, Ticket, Pencil, X, Info, ChevronRight } from "lucide-react";
+import { getUserProfile } from "@/lib/auth/get-user-profile.functions";
 import { generateGastronomyCopy } from "@/lib/restaurant/ai.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { BRANDING_ASSISTANT_ENABLED } from "@/utils/featureFlags";
@@ -68,8 +63,6 @@ import { PrintOnboardingBanner } from "@/components/vendor/PrintOnboardingBanner
 import { CatererOnlinePresence } from "@/components/vendor/CatererOnlinePresence";
 import { MenuImportWizard } from "@/components/vendor/MenuImportWizard";
 
-
-
 export const Route = createFileRoute("/_authenticated/caterer")({
   ssr: false,
   validateSearch: (
@@ -89,21 +82,10 @@ export const Route = createFileRoute("/_authenticated/caterer")({
       section: validatedSection,
     };
   },
-  beforeLoad: async ({ context }) => {
-    // Role enforcement is handled server-side by requireRole("caterer") on every
-    // server function. This lightweight guard just prevents non-partners from
-    // seeing the dashboard shell, using cached session data (no network call).
-    const { data: { session } } = await supabase.auth.getSession();
-    const metaRole = session?.user?.user_metadata?.role;
-    if (!session?.user || !metaRole || metaRole === "customer") {
-      throw redirect({
-        to: "/auth",
-        search: {
-          signup: undefined,
-          message: "Please sign in with a Business Partner account.",
-          logout: "true",
-        },
-      });
+  beforeLoad: async () => {
+    const profile = await getUserProfile();
+    if (profile.primaryRole !== "partner") {
+      throw redirect({ to: "/customer" });
     }
   },
   head: () => ({ meta: [{ title: "Caterer Dashboard — Speisely" }] }),
@@ -880,7 +862,18 @@ const FOOD_PHOTO_PRESETS = [
     id: "meat",
     title_de: "🥩 Fleisch & Braten",
     title_en: "🥩 Meat & Roast",
-    keywords: ["rinder", "beef", "filet", "speck", "braten", "roast", "steak", "fleisch", "schwein", "pork"],
+    keywords: [
+      "rinder",
+      "beef",
+      "filet",
+      "speck",
+      "braten",
+      "roast",
+      "steak",
+      "fleisch",
+      "schwein",
+      "pork",
+    ],
     url: "/images/business_lunch_plating.webp",
   },
   {
@@ -1003,9 +996,7 @@ function MenuForm({
 
   function handleSuggestAiPhoto() {
     const query = `${name} ${category}`.toLowerCase();
-    const matched = FOOD_PHOTO_PRESETS.find((p) =>
-      p.keywords.some((k) => query.includes(k)),
-    );
+    const matched = FOOD_PHOTO_PRESETS.find((p) => p.keywords.some((k) => query.includes(k)));
     const selected = matched || FOOD_PHOTO_PRESETS[0];
     setImagePath(selected.url);
     setImagePreview(selected.url);
@@ -1212,11 +1203,7 @@ function MenuForm({
         </div>
         {imagePreview && (
           <div className="relative group rounded-xl overflow-hidden border border-border">
-            <img
-              src={imagePreview}
-              alt=""
-              className="h-32 w-full object-cover shadow-sm"
-            />
+            <img src={imagePreview} alt="" className="h-32 w-full object-cover shadow-sm" />
             {isAiPresetImage(imagePath || imagePreview) && (
               <span className="absolute bottom-2 left-2 bg-black/75 backdrop-blur-md text-white text-[9px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm border border-white/15">
                 <Sparkles className="w-2.5 h-2.5 text-amber-400" />
@@ -1280,7 +1267,9 @@ function MenuForm({
         </div>
         <div className="pt-2 space-y-1.5">
           <div className="flex items-center justify-between">
-            <Label className="text-[11px] text-muted-foreground">{tt("Oder 1-Klick Food-Foto Galerie:", "Or select 1-click food photo preset:")}</Label>
+            <Label className="text-[11px] text-muted-foreground">
+              {tt("Oder 1-Klick Food-Foto Galerie:", "Or select 1-click food photo preset:")}
+            </Label>
           </div>
           <div className="grid grid-cols-4 gap-1.5">
             {FOOD_PHOTO_PRESETS.map((preset) => {
@@ -1305,7 +1294,11 @@ function MenuForm({
                       : "border-border hover:border-forest/50"
                   }`}
                 >
-                  <img src={preset.url} alt={preset.title_en} className="h-12 w-full object-cover" />
+                  <img
+                    src={preset.url}
+                    alt={preset.title_en}
+                    className="h-12 w-full object-cover"
+                  />
                   <div className="p-1 text-[9px] font-medium truncate bg-white/95 dark:bg-card text-foreground">
                     {lang === "de" ? preset.title_de : preset.title_en}
                   </div>
@@ -1327,12 +1320,7 @@ function MenuForm({
       {err && <p className="text-sm text-destructive">{err}</p>}
       <div className="flex gap-2">
         {editing && onCancel && (
-          <Button
-            type="button"
-            variant="outline"
-            className="w-1/3 text-xs"
-            onClick={onCancel}
-          >
+          <Button type="button" variant="outline" className="w-1/3 text-xs" onClick={onCancel}>
             {tt("Abbrechen", "Cancel")}
           </Button>
         )}
@@ -1468,7 +1456,10 @@ function CatererMenuSection() {
               <h3 className="font-display text-base font-bold text-forest">
                 {selectedCategory === "ALL"
                   ? tt("Noch keine Angebote erstellt", "No catering packages yet")
-                  : tt(`Keine Angebote in Kategorie "${selectedCategory}"`, `No items in category "${selectedCategory}"`)}
+                  : tt(
+                      `Keine Angebote in Kategorie "${selectedCategory}"`,
+                      `No items in category "${selectedCategory}"`,
+                    )}
               </h3>
               <p className="text-xs text-muted-foreground max-w-sm text-center leading-relaxed">
                 {tt(
@@ -1485,20 +1476,31 @@ function CatererMenuSection() {
                   <article
                     key={m.id}
                     className={`surface-card overflow-hidden border rounded-3xl bg-white shadow-sm flex flex-col justify-between hover:shadow-md transition ${
-                      isCurrentlyEditing ? "ring-2 ring-forest border-forest" : "border-[#eadfce]/35"
+                      isCurrentlyEditing
+                        ? "ring-2 ring-forest border-forest"
+                        : "border-[#eadfce]/35"
                     }`}
                   >
                     <div>
                       {m.image_signed_url ? (
                         <div className="relative group">
-                          <img src={m.image_signed_url} alt="" className="h-32 w-full object-cover" />
+                          <img
+                            src={m.image_signed_url}
+                            alt=""
+                            className="h-32 w-full object-cover"
+                          />
                           {isAiPresetImage(m.image_url || m.image_signed_url) && (
                             <span
-                              title={tt("Serviervorschlag — Marketing-Symbolbild", "Illustrative sample photo — For marketing presentation")}
+                              title={tt(
+                                "Serviervorschlag — Marketing-Symbolbild",
+                                "Illustrative sample photo — For marketing presentation",
+                              )}
                               className="absolute bottom-2 right-2 bg-black/75 backdrop-blur-md text-white text-[9px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm border border-white/15"
                             >
                               <Sparkles className="w-2.5 h-2.5 text-amber-400" />
-                              <span>{tt("Symbolbild (Serviervorschlag)", "Symbolic Photo (AI)")}</span>
+                              <span>
+                                {tt("Symbolbild (Serviervorschlag)", "Symbolic Photo (AI)")}
+                              </span>
                             </span>
                           )}
                         </div>
@@ -1808,8 +1810,6 @@ function OverviewSection({ caterer }: { caterer: any }) {
             </div>
           </div>
 
-
-
           {/* Service Categories Guidance */}
           <ServiceCategoriesGuidance />
         </div>
@@ -1952,7 +1952,8 @@ function OverviewSection({ caterer }: { caterer: any }) {
             <div className="pt-2 flex flex-col gap-2">
               <a
                 href={
-                  caterer.custom_domain && !caterer.custom_domain.toLowerCase().includes("speisely.de")
+                  caterer.custom_domain &&
+                  !caterer.custom_domain.toLowerCase().includes("speisely.de")
                     ? `https://${caterer.custom_domain}`
                     : `/catering/${caterer.slug}`
                 }
@@ -2007,8 +2008,13 @@ function BusinessProfileSection() {
   const [serviceAreas, setServiceAreas] = useState((caterer as any)?.service_areas || "");
   const [certifications, setCertifications] = useState((caterer as any)?.certifications || "");
   const [serviceCategories, setServiceCategories] = useState<string[]>(() => {
-    const raw = (caterer as any)?.service_categories || "events,daily-catering-subscriptions,institutional-catering";
-    return raw.split(",").map((s: string) => s.trim().toLowerCase()).filter(Boolean);
+    const raw =
+      (caterer as any)?.service_categories ||
+      "events,daily-catering-subscriptions,institutional-catering";
+    return raw
+      .split(",")
+      .map((s: string) => s.trim().toLowerCase())
+      .filter(Boolean);
   });
 
   const logoRef = React.useRef<HTMLInputElement>(null);
@@ -2389,7 +2395,10 @@ function BusinessProfileSection() {
           <div className="p-3 bg-forest/5 rounded-xl border border-forest/15 text-left space-y-1">
             <p className="text-[11px] font-semibold text-forest flex items-center gap-1.5">
               <span>🔒</span>{" "}
-              {tt("Plattform-Datenschutz & Anfragenschutz", "Platform Privacy & Disintermediation Protection")}
+              {tt(
+                "Plattform-Datenschutz & Anfragenschutz",
+                "Platform Privacy & Disintermediation Protection",
+              )}
             </p>
             <p className="text-[10px] text-forest/75 leading-relaxed">
               {tt(
@@ -2415,7 +2424,10 @@ function BusinessProfileSection() {
             <div className="flex items-center justify-between">
               <Label className="font-display font-bold text-forest text-sm flex items-center gap-1.5">
                 <span>🎯</span>
-                {tt("Angebotene Catering-Sparten & Zielgruppen", "Offered Catering Service Categories")}
+                {tt(
+                  "Angebotene Catering-Sparten & Zielgruppen",
+                  "Offered Catering Service Categories",
+                )}
               </Label>
               <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
                 {tt("Mehrfachauswahl aktiv", "Multi-Category Supported")}
@@ -2984,7 +2996,9 @@ function LogisticsSection() {
 
   // Option B: Logistics Pricing Mode ("custom_quote" vs "fixed_fee")
   const [pricingMode, setPricingMode] = useState<"custom_quote" | "fixed_fee">(
-    (caterer as any)?.seo_logistics_details?.includes("pricing_mode:fixed") ? "fixed_fee" : "custom_quote",
+    (caterer as any)?.seo_logistics_details?.includes("pricing_mode:fixed")
+      ? "fixed_fee"
+      : "custom_quote",
   );
 
   const [saving, setSaving] = useState(false);
@@ -3034,7 +3048,10 @@ function LogisticsSection() {
         },
       });
       toast.success(
-        tt("Logistik-Einstellungen erfolgreich gespeichert!", "Logistics settings saved successfully!"),
+        tt(
+          "Logistik-Einstellungen erfolgreich gespeichert!",
+          "Logistics settings saved successfully!",
+        ),
       );
       qc.invalidateQueries({ queryKey: ["caterer"] });
     } catch (e: any) {
@@ -3082,7 +3099,10 @@ function LogisticsSection() {
         {/* Toggle 2: Option B Out-of-Area Leads Intake */}
         <div className="flex items-center justify-between border border-[#eadfce]/60 rounded-2xl p-4 bg-[#f8faf9]">
           <div>
-            <Label htmlFor="accepts-outside-areas" className="font-semibold text-forest text-sm flex items-center gap-1.5">
+            <Label
+              htmlFor="accepts-outside-areas"
+              className="font-semibold text-forest text-sm flex items-center gap-1.5"
+            >
               <span>🌐</span>
               {tt(
                 "Anfragen außerhalb der primären Gebiete erlauben?",
@@ -3106,7 +3126,8 @@ function LogisticsSection() {
         {/* Section 2: Tokenized Postal Codes / Service Areas */}
         <div className="space-y-3 pt-2">
           <h3 className="font-semibold text-base text-forest flex items-center gap-2">
-            <span>📍</span> {tt("Primäre Liefergebiete & Postleitzahlen", "Primary Service Areas & Postal Codes")}
+            <span>📍</span>{" "}
+            {tt("Primäre Liefergebiete & Postleitzahlen", "Primary Service Areas & Postal Codes")}
           </h3>
           <p className="text-xs text-muted-foreground leading-relaxed">
             {tt(
@@ -3136,7 +3157,10 @@ function LogisticsSection() {
               ))}
               {postalChips.length === 0 && (
                 <span className="text-xs text-muted-foreground/60 italic">
-                  {tt("Noch keine Gebiete hinzugefügt. Gib oben PLZs ein.", "No service areas added yet. Enter zip codes above.")}
+                  {tt(
+                    "Noch keine Gebiete hinzugefügt. Gib oben PLZs ein.",
+                    "No service areas added yet. Enter zip codes above.",
+                  )}
                 </span>
               )}
             </div>
@@ -3146,7 +3170,10 @@ function LogisticsSection() {
                 value={chipInput}
                 onChange={(e) => setChipInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder={tt("z. B. 41061 oder Düsseldorf eingeben…", "e.g. enter 41061 or Düsseldorf…")}
+                placeholder={tt(
+                  "z. B. 41061 oder Düsseldorf eingeben…",
+                  "e.g. enter 41061 or Düsseldorf…",
+                )}
                 className="text-sm bg-gray-50/50 border-[#eadfce] focus-visible:ring-forest rounded-xl"
               />
               <Button
@@ -3164,7 +3191,8 @@ function LogisticsSection() {
         {/* Section 3: Catering Delivery Pricing Mode */}
         <div className="space-y-4 pt-4 border-t border-[#eadfce]/40">
           <h3 className="font-semibold text-base text-forest flex items-center gap-2">
-            <span>🚚</span> {tt("Catering-Lieferkosten & Logistik-Modell", "Catering Logistics & Delivery Pricing")}
+            <span>🚚</span>{" "}
+            {tt("Catering-Lieferkosten & Logistik-Modell", "Catering Logistics & Delivery Pricing")}
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -3231,7 +3259,9 @@ function LogisticsSection() {
           {pricingMode === "fixed_fee" ? (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold">{tt("Liefergebühr (€)", "Delivery Fee (€)")}</Label>
+                <Label className="text-xs font-semibold">
+                  {tt("Liefergebühr (€)", "Delivery Fee (€)")}
+                </Label>
                 <Input
                   type="number"
                   min="0"
@@ -3246,7 +3276,9 @@ function LogisticsSection() {
                 </p>
               </div>
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold">{tt("Mindestbestellwert (€)", "Minimum Order (€)")}</Label>
+                <Label className="text-xs font-semibold">
+                  {tt("Mindestbestellwert (€)", "Minimum Order (€)")}
+                </Label>
                 <Input
                   type="number"
                   min="0"
@@ -3261,7 +3293,9 @@ function LogisticsSection() {
                 </p>
               </div>
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold">{tt("Max. Radius (km)", "Max Radius (km)")}</Label>
+                <Label className="text-xs font-semibold">
+                  {tt("Max. Radius (km)", "Max Radius (km)")}
+                </Label>
                 <Input
                   type="number"
                   min="0"
@@ -3512,7 +3546,9 @@ class DashboardErrorBoundary extends React.Component<
       return (
         <div className="flex min-h-screen items-center justify-center bg-cream">
           <div className="surface-card p-10 text-center max-w-sm">
-            <p className="text-muted-foreground font-semibold text-sm">Session expired. Redirecting to sign in…</p>
+            <p className="text-muted-foreground font-semibold text-sm">
+              Session expired. Redirecting to sign in…
+            </p>
           </div>
         </div>
       );
@@ -3521,7 +3557,9 @@ class DashboardErrorBoundary extends React.Component<
       <div className="flex min-h-screen items-center justify-center bg-cream p-6">
         <div className="surface-card p-8 text-center max-w-md space-y-4">
           <h3 className="font-display text-xl text-forest">Dashboard Section Loading Error</h3>
-          <p className="text-xs text-muted-foreground">{this.state.message || "An unexpected error occurred while rendering this section."}</p>
+          <p className="text-xs text-muted-foreground">
+            {this.state.message || "An unexpected error occurred while rendering this section."}
+          </p>
           <div className="flex justify-center gap-3 pt-2">
             <button
               onClick={() => this.setState({ hasError: false, isAuthError: false, message: "" })}
@@ -3529,7 +3567,10 @@ class DashboardErrorBoundary extends React.Component<
             >
               Try Again
             </button>
-            <a href="/caterer" className="px-4 py-2 border border-forest/20 text-forest text-xs font-semibold rounded-full hover:bg-forest/5">
+            <a
+              href="/caterer"
+              className="px-4 py-2 border border-forest/20 text-forest text-xs font-semibold rounded-full hover:bg-forest/5"
+            >
               Reset Dashboard
             </a>
           </div>
@@ -3551,7 +3592,12 @@ function CatererDashboardInner() {
   useSpeiselyPing(q.data?.caterer?.id, ["catering_briefs", "brief_messages"]);
   const search = Route.useSearch();
   let activeTab = search.tab || "overview";
-  if (activeTab === "settings" || activeTab === "settings-general" || activeTab === "settings-storefront" || activeTab.startsWith("settings-")) {
+  if (
+    activeTab === "settings" ||
+    activeTab === "settings-general" ||
+    activeTab === "settings-storefront" ||
+    activeTab.startsWith("settings-")
+  ) {
     activeTab = "profile";
   }
   if (!q.data?.caterer) {
