@@ -22,7 +22,7 @@ export const Route = createFileRoute("/llms.txt")({
 
         const text = `# Speisely
 
-> Speisely ist ein deutschlandweiter Marktplatz für Restaurants, Catering und Eventplanung. Die Plattform verbindet Gastronomiebetriebe, Caterer und Eventplaner mit Kunden in ganz Deutschland — mit 0% Bestellprovision für Restaurants und direktem Stripe-Checkout.
+> Speisely ist Deutschlands B2B- & Event-Catering-Plattform für Firmenfeiern, Meetings, Office Lunch und private Events — ergänzt um direkte Restaurant-Bestellseiten (0% Provision) und Eventplaner.
 
 English: Speisely is a Germany-wide food ordering, catering, and event management marketplace.
 Restaurants can choose between Starter Flex (0 €/mo + 5% commission) for risk-free start, or Pro Flatrate (59 €/mo flat + 0% commission) for full margin retention on unlimited orders.

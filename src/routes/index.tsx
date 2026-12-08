@@ -99,26 +99,26 @@ export const Route = createFileRoute("/")({
 
   head: () => ({
     meta: [
-      { title: "Speisely — Catering, Restaurants & Eventplanung" },
+      { title: "Speisely — B2B & Event Catering in Deutschland" },
 
       {
         name: "description",
 
         content:
-          "Speisely: Die Plattform für Catering, Office Lunch & Restaurants. Catering für Meetings & Events vergleichen, konfigurieren und direkt buchen.",
+          "B2B- & Event-Catering in Berlin, München & ganz Deutschland: Geprüfte Caterer vergleichen, Pakete konfigurieren & direkt buchen.",
       },
 
       {
         property: "og:title",
 
-        content: "Speisely — Catering, Restaurants & Eventplanung",
+        content: "Speisely — B2B & Event Catering in Deutschland",
       },
 
       {
         property: "og:description",
 
         content:
-          "Speisely: Die Plattform für Catering, Office Lunch & Restaurants. Catering für Meetings & Events vergleichen, konfigurieren und direkt buchen.",
+          "B2B- & Event-Catering in Berlin, München & ganz Deutschland: Geprüfte Caterer vergleichen, Pakete konfigurieren & direkt buchen.",
       },
 
       { property: "og:image", content: "https://speisely.de/hero-cinematic.webp" },
@@ -134,14 +134,14 @@ export const Route = createFileRoute("/")({
       {
         name: "twitter:title",
 
-        content: "Speisely — Marktplatz für Catering, Restaurants & Eventplanung",
+        content: "Speisely — B2B & Event Catering in Deutschland",
       },
 
       {
         name: "twitter:description",
 
         content:
-          "Catering buchen, Essen bei lokalen Restaurants bestellen und Eventplaner in ganz Deutschland finden.",
+          "Geprüfte Caterer, Office Lunch & Event-Buffets in ganz Deutschland vergleichen und direkt anfragen.",
       },
 
       { name: "twitter:image", content: "https://speisely.de/hero-cinematic.webp" },

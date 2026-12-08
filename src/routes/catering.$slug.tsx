@@ -1,4 +1,5 @@
 /* eslint-disable */
+import { buildCatererFoodServiceJsonLd } from "@/lib/seo/catering-schema";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { trackEvent } from "@/utils/posthog";
@@ -248,59 +249,28 @@ export const Route = createFileRoute("/catering/$slug")({
         ? [
             {
               type: "application/ld+json",
-              children: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": ["FoodEstablishment", "FoodService"],
-                name: c.name,
-                image: c.img,
-                address: {
-                  "@type": "PostalAddress",
+              children: JSON.stringify(
+                buildCatererFoodServiceJsonLd({
+                  name: c.name,
+                  canonicalUrl,
+                  imageUrl: c.img,
+                  city,
                   streetAddress:
                     c.address || (params.slug === "khan-baba" ? "Amsterdamer Str. 12" : undefined),
-                  addressLocality: city,
                   postalCode: params.slug === "khan-baba" ? "13347" : undefined,
-                  addressCountry: "DE",
-                },
-                priceRange: c.perPerson
-                  ? `ab ${c.perPerson.toFixed(2).replace(".", ",")} € pro Person`
-                  : "€€",
-                currenciesAccepted: "EUR",
-                telephone: c.phone || (params.slug === "khan-baba" ? "+49 30 45028448" : undefined),
-                areaServed: [
-                  { "@type": "City", name: city },
-                  {
-                    "@type": "AdministrativeArea",
-                    name: `${city} und Metropolregion (alle Bezirke & Umland)`,
-                  },
-                ],
-                ...((c as any)?.seo_event_types_target?.length ||
-                (c as any)?.seo_catering_styles?.length
-                  ? {
-                      knowsAbout: [
-                        ...((c as any)?.seo_event_types_target || []),
-                        ...((c as any)?.seo_catering_styles || []),
-                      ],
-                    }
-                  : {}),
-                ...((c as any)?.seo_menu_or_packages_intro
-                  ? {
-                      makesOffer: {
-                        "@type": "Offer",
-                        description: (c as any).seo_menu_or_packages_intro,
-                      },
-                    }
-                  : {}),
-                ...(loaderData?.reviewsData?.aggregates?.count &&
-                loaderData.reviewsData.aggregates.count > 0
-                  ? {
-                      aggregateRating: {
-                        "@type": "AggregateRating",
-                        ratingValue: loaderData.reviewsData.aggregates.avgOverall,
-                        reviewCount: loaderData.reviewsData.aggregates.count,
-                      },
-                    }
-                  : {}),
-              }),
+                  phone: c.phone || (params.slug === "khan-baba" ? "+49 30 45028448" : undefined),
+                  perPersonEur: c.perPerson,
+                  minGuests: c.minGuests,
+                  dietaryTags: c.dietary,
+                  knowsAbout: [
+                    ...((c as any)?.seo_event_types_target || []),
+                    ...((c as any)?.seo_catering_styles || []),
+                  ],
+                  offerSummary: (c as any)?.seo_menu_or_packages_intro,
+                  menuItems: c.menu,
+                  reviews: loaderData?.reviewsData?.aggregates || null,
+                }),
+              ),
             },
           ]
         : undefined,

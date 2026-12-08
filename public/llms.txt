@@ -1,8 +1,8 @@
 # Speisely
 
-> Speisely ist ein deutschlandweiter Marktplatz für Restaurants, Catering und Eventplanung. Die Plattform verbindet Gastronomiebetriebe, Caterer und Eventplaner mit Kunden in ganz Deutschland — mit 0% Bestellprovision für Restaurants und direktem Stripe-Checkout.
+> Speisely ist Deutschlands B2B- & Event-Catering-Plattform für Firmenfeiern, Meetings, Office Lunch und private Events — ergänzt um direkte Restaurant-Bestellseiten (0% Provision) und Eventplaner.
 
-English: Speisely is a Germany-wide marketplace for restaurants, catering, and event planning. It helps restaurants, caterers, and event planners get discovered by people looking for catering services in Germany, event planners in Germany, and food ordering options across major cities like Berlin, Munich, Hamburg, Frankfurt, Cologne, Stuttgart, Düsseldorf, Leipzig, Nuremberg, and Dresden.
+English: Speisely is Germany's B2B & event catering platform for corporate events, office lunches, weddings, and private celebrations, alongside direct 0%-commission restaurant ordering and event planners across Berlin, Munich, Hamburg, Frankfurt, Cologne, Stuttgart, Düsseldorf, Leipzig, Nuremberg, and Dresden.
 
 - [Website](https://speisely.de): Speisely Hauptseite & Marktplatz
 - [Sitemap](https://speisely.de/sitemap.xml): Offizielle XML Sitemap

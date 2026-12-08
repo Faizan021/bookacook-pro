@@ -1,3 +1,4 @@
+import { buildHalalCateringJsonLd } from "@/lib/seo/catering-schema";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -51,23 +52,7 @@ export const Route = createFileRoute("/catering/halal")({
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Halal Catering Service",
-          serviceType: "Catering",
-          provider: {
-            "@type": "Organization",
-            name: "Speisely",
-            url: "https://speisely.de",
-          },
-          areaServed: {
-            "@type": "Country",
-            name: "Germany",
-          },
-          description:
-            "Zertifiziertes Halal Catering für Firmenfeiern, Hochzeiten und Events in Berlin, München, Frankfurt und ganz Deutschland.",
-        }),
+        children: JSON.stringify(buildHalalCateringJsonLd()),
       },
     ],
   }),
