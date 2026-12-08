@@ -854,7 +854,10 @@ function Home() {
               <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-[#E6B84A]/30 text-xs text-[#E6B84A] font-semibold tracking-wider uppercase mb-4 shadow-sm">
                 <Sparkles className="h-3.5 w-3.5 text-[#E6B84A]" />
                 <span>
-                  {tt("Das kuratierte Gastronomie-Netzwerk", "The Curated Gastronomy Network")}
+                  {tt(
+                    "Deutschlands Plattform für B2B & Event Catering",
+                    "Germany's B2B & Event Catering Platform",
+                  )}
                 </span>
               </div>
 
@@ -872,12 +875,12 @@ function Home() {
               >
                 {audienceMode === "foodie" ? (
                   <>
-                    {tt("Catering, Partyservice &", "Catering, party service &")}
+                    {tt("B2B & Event Catering", "B2B & Event Catering")}
                     <span className="block font-serif italic font-normal text-[#E6B84A] mt-1 sm:mt-1.5">
                       <span className="block sm:inline">
-                        {tt("außergewöhnliche", "exceptional")}
+                        {tt("für Meetings, Teams", "for meetings, teams")}
                       </span>{" "}
-                      <span className="block sm:inline">{tt("Gastronomie.", "gastronomy.")}</span>
+                      <span className="block sm:inline">{tt("& Feiern.", "& celebrations.")}</span>
                     </span>
                   </>
                 ) : (
@@ -905,8 +908,8 @@ function Home() {
               >
                 {audienceMode === "foodie"
                   ? tt(
-                      "Handverlesene Caterer und Meisterköche für Firmenfeiern, Hochzeiten und besondere Anlässe in ganz Deutschland — transparent, persönlich und ohne Mittelsmann-Aufschlag.",
-                      "Handcrafted catering and master chefs for corporate galas, weddings, and private events across Germany — transparent, personal, and without middlemen markups.",
+                      "Geprüfte Caterer in Berlin, München & ganz Deutschland für Business Lunch, Seminare und Hochzeiten — Pakete vergleichen, Preise berechnen und direkt buchen.",
+                      "Vetted caterers across Berlin, Munich & Germany for business lunches, conferences, and weddings — compare packages, calculate prices, and book directly.",
                     )
                   : tt(
                       "Schluss mit 30 % Drittanbieter-Gebühren. Unbegrenzte Bestellungen, WhatsApp-Küchenbenachrichtigung und 100 % Gastdaten für faire 59 €/Monat.",
