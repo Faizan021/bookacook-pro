@@ -10,12 +10,18 @@ export function GoogleSignInButton({
   role?: string;
   onError?: (err: { de: string; en: string }) => void;
 }) {
+  const isPartnerRole = Boolean(role && role !== "customer");
+
   const handleGoogleLogin = async () => {
     try {
+      const redirectTo = isPartnerRole
+        ? `${window.location.origin}/dashboard?role=${encodeURIComponent(role!)}`
+        : `${window.location.origin}/`;
+
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${window.location.origin}/dashboard${role === "partner" ? "?role=partner" : ""}`,
+          redirectTo,
         },
       });
       if (error) throw error;
@@ -53,7 +59,9 @@ export function GoogleSignInButton({
           fill="#EA4335"
         />
       </svg>
-      {tt("Mit Google anmelden", "Continue with Google")}
+      {isPartnerRole
+        ? tt("Mit Google als Partner fortfahren", "Continue with Google as Partner")
+        : tt("Mit Google als Gast fortfahren", "Continue with Google as Guest")}
     </Button>
   );
 }
