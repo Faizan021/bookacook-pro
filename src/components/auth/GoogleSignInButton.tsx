@@ -61,7 +61,7 @@ export function GoogleSignInButton({
       </svg>
       {isPartnerRole
         ? tt("Mit Google als Partner fortfahren", "Continue with Google as Partner")
-        : tt("Mit Google als Gast fortfahren", "Continue with Google as Guest")}
+        : tt("Mit Google als Kunde fortfahren", "Continue with Google as Customer")}
     </Button>
   );
 }
