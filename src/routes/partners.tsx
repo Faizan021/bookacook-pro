@@ -686,6 +686,33 @@ function Partners() {
                   </span>
                 </li>
               </ul>
+
+              <div className="mt-6 rounded-xl bg-cream/60 border border-[#eadfce]/60 p-4 text-xs text-forest/75 space-y-1.5">
+                <p className="font-semibold text-forest">
+                  {t("Transparente Catering-Konditionen:", "Transparent Catering Terms:")}
+                </p>
+                <p>
+                  •{" "}
+                  {t(
+                    "10 % vom Netto-Auftragswert – nur bei verbindlich bestätigter Buchung (nie pro Anfrage).",
+                    "10% of net order value — only on confirmed bookings (never per inquiry).",
+                  )}
+                </p>
+                <p>
+                  •{" "}
+                  {t(
+                    "0 € Grund- & Einrichtungsgebühr, keine Mindestlaufzeit, jederzeit kündbar.",
+                    "€0 base & setup fee, no minimum term, cancel anytime.",
+                  )}
+                </p>
+                <p>
+                  •{" "}
+                  {t(
+                    "Eigene/direkte Kunden bleiben 0 % provisionsfrei; Folgeprovision nur bei Buchung über Speisely.",
+                    "Your own/direct clients stay 0% commission-free; repeat fees apply only to Speisely bookings.",
+                  )}
+                </p>
+              </div>
             </div>
 
             <div className="p-8 bg-cream/30 border-t border-[#eadfce]/30">
