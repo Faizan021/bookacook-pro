@@ -118,7 +118,7 @@ export function RestaurantSavingsCalculator() {
 
         <p className="mt-3 text-base sm:text-lg text-forest/75 font-normal max-w-2xl mx-auto">
           {isDe
-            ? "Lieferando, Wolt und Uber Eats verlangen bis zu 30 % Provision pro Bestellung. Bei Speisely zahlst du 0 % Provision und behältst deine Kunden."
+            ? "Große Lieferportale verlangen bis zu 30 % Provision pro Bestellung. Bei Speisely zahlst du 0 % Provision und behältst deine Kunden."
             : "Portals like Lieferando and Wolt charge up to 30% per order. With Speisely, you pay 0% order commission and keep 100% of your customer relationships."}
         </p>
 

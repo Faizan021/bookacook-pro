@@ -131,7 +131,7 @@ export const Route = createFileRoute("/partners")({
                 },
                 {
                   "@type": "Question",
-                  name: "Was unterscheidet Speisely von Lieferando oder Wolt?",
+                  name: "Was unterscheidet Speisely von klassischen Lieferportalen?",
                   acceptedAnswer: {
                     "@type": "Answer",
                     text: "Lieferportale verlangen 15 % bis 30 % Provision pro Bestellung und behalten die Kundendaten ein. Bei Speisely zahlen Gastronomen entweder 0 € Grundgebühr + 5 % oder eine transparente Flatrate von 59 €/Monat (0 % Provision), behalten 100 % ihrer Kundendaten und erhalten jede Bestellung direkt auf WhatsApp sowie per 1-Klick auf den vorhandenen Kassendrucker.",
